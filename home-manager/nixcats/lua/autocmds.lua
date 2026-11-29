@@ -43,16 +43,6 @@ vim.api.nvim_create_autocmd("BufEnter", {
   end,
 })
 
--- Enable inlay hints when the attached LSP supports them.
-vim.api.nvim_create_autocmd("LspAttach", {
-  group = group,
-  callback = function(args)
-    if vim.lsp.inlay_hint and vim.lsp.inlay_hint.enable then
-      vim.lsp.inlay_hint.enable(true, { bufnr = args.buf })
-    end
-  end,
-})
-
 local function set_indent(width, expandtab)
   vim.opt_local.expandtab = expandtab
   vim.opt_local.tabstop = width

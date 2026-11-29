@@ -28,8 +28,8 @@ vim.fn.mkdir(session_dir, "p")
 local function cleanup_old_sessions()
   local max_age = 7 * 24 * 60 * 60
   local now = os.time()
-  for name, type in vim.fs.dir(session_dir) do
-    if type == "file" and name:sub(-4) == ".vim" then
+  for name, kind in vim.fs.dir(session_dir) do
+    if kind == "file" and name:sub(-4) == ".vim" then
       local full_path = session_dir .. name
       local stat = vim.uv.fs_stat(full_path)
       if stat and (now - stat.mtime.sec) > max_age then
@@ -130,33 +130,10 @@ for _, name in ipairs({ "pairs", "splitjoin" }) do
   setup_mod(name)
 end
 
--- Current-scope line. Animation is off: no timers, the line is drawn at once.
-local ok_is, indentscope = pcall(require, "mini.indentscope")
-if ok_is then
-  indentscope.setup({
-    symbol = "│",
-    draw = { animation = indentscope.gen_animation.none() },
-  })
-end
-vim.api.nvim_create_autocmd("FileType", {
-  pattern = { "help", "snacks_*" },
-  callback = function()
-    vim.b.miniindentscope_disable = true
-  end,
-})
-
--- Text objects (single setup; treesitter specs are resolved lazily)
-local ok_ai, ai = pcall(require, "mini.ai")
-if ok_ai then
-  ai.setup({
-    n_lines = 500,
-    custom_textobjects = {
-      f = ai.gen_spec.treesitter({ a = "@function.outer", i = "@function.inner" }),
-      c = ai.gen_spec.treesitter({ a = "@class.outer", i = "@class.inner" }),
-      a = ai.gen_spec.treesitter({ a = "@parameter.outer", i = "@parameter.inner" }),
-    },
-  })
-end
+-- Text objects: mini.ai defaults (f = function call, a = argument, t = tag, q = quote, ...).
+-- The treesitter-based @function / @class objects would need nvim-treesitter-textobjects,
+-- which is not installed.
+setup_mod("ai", { n_lines = 500 })
 
 -- Hex colour preview (single setup)
 local ok_hi, hipatterns = pcall(require, "mini.hipatterns")
@@ -167,4 +144,3 @@ if ok_hi then
     },
   })
 end
-
