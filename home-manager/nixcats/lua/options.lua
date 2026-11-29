@@ -3,6 +3,7 @@ vim.g.maplocalleader = ","
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 
+-- Skip built-in plugins and providers that are never used (faster startup)
 for _, name in ipairs({
   "gzip",
   "tarPlugin",
@@ -45,6 +46,10 @@ opt.smartcase = true
 opt.inccommand = "split"
 opt.confirm = true
 
+-- Show trailing whitespace (replaces mini.trailspace). Tabs stay invisible.
+opt.list = true
+opt.listchars = { tab = "  ", trail = "·", nbsp = "␣" }
+
 -- Treesitter folding
 opt.foldmethod = "expr"
 opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
@@ -57,3 +62,15 @@ require("vscode").setup({
   transparent = false,
 })
 vim.cmd.colorscheme("vscode")
+
+-- TODO / FIXME / HACK / NOTE colours. The captures come from the treesitter `comment`
+-- parser (a keyword followed by a colon, e.g. `-- TODO: ...`), no plugin needed.
+local comment_tags = {
+  ["@comment.todo"] = "#569CD6",
+  ["@comment.error"] = "#F44747",
+  ["@comment.warning"] = "#DCDCAA",
+  ["@comment.note"] = "#4EC9B0",
+}
+for group, bg in pairs(comment_tags) do
+  vim.api.nvim_set_hl(0, group, { fg = "#1E1E1E", bg = bg, bold = true })
+end

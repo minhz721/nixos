@@ -1,7 +1,6 @@
 -- Core UI loaded immediately: mini (icons / statusline / tabline) and snacks
 require("plugins.mini")
 require("plugins.snacks")
-
 -- Key-triggered lazy tools (loaded on first keypress)
 require("plugins.undo-tree")
 -- 1. VeryLazy: which-key and the mini editing modules, after the UI is settled
@@ -35,13 +34,10 @@ vim.api.nvim_create_autocmd({ "BufReadPre", "BufNewFile" }, {
   callback = function()
     local file_plugins = {
       "gitsigns.nvim",
-      "nvim-lspconfig",
       "conform.nvim",
       "nvim-ts-autotag",
       "ts-comments.nvim",
-      "todo-comments.nvim",
       "rainbow-delimiters.nvim",
-      "nvim-treesitter-textobjects",
     }
     for _, p in ipairs(file_plugins) do
       pcall(vim.cmd.packadd, p)

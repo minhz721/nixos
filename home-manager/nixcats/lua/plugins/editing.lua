@@ -1,25 +1,8 @@
-local map = vim.keymap.set
-
 require("nvim-ts-autotag").setup({})
 
 local ok_tsc, tsc = pcall(require, "ts-comments")
 if ok_tsc then
   tsc.setup({})
-end
-
-local ok_todo, todo = pcall(require, "todo-comments")
-if ok_todo then
-  todo.setup({
-    highlight = { multiline = true },
-    search = { command = "rg" },
-  })
-
-  map("n", "]t", function()
-    todo.jump_next()
-  end, { desc = "Next TODO comment" })
-  map("n", "[t", function()
-    todo.jump_prev()
-  end, { desc = "Previous TODO comment" })
 end
 
 local ok_rd_setup, rd_setup = pcall(require, "rainbow-delimiters.setup")

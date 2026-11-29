@@ -16,6 +16,7 @@ let
   grammars = [
     "bash"
     "css"
+    "comment"
     "diff"
     "git_config"
     "gitcommit"
@@ -76,11 +77,9 @@ in
         general = pick [
           # BufRead / BufNewFile
           "gitsigns-nvim"
-          "nvim-lspconfig"
           "conform-nvim"
           "nvim-ts-autotag"
           "ts-comments-nvim"
-          "todo-comments-nvim"
           "rainbow-delimiters-nvim"
 
           # InsertEnter
@@ -88,7 +87,6 @@ in
           "friendly-snippets"
 
           # VeryLazy / On-demand
-          "flash-nvim"
           "which-key-nvim"
           "render-markdown-nvim"
         ];
@@ -98,9 +96,6 @@ in
           "crates-nvim"
         ];
 
-        extras = pick [
-          "nvim-treesitter-textobjects"
-        ];
       };
 
       lspsAndRuntimeDeps = {
@@ -124,7 +119,6 @@ in
           fd
           git
           lazygit
-          curl
         ];
       };
 
@@ -139,7 +133,6 @@ in
         categories = {
           general = true;
           ide = true;
-          extras = true;
         };
       };
     };

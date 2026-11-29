@@ -45,9 +45,12 @@ map("x", "<C-A-down>", ":t'><cr>gv", { silent = true, desc = "Duplicate selectio
 map("x", "<C-A-up>", ":t'<-1<cr>gv", { silent = true, desc = "Duplicate selection up" })
 
 -- Move lines & indentation
--- Normal/Visual <A-h/j/k/l> are provided by mini.move (plugins/mini.lua).
+map("n", "<A-j>", "<cmd>m .+1<cr>==", { desc = "Move line down" })
+map("n", "<A-k>", "<cmd>m .-2<cr>==", { desc = "Move line up" })
 map("i", "<A-j>", "<Esc><cmd>m .+1<cr>==gi", { desc = "Move line down" })
 map("i", "<A-k>", "<Esc><cmd>m .-2<cr>==gi", { desc = "Move line up" })
+map("x", "<A-j>", ":m '>+1<cr>gv=gv", { silent = true, desc = "Move selection down" })
+map("x", "<A-k>", ":m '<-2<cr>gv=gv", { silent = true, desc = "Move selection up" })
 map("x", "<Tab>", ">gv", { desc = "Indent selection" })
 map("x", "<S-Tab>", "<gv", { desc = "Outdent selection" })
 
@@ -69,3 +72,10 @@ map("x", "<leader>/", "gc", {
   desc = "Toggle comment",
 })
 map("n", "<leader>q", "<cmd>quit<CR>", { desc = "Quit Neovim" })
+
+-- Trim trailing whitespace (replaces mini.trailspace)
+map("n", "<leader>cw", function()
+  local view = vim.fn.winsaveview()
+  vim.cmd([[keeppatterns %s/\s\+$//e]])
+  vim.fn.winrestview(view)
+end, { desc = "Trim trailing whitespace" })

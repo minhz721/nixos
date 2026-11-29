@@ -22,15 +22,16 @@
     };
   };
 
-  # Vietnamese Input Method (Fcitx5 + Lotus)
+  # Vietnamese Input Method (Fcitx5 + Bamboo)
   i18n.inputMethod = {
     enable = true;
     type = "fcitx5";
     fcitx5 = {
       waylandFrontend = true;
-      addons = [
-        pkgsUnstable.fcitx5-lotus
-        pkgs.fcitx5-gtk
+      ignoreUserConfig = true;
+      addons = with pkgs; [
+        fcitx5-bamboo
+        fcitx5-gtk
       ];
       settings = {
         inputMethod = {
@@ -41,7 +42,7 @@
             DefaultIM = "keyboard-us";
           };
           "Groups/0/Items/0".Name = "keyboard-us";
-          "Groups/0/Items/1".Name = "lotus";
+          "Groups/0/Items/1".Name = "bamboo";
         };
         globalOptions = {
           "Hotkey/TriggerKeys"."0" = "Control+Shift_L";
