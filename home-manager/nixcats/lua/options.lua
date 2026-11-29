@@ -39,7 +39,7 @@ opt.foldenable = true
 
 -- Theme VSCode
 require("vscode").setup({
-	style = "dark",
-	transparent = false,
+  style = "dark",
+  transparent = false,
 })
 vim.cmd.colorscheme("vscode")

@@ -66,15 +66,9 @@ in
           treesitterWithGrammars
         ]
         ++ pick [
-          "nvim-web-devicons"
           "vscode-nvim"
-          "lualine-nvim"
-          "bufferline-nvim"
+          "mini-nvim"
           "snacks-nvim"
-        ];
-
-        ide = pick [
-          "persistence-nvim"
         ];
       };
 
@@ -86,43 +80,26 @@ in
           "nvim-lspconfig"
           "conform-nvim"
           "nvim-lint"
-          "rainbow-delimiters-nvim"
           "nvim-ts-autotag"
-          "nvim-surround"
           "ts-comments-nvim"
           "todo-comments-nvim"
-          "nvim-colorizer-lua"
+          "rainbow-delimiters-nvim"
 
           # InsertEnter
           "blink-cmp"
           "friendly-snippets"
-          "nvim-autopairs"
 
           # VeryLazy / On-demand
-          "nui-nvim"
-          "noice-nvim"
           "which-key-nvim"
-          "flash-nvim"
-          "fzf-lua"
-          "trouble-nvim"
-          "undotree"
           "render-markdown-nvim"
         ];
 
         ide = pick [
           "rustaceanvim"
           "crates-nvim"
-          "diffview-nvim"
-          "grug-far-nvim"
-          "inc-rename-nvim"
         ];
 
         extras = pick [
-          "git-conflict-nvim"
-          "refactoring-nvim"
-          "dropbar-nvim"
-          "nvim-treesitter-context"
-          "mini-ai"
           "nvim-treesitter-textobjects"
         ];
       };
@@ -139,16 +116,13 @@ in
           ruff
           taplo
 
-          # Formatters / linters / CLI tools
+          # Formatters / CLI tools
           nixfmt
           stylua
           shfmt
-          statix
-          deadnix
           wl-clipboard
           ripgrep
           fd
-          fzf
           git
           lazygit
           curl

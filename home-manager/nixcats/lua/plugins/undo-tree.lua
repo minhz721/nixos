@@ -1,5 +1,9 @@
-if vim.fn.has("nvim-0.12") == 1 and pcall(vim.cmd, "packadd nvim.undotree") then
-	vim.keymap.set("n", "<leader>u", "<cmd>Undotree<CR>", { desc = "Toggle undo tree" })
-else
-	vim.keymap.set("n", "<leader>u", "<cmd>UndotreeToggle<CR>", { desc = "Toggle undo tree" })
-end
+local loaded = false
+
+vim.keymap.set("n", "<leader>u", function()
+  if not loaded then
+    loaded = true
+    pcall(vim.cmd, "packadd nvim.undotree")
+  end
+  vim.cmd("Undotree")
+end, { desc = "Toggle undo tree" })

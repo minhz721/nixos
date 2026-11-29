@@ -87,12 +87,12 @@ in
       show_diagnostics_panel_on_save = 0;
       lsp_format_on_save = true;
       clients = {
-        nixd = {
+        nil = {
           enabled = true;
-          command = [ "nixd" ];
+          command = [ "nil" ];
           selector = "source.nix";
           settings = {
-            nixd = {
+            nil = {
               formatting = {
                 command = [ "nixfmt" ];
               };
