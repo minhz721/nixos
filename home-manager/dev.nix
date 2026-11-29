@@ -3,7 +3,6 @@
 let
   rustToolchain = pkgs.symlinkJoin {
     name = "rust-toolchain";
-
     paths = with pkgsUnstable; [
       cargo
       rustc
@@ -12,6 +11,39 @@ let
       rust-analyzer
     ];
   };
+
+  rustExtras = with pkgsUnstable; [
+    bacon
+    cargo-nextest
+    cargo-expand
+    cargo-audit
+    cargo-deny
+    cargo-machete
+  ];
+
+  cliTools = with pkgsUnstable; [
+    lazydocker
+    lazygit
+    lazysql
+    gnumake
+  ];
+
+  runtimes = with pkgsUnstable; [
+    uv
+    bun
+    nodejs
+  ];
+
+  devTools = with pkgsUnstable; [
+    nil
+    nixfmt
+    vtsls
+    biome
+    ruff
+    ty
+    shfmt
+    taplo
+  ];
 in
 {
   home.sessionPath = [
@@ -28,54 +60,19 @@ in
     pkgs.gcc
     pkgs.bruno
   ]
-  ++ (with pkgsUnstable; [
-    # Rust tools
-    bacon
-    cargo-nextest
-    cargo-expand
-    cargo-audit
-    cargo-deny
-    cargo-machete
+  ++ rustExtras
+  ++ cliTools
+  ++ runtimes
+  ++ devTools;
 
-    # Development Applications
-    lazydocker
-    lazygit
-    lazysql
-
-    # Runtimes & Toolchains
-    uv
-    bun
-    nodejs
-
-    # Nix Ecosystem
-    nil
-    nixfmt
-
-    # Web & Scripting
-    vtsls
-    biome
-
-    # Python & Shell
-    ruff
-    ty
-    shfmt
-
-    # Build & Config Tools
-    gnumake
-    taplo
-  ]);
-
-  # Biome
   xdg.configFile."biome/biome.json".text = builtins.toJSON {
     formatter = {
       enabled = true;
       indentStyle = "tab";
       indentWidth = 4;
     };
-
     html.formatter.enabled = true;
     javascript.formatter.semicolons = "always";
-
     overrides = [
       {
         includes = [
@@ -83,7 +80,6 @@ in
           "**/*.yml"
           "**/*.md"
         ];
-
         formatter = {
           indentStyle = "space";
           indentWidth = 2;

@@ -1,18 +1,18 @@
-local lint = require("lint")
+local ok, lint = pcall(require, "lint")
+if not ok then
+  return
+end
 
 lint.linters_by_ft = {
-	nix = { "statix", "deadnix" },
+  python = { "ruff" },
+  sh = { "shfmt" },
 }
 
-local group = vim.api.nvim_create_augroup("NvimLint", {
-	clear = true,
-})
-
-vim.api.nvim_create_autocmd({ "BufReadPost", "BufWritePost" }, {
-	group = group,
-	callback = function(args)
-		if vim.bo[args.buf].buftype == "" then
-			lint.try_lint()
-		end
-	end,
+vim.api.nvim_create_autocmd({ "BufWritePost", "BufReadPost", "InsertLeave" }, {
+  callback = function()
+    local ft = vim.bo.filetype
+    if lint.linters_by_ft[ft] and #lint.linters_by_ft[ft] > 0 then
+      lint.try_lint()
+    end
+  end,
 })

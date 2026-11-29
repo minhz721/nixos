@@ -5,12 +5,12 @@ if vim.fn.has("nvim-0.11") ~= 1 then
   return
 end
 
--- Use fzf-lua when it is loaded, otherwise fall back to the native LSP function.
-local function pick(fzf_fn, native)
+-- Use the Snacks picker when available, otherwise fall back to the native LSP function.
+local function pick(source, native)
   return function()
-    local ok, fzf = pcall(require, "fzf-lua")
-    if ok and type(fzf[fzf_fn]) == "function" then
-      fzf[fzf_fn]()
+    local ok, snacks = pcall(require, "snacks")
+    if ok and snacks.picker and type(snacks.picker[source]) == "function" then
+      snacks.picker[source]()
     else
       native()
     end
@@ -33,18 +33,12 @@ vim.api.nvim_create_autocmd("LspAttach", {
     map("n", "gD", vim.lsp.buf.declaration, opts)
     map("n", "gi", pick("lsp_implementations", vim.lsp.buf.implementation), opts)
     map("n", "gr", pick("lsp_references", vim.lsp.buf.references), opts)
-    map("n", "gy", pick("lsp_typedefs", vim.lsp.buf.type_definition), opts)
+    map("n", "gy", pick("lsp_type_definitions", vim.lsp.buf.type_definition), opts)
     map("n", "K", vim.lsp.buf.hover, opts)
 
-    map("n", "<leader>rn", function()
-      if vim.fn.exists(":IncRename") == 2 then
-        vim.api.nvim_feedkeys(":IncRename " .. vim.fn.expand("<cword>"), "n", false)
-      else
-        vim.lsp.buf.rename()
-      end
-    end, opts)
+    map("n", "<leader>rn", vim.lsp.buf.rename, opts)
 
-    map("n", "<leader>ca", pick("lsp_code_actions", vim.lsp.buf.code_action), opts)
+    map("n", "<leader>ca", vim.lsp.buf.code_action, opts)
     map("n", "<leader>cd", vim.diagnostic.open_float, opts)
 
     map("n", "<leader>ih", function()
@@ -91,7 +85,6 @@ local servers = {
     settings = {
       ["nil"] = {
         formatting = { command = { "nixfmt" } },
-        -- statix / deadnix (nvim-lint) already report these.
         diagnostics = { ignored = { "unused_binding", "unused_with" } },
       },
     },

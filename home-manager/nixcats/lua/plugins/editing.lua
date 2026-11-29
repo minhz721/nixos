@@ -1,40 +1,53 @@
 local map = vim.keymap.set
 
 require("nvim-ts-autotag").setup({})
-require("nvim-surround").setup({})
 
 local ok_tsc, tsc = pcall(require, "ts-comments")
 if ok_tsc then
-	tsc.setup({})
+  tsc.setup({})
 end
 
-local ok_ai, ai = pcall(require, "mini.ai")
-if ok_ai then
-	ai.setup({
-		n_lines = 500,
-		custom_textobjects = {
-			f = ai.gen_spec.treesitter({ a = "@function.outer", i = "@function.inner" }),
-			c = ai.gen_spec.treesitter({ a = "@class.outer", i = "@class.inner" }),
-			a = ai.gen_spec.treesitter({ a = "@parameter.outer", i = "@parameter.inner" }),
-		},
-	})
+local ok_todo, todo = pcall(require, "todo-comments")
+if ok_todo then
+  todo.setup({
+    highlight = { multiline = true },
+    search = { command = "rg" },
+  })
+
+  map("n", "]t", function()
+    todo.jump_next()
+  end, { desc = "Next TODO comment" })
+  map("n", "[t", function()
+    todo.jump_prev()
+  end, { desc = "Previous TODO comment" })
 end
 
-require("todo-comments").setup({
-	highlight = { multiline = true },
-	search = { command = "rg" },
-})
-
-vim.api.nvim_create_autocmd("InsertEnter", {
-	once = true,
-	callback = function()
-		require("nvim-autopairs").setup({ check_ts = true })
-	end,
-})
-
-map("n", "]t", function()
-	require("todo-comments").jump_next()
-end, { desc = "Next TODO comment" })
-map("n", "[t", function()
-	require("todo-comments").jump_prev()
-end, { desc = "Previous TODO comment" })
+local ok_rd_setup, rd_setup = pcall(require, "rainbow-delimiters.setup")
+if ok_rd_setup then
+  local ok_rd, rd = pcall(require, "rainbow-delimiters")
+  if ok_rd then
+    rd_setup({
+      strategy = {
+        [""] = rd.strategy["global"],
+        vim = rd.strategy["local"],
+      },
+      query = {
+        [""] = "rainbow-delimiters",
+        lua = "rainbow-blocks",
+      },
+      priority = {
+        [""] = 110,
+        lua = 210,
+      },
+      highlight = {
+        "RainbowDelimiterRed",
+        "RainbowDelimiterYellow",
+        "RainbowDelimiterBlue",
+        "RainbowDelimiterOrange",
+        "RainbowDelimiterGreen",
+        "RainbowDelimiterViolet",
+        "RainbowDelimiterCyan",
+      },
+    })
+  end
+end

@@ -10,17 +10,7 @@ map({ "n", "x" }, "<leader>w", "<Esc><cmd>write<CR>", {
   desc = "Write file and return to Normal mode",
 })
 
--- -- Select all
--- map({ "n", "i", "x" }, "<C-a>", function()
---   local mouse = vim.o.mouse
---   vim.o.mouse = ""
---   vim.cmd("normal! \27")
---   vim.cmd("normal! ggVG")
---   vim.o.mouse = mouse
--- end, {
---   desc = "Select all",
--- })
-
+-- Select all
 map("n", "<C-a>", "gg<S-v>G", {
   desc = "Select all",
 })
@@ -55,48 +45,19 @@ map("x", "<C-A-down>", ":t'><cr>gv", { silent = true, desc = "Duplicate selectio
 map("x", "<C-A-up>", ":t'<-1<cr>gv", { silent = true, desc = "Duplicate selection up" })
 
 -- Move lines & indentation
-map("n", "<A-j>", "<cmd>m .+1<cr>==", { desc = "Move line down" })
-map("n", "<A-k>", "<cmd>m .-2<cr>==", { desc = "Move line up" })
+-- Normal/Visual <A-h/j/k/l> are provided by mini.move (plugins/mini.lua).
 map("i", "<A-j>", "<Esc><cmd>m .+1<cr>==gi", { desc = "Move line down" })
 map("i", "<A-k>", "<Esc><cmd>m .-2<cr>==gi", { desc = "Move line up" })
-map("x", "<A-j>", ":m '>+1<cr>gv=gv", { silent = true, desc = "Move selection down" })
-map("x", "<A-k>", ":m '<-2<cr>gv=gv", { silent = true, desc = "Move selection up" })
 map("x", "<Tab>", ">gv", { desc = "Indent selection" })
 map("x", "<S-Tab>", "<gv", { desc = "Outdent selection" })
 
--- Buffer navigation & close
-map("n", "<Tab>", "<cmd>BufferLineCycleNext<CR>", {
+-- Buffer navigation
+map("n", "<Tab>", "<cmd>bnext<CR>", {
   desc = "Next buffer",
 })
-map("n", "<S-Tab>", "<cmd>BufferLineCyclePrev<CR>", {
+map("n", "<S-Tab>", "<cmd>bprevious<CR>", {
   desc = "Previous buffer",
 })
-map("n", "<leader>ba", function()
-  local ok, snacks = pcall(require, "snacks")
-  if ok then
-    snacks.bufdelete.all()
-  else
-    vim.cmd("%bdelete!")
-  end
-end, {
-  silent = true,
-  desc = "Close all open buffers",
-})
-
-map("n", "<leader>bd", function()
-  local ok, snacks = pcall(require, "snacks")
-  if ok then
-    snacks.bufdelete()
-  else
-    vim.cmd("bdelete")
-  end
-end, { desc = "Close current buffer" })
-map("n", "<leader>bo", function()
-  local ok, snacks = pcall(require, "snacks")
-  if ok then
-    snacks.bufdelete.other()
-  end
-end, { desc = "Close other buffers" })
 
 -- Leader shortcuts
 map("n", "<leader>/", "gcc", {
