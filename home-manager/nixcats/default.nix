@@ -33,7 +33,6 @@ let
     "nix"
     "python"
     "query"
-    "regex"
     "rust"
     "toml"
     "tsx"
@@ -79,7 +78,6 @@ in
           "gitsigns-nvim"
           "nvim-lspconfig"
           "conform-nvim"
-          "nvim-lint"
           "nvim-ts-autotag"
           "ts-comments-nvim"
           "todo-comments-nvim"
@@ -90,6 +88,7 @@ in
           "friendly-snippets"
 
           # VeryLazy / On-demand
+          "flash-nvim"
           "which-key-nvim"
           "render-markdown-nvim"
         ];

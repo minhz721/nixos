@@ -3,6 +3,20 @@ vim.g.maplocalleader = ","
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 
+for _, name in ipairs({
+  "gzip",
+  "tarPlugin",
+  "zipPlugin",
+  "tutor_mode_plugin",
+  "2html_plugin",
+  "remote_plugins",
+}) do
+  vim.g["loaded_" .. name] = 1
+end
+for _, name in ipairs({ "python3", "ruby", "perl", "node" }) do
+  vim.g["loaded_" .. name .. "_provider"] = 0
+end
+
 local opt = vim.opt
 opt.number = true
 opt.relativenumber = true

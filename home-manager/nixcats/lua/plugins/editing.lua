@@ -28,7 +28,13 @@ if ok_rd_setup then
   if ok_rd then
     rd_setup({
       strategy = {
-        [""] = rd.strategy["global"],
+        [""] = function()
+          -- Disabled for very large files
+          if vim.fn.line("$") > 10000 then
+            return nil
+          end
+          return rd.strategy["global"]
+        end,
         vim = rd.strategy["local"],
       },
       query = {

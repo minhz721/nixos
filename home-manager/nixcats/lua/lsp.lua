@@ -133,11 +133,6 @@ local servers = {
     filetypes = { "css", "scss", "less" },
   },
 
-  jsonls = {
-    cmd = { "vscode-json-language-server", "--stdio" },
-    filetypes = { "json", "jsonc" },
-  },
-
   emmet_language_server = {
     cmd = { "emmet-language-server", "--stdio" },
     filetypes = {
@@ -190,16 +185,8 @@ vim.g.rustaceanvim = {
     default_settings = rust_analyzer_settings,
   },
 }
-local has_rustaceanvim = #vim.api.nvim_get_runtime_file("ftplugin/rust.lua", false) > 0
-
-if not has_rustaceanvim then
-  servers.rust_analyzer = {
-    cmd = { "rust-analyzer" },
-    filetypes = { "rust" },
-    root_markers = { "Cargo.toml", "rust-project.json", ".git" },
-    settings = rust_analyzer_settings,
-  }
-end
+-- rust-analyzer is started by rustaceanvim only (it is packadd'ed on the first Rust
+-- buffer, see plugins/rust.lua). Do not enable it here as well, or it runs twice.
 
 for name, config in pairs(servers) do
   vim.lsp.config(name, config)

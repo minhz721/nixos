@@ -5,7 +5,12 @@ require("snacks").setup({
   picker = { enabled = true },
   notifier = { enabled = true, timeout = 3000 },
   input = { enabled = true },
-  indent = { enabled = true, char = "│", animate = { enabled = false } },
+  indent = {
+    enabled = true,
+    char = "│",
+    animate = { enabled = false },
+    scope = { enabled = false },
+  },
   scroll = {
     enabled = true,
     animate = { duration = { step = 10, total = 100 }, easing = "linear" },
