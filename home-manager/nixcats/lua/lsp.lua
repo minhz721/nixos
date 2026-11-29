@@ -29,6 +29,11 @@ vim.api.nvim_create_autocmd("LspAttach", {
       silent = true,
     }
 
+    -- Enable inlay hints by default if supported
+    if vim.lsp.inlay_hint and vim.lsp.inlay_hint.enable then
+      vim.lsp.inlay_hint.enable(true, { bufnr = ev.buf })
+    end
+
     map("n", "gd", pick("lsp_definitions", vim.lsp.buf.definition), opts)
     map("n", "gD", vim.lsp.buf.declaration, opts)
     map("n", "gi", pick("lsp_implementations", vim.lsp.buf.implementation), opts)
@@ -37,7 +42,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
     map("n", "K", vim.lsp.buf.hover, opts)
 
     map("n", "<leader>rn", vim.lsp.buf.rename, opts)
-
     map("n", "<leader>ca", vim.lsp.buf.code_action, opts)
     map("n", "<leader>cd", vim.diagnostic.open_float, opts)
 
@@ -86,6 +90,11 @@ local servers = {
       ["nil"] = {
         formatting = { command = { "nixfmt" } },
         diagnostics = { ignored = { "unused_binding", "unused_with" } },
+        nix = {
+          flake = {
+            autoArchive = true,
+          },
+        },
       },
     },
   },
@@ -121,6 +130,7 @@ local servers = {
       "biome.json",
       "biome.jsonc",
     },
+    workspace_required = true,
   },
 
   html = {
@@ -131,11 +141,6 @@ local servers = {
   cssls = {
     cmd = { "vscode-css-language-server", "--stdio" },
     filetypes = { "css", "scss", "less" },
-  },
-
-  jsonls = {
-    cmd = { "vscode-json-language-server", "--stdio" },
-    filetypes = { "json", "jsonc" },
   },
 
   emmet_language_server = {
@@ -177,6 +182,9 @@ local servers = {
       ".ruff.toml",
       ".git",
     },
+    on_attach = function(client)
+      client.server_capabilities.hoverProvider = false
+    end,
   },
 
   taplo = {
@@ -190,16 +198,6 @@ vim.g.rustaceanvim = {
     default_settings = rust_analyzer_settings,
   },
 }
-local has_rustaceanvim = #vim.api.nvim_get_runtime_file("ftplugin/rust.lua", false) > 0
-
-if not has_rustaceanvim then
-  servers.rust_analyzer = {
-    cmd = { "rust-analyzer" },
-    filetypes = { "rust" },
-    root_markers = { "Cargo.toml", "rust-project.json", ".git" },
-    settings = rust_analyzer_settings,
-  }
-end
 
 for name, config in pairs(servers) do
   vim.lsp.config(name, config)

@@ -5,10 +5,15 @@ require("snacks").setup({
   picker = { enabled = true },
   notifier = { enabled = true, timeout = 3000 },
   input = { enabled = true },
-  indent = { enabled = true, char = "│", animate = { enabled = false } },
   scroll = {
     enabled = true,
     animate = { duration = { step = 10, total = 100 }, easing = "linear" },
+  },
+  indent = {
+    enabled = true,
+    char = "│",
+    animate = { enabled = false },
+    scope = { enabled = true },
   },
   bigfile = { enabled = true },
   quickfile = { enabled = true },
@@ -40,12 +45,11 @@ map("n", "<leader>fk", pick("keymaps"), { desc = "Search keymaps" })
 map("n", "<leader>fC", pick("commands"), { desc = "Commands" })
 map("n", "<leader>fR", pick("resume"), { desc = "Resume last search" })
 
--- LSP / diagnostics / TODO
+-- LSP / diagnostics
 map("n", "<leader>fs", pick("lsp_symbols"), { desc = "Document symbols" })
 map("n", "<leader>fS", pick("lsp_workspace_symbols"), { desc = "Workspace symbols" })
 map("n", "<leader>fd", pick("diagnostics_buffer"), { desc = "Document diagnostics" })
 map("n", "<leader>fD", pick("diagnostics"), { desc = "Workspace diagnostics" })
-map("n", "<leader>ft", pick("todo_comments"), { desc = "TODO comments" })
 
 -- Words / notifications
 map({ "n", "t" }, "]]", function()
@@ -95,5 +99,4 @@ pcall(function()
   Snacks.toggle.option("relativenumber", { name = "Relative number" }):map("<leader>tn")
   Snacks.toggle.diagnostics():map("<leader>td")
   Snacks.toggle.treesitter():map("<leader>tT")
-  Snacks.toggle.indent():map("<leader>ti")
 end)

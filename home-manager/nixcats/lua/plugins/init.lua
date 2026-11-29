@@ -1,20 +1,20 @@
--- Core UI plugins loaded immediately (which-key loads at VeryLazy)
-require("plugins.snacks")
+-- Core UI loaded immediately: mini (icons / statusline / tabline) and snacks
 require("plugins.mini")
-
+require("plugins.snacks")
 -- Key-triggered lazy tools (loaded on first keypress)
 require("plugins.undo-tree")
-
--- 1. VeryLazy: Load non-critical UI helpers after UI is settled
+-- 1. VeryLazy: which-key and the mini editing modules, after the UI is settled
 vim.api.nvim_create_autocmd("User", {
   pattern = "VeryLazy",
   once = true,
   callback = function()
     pcall(vim.cmd.packadd, "which-key.nvim")
 
-    local ok, err = pcall(require, "plugins.which-key")
-    if not ok then
-      vim.notify(("Failed to load plugins.which-key:\n%s"):format(err), vim.log.levels.WARN)
+    for _, mod in ipairs({ "plugins.which-key", "plugins.mini-edit" }) do
+      local ok, err = pcall(require, mod)
+      if not ok then
+        vim.notify(("Failed to load %s:\n%s"):format(mod, err), vim.log.levels.WARN)
+      end
     end
   end,
 })
@@ -34,21 +34,16 @@ vim.api.nvim_create_autocmd({ "BufReadPre", "BufNewFile" }, {
   callback = function()
     local file_plugins = {
       "gitsigns.nvim",
-      "nvim-lspconfig",
       "conform.nvim",
-      "nvim-lint",
       "nvim-ts-autotag",
-      "ts-comments-nvim",
-      "todo-comments.nvim",
+      "ts-comments.nvim",
       "rainbow-delimiters.nvim",
-      "nvim-treesitter-textobjects",
     }
     for _, p in ipairs(file_plugins) do
       pcall(vim.cmd.packadd, p)
     end
 
     require("lsp")
-    require("linter")
     require("plugins.gitsigns")
     require("plugins.conform")
     require("plugins.editing")
