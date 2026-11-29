@@ -20,7 +20,7 @@
   # Storage: TRIM định kỳ cho NVMe/SSD
   services.fstrim.enable = true;
 
-  # 5. Graphics: Vega 7 iGPU
+  # Graphics: Vega 7 iGPU
   hardware.amdgpu.initrd.enable = true;
   hardware.graphics = {
     enable = true;

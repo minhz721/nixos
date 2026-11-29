@@ -25,7 +25,6 @@
 
     # Core CLI & Archives
     fastfetch
-    btop
 
     # System Themes / Icons
     gnome-themes-extra

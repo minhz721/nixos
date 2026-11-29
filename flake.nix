@@ -1,6 +1,5 @@
 {
   description = "NixOS configuration";
-
   inputs = {
     # Stable
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
@@ -30,8 +29,7 @@
     }@inputs:
     let
       system = "x86_64-linux";
-      user = "leomin"; # Dùng chung cho cả username và hostname
-
+      user = "leomin";
       # package unstable
       pkgsUnstable = import inputs.nixpkgs-unstable {
         inherit system;
@@ -41,7 +39,6 @@
     {
       nixosConfigurations.${user} = nixpkgs.lib.nixosSystem {
         inherit system;
-
         specialArgs = {
           inherit
             inputs
@@ -49,7 +46,6 @@
             user
             ;
         };
-
         modules = [
           ./configuration.nix
           home-manager.nixosModules.home-manager
@@ -58,7 +54,6 @@
               useGlobalPkgs = true;
               useUserPackages = true;
               backupFileExtension = "bak";
-
               extraSpecialArgs = {
                 inherit
                   inputs
@@ -66,7 +61,6 @@
                   user
                   ;
               };
-
               users.${user} = import ./home-manager/default.nix;
             };
           }
