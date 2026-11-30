@@ -43,19 +43,6 @@
     };
   };
 
-  # Atuin
-  programs.atuin = {
-    enable = true;
-    enableFishIntegration = true;
-
-    settings = {
-      style = "compact";
-      inline_height = 20;
-      show_preview = true;
-      enter_accept = false;
-    };
-  };
-
   # FZF
   programs.fzf = {
     enable = true;

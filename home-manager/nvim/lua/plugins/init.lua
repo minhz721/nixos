@@ -3,6 +3,7 @@ require("plugins.mini")
 require("plugins.snacks")
 -- Key-triggered lazy tools (loaded on first keypress)
 require("plugins.undo-tree")
+
 -- 1. VeryLazy: which-key and the mini editing modules, after the UI is settled
 vim.api.nvim_create_autocmd("User", {
   pattern = "VeryLazy",

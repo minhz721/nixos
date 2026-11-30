@@ -9,7 +9,7 @@
     ./gtk.nix
     ./thorium.nix
     ./ghostty.nix
-    ./nixcats
+    ./nvim
     ./fuzzel
     ./sway.nix
     ./waybar.nix

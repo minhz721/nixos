@@ -113,8 +113,6 @@ local servers = {
       "package.json",
       ".git",
     },
-    -- Use the TypeScript version of the project instead of the bundled one
-    -- (nvim-lspconfig used to set this for us).
     settings = { vtsls = { autoUseWorkspaceTsdk = true } },
   },
 

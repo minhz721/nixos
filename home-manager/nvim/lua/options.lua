@@ -8,7 +8,7 @@ for _, name in ipairs({
   "gzip",
   "tarPlugin",
   "zipPlugin",
-  "tutor_mode_plugin",
+  "tutor",
   "2html_plugin",
   "remote_plugins",
 }) do
