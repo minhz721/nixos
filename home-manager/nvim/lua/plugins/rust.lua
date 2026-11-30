@@ -8,6 +8,13 @@ local function ensure_rustaceanvim()
   pcall(vim.cmd.packadd, "rustaceanvim")
 end
 
+-- Load rustaceanvim BEFORE FileType fires so its ftplugin attaches LSP on the first .rs file
+vim.api.nvim_create_autocmd({ "BufReadPre", "BufNewFile" }, {
+  pattern = "*.rs",
+  once = true,
+  callback = ensure_rustaceanvim,
+})
+
 vim.api.nvim_create_autocmd("FileType", {
   pattern = "rust",
   callback = function(args)

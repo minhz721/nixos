@@ -2,7 +2,56 @@ local map = vim.keymap.set
 
 require("snacks").setup({
   explorer = { enabled = true, replace_netrw = true },
-  picker = { enabled = true },
+  picker = {
+    enabled = true,
+    actions = {
+      replace_matches = function(picker)
+        local search = picker.input:get()
+        if not search or search == "" then
+          vim.notify("Search", vim.log.levels.WARN)
+          return
+        end
+
+        local items = picker:selected({ fallback = true })
+        if #items == 0 then
+          return
+        end
+
+        local qf_items = {}
+        for _, item in ipairs(items) do
+          local file = item.file or (item.buf and vim.api.nvim_buf_get_name(item.buf))
+          if file and file ~= "" then
+            table.insert(qf_items, {
+              filename = file,
+              lnum = item.pos and item.pos[1] or 1,
+              col = item.pos and item.pos[2] or 1,
+              text = item.text or "",
+            })
+          end
+        end
+
+        vim.fn.setqflist({}, " ", { title = "Replace: " .. search, items = qf_items })
+        picker:close()
+
+        vim.ui.input({ prompt = string.format("Replace '%s' with: ", search) }, function(replace)
+          if not replace then
+            return
+          end
+          local esc_old = vim.fn.escape(search, "/\\")
+          local esc_new = vim.fn.escape(replace, "/\\&")
+          vim.cmd(string.format("silent! cfdo %%s/%s/%s/ge | update", esc_old, esc_new))
+          vim.notify(string.format("Replaced '%s' -> '%s'", search, replace))
+        end)
+      end,
+    },
+    win = {
+      input = {
+        keys = {
+          ["<C-r>"] = { "replace_matches", mode = { "i", "n" } },
+        },
+      },
+    },
+  },
   notifier = { enabled = true, timeout = 3000 },
   input = { enabled = true },
   scroll = {
