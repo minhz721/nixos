@@ -4,12 +4,12 @@ Welcome to my personal **NixOS** configuration repository. This setup manages my
 
 ## ✨ Features
 
-- **Nix Flakes (26.05 & Unstable)**: Reproducible dependency management with locked package versions (`flake.lock`) alongside bleeding-edge packages via `nixpkgs-unstable`, `nixCats`, and `noctalia-greeter`.
+- **Nix Flakes (26.05 & Unstable)**: Reproducible dependency management with locked package versions (`flake.lock`) alongside bleeding-edge packages via `nixpkgs-unstable`, `nix-wrapper-modules`, and `noctalia-greeter`.
 - **Single-Variable User & Host**: Parameterized `user` variable in `flake.nix` controlling system user, `hostname`, greeter defaults, and Home Manager paths from one place.
-- **Home Manager**: Declarative user environments including terminals (`alacritty`, `ghostty`), editors (`neovim` via `nixCats`, `sublime-text`), multiplexer (`tmux`), shell (`fish`), and file manager (`nemo` with custom archive extraction).
+- **Home Manager**: Declarative user environments including terminals (`alacritty`, `ghostty`), editors (`neovim` wrapped via `nix-wrapper-modules`, `sublime-text`), multiplexer (`tmux`), shell (`fish`), and file manager (`nemo` with custom archive extraction).
 - **SwayFX Window Manager**: Wayland tiling window management with smooth animations and rounded corners, paired with **Noctalia Greeter**, `waybar`, custom `fuzzel` scripts (`control-center.sh`, `wallpaper.sh`), `mako`, and `hyprlock`.
 - **NH (Nix Helper)**: Streamlined system rebuilds and automated garbage collection (`--keep-since 4d --keep 3`).
-- **Vietnamese Input**: Pre-configured `fcitx5` with `fcitx5-lotus` for seamless Vietnamese typing on Wayland.
+- **Vietnamese Input**: Pre-configured `fcitx5` with `fcitx5-bamboo` for seamless Vietnamese typing on Wayland.
 - **Development & Virtualization**: Ready-to-use `Rust` toolchain (`symlinkJoin` from unstable), `Bun`, `Node.js`, `Python (uv/ruff)`, `Docker` (on-demand socket activation), and `Virt-Manager` (QEMU/KVM + SPICE) setups.
 
 ## 📂 Repository Layout
@@ -27,7 +27,7 @@ Welcome to my personal **NixOS** configuration repository. This setup manages my
 │   ├── apps.nix               # GUI/multimedia applications, XDG userDirs & MIME defaults
 │   ├── nemo.nix               # Nemo file manager settings, Ghostty action & extract script
 │   ├── dev.nix                # Rust toolchain, LSPs, formatters, direnv & dev tools
-│   ├── shell.nix              # Fish shell, Starship prompt, Atuin, Eza & Git configuration
+│   ├── shell.nix              # Fish shell, Starship prompt, Eza & Git configuration
 │   ├── tmux.nix               # Tmux multiplexer configuration
 │   ├── sway.nix               # SwayFX keybindings, outputs, Mako & Hyprlock
 │   ├── swaybar.nix            # Alternative Swaybar configuration
@@ -42,7 +42,7 @@ Welcome to my personal **NixOS** configuration repository. This setup manages my
 │   ├── gtk.nix                # GTK, Qt, cursor & font theming (adw-gtk3-dark + Maple Mono NF)
 │   ├── thorium.nix            # Thorium browser with Wayland & VAAPI flags
 │   ├── sublime-text.nix       # Sublime Text configuration
-│   └── nixcats/               # Neovim configuration via nixCats (Lua-based)
+│   └── nvim/                  # Neovim configuration via nix-wrapper-modules (Lua-based)
 │       ├── default.nix
 │       ├── init.lua
 │       └── lua/
@@ -50,7 +50,7 @@ Welcome to my personal **NixOS** configuration repository. This setup manages my
 │   ├── default.nix            # System module aggregator
 │   ├── core.nix               # Bootloader, timezone, locales, user & NH setup
 │   ├── hardware.nix           # AMD GPU, PipeWire audio, Bluetooth, network & Udisks2
-│   ├── desktop.nix            # SwayFX, Noctalia Greeter, Fcitx5-Lotus & system fonts
+│   ├── desktop.nix            # SwayFX, Noctalia Greeter, Fcitx5-Bamboo & system fonts
 │   ├── packages.nix           # Nix Flakes settings, nix-ld & system packages
 │   └── virtualization.nix     # Docker (socket-activated) & Virt-Manager (QEMU/KVM)
 ├── packages/

@@ -18,7 +18,6 @@ vim.opt.sessionoptions = {
   "help",
   "globals",
   "skiprtp",
-  "folds",
 }
 
 local session_dir = vim.fn.stdpath("state") .. "/sessions/"
@@ -130,9 +129,7 @@ for _, name in ipairs({ "pairs", "splitjoin" }) do
   setup_mod(name)
 end
 
--- Text objects: mini.ai defaults (f = function call, a = argument, t = tag, q = quote, ...).
--- The treesitter-based @function / @class objects would need nvim-treesitter-textobjects,
--- which is not installed.
+-- Text objects: mini.ai defaults (f = function call, a = argument, t = tag, q = quote, ...)
 setup_mod("ai", { n_lines = 500 })
 
 -- Hex colour preview (single setup)
