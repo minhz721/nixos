@@ -24,7 +24,7 @@ conform.setup({
     yaml = { "biome" },
     nix = { "nixfmt" },
     lua = { "stylua" },
-    python = { "ruff_format", "ruff_organize_imports" },
+    python = { "ruff_organize_imports", "ruff_format" },
     rust = { "rustfmt" },
     sh = { "shfmt" },
     bash = { "shfmt" },
@@ -39,6 +39,12 @@ conform.setup({
         end
         return args
       end,
+    },
+    stylua = {
+      prepend_args = {
+        "--indent-type", "Spaces",
+        "--indent-width", "2",
+      },
     },
     shfmt = { prepend_args = { "-i", "0" } },
   },
