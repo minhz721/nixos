@@ -57,7 +57,6 @@ opt.confirm = true
 opt.timeoutlen = 400
 opt.ttimeoutlen = 10
 
-opt.path:append("**")
 
 opt.wildmode = {
   "longest:full",

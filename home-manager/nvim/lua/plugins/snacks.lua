@@ -1,10 +1,7 @@
 local map = vim.keymap.set
 
 require("snacks").setup({
-  explorer = {
-    enabled = true,
-    replace_netrw = false,
-  },
+  explorer = { enabled = false },
   indent = {
     enabled = true,
     char = "│",
@@ -15,11 +12,6 @@ require("snacks").setup({
   bigfile = { enabled = true },
   quickfile = { enabled = true },
 })
-
--- Explorer
-map("n", "<leader>e", function()
-  Snacks.explorer()
-end, { desc = "Toggle file explorer" })
 
 -- Lazygit
 map("n", "<leader>gg", function()

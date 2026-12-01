@@ -45,7 +45,7 @@ vim.api.nvim_create_autocmd("BufRead", {
     local ok, crates = pcall(require, "crates")
     if ok then
       crates.setup({
-        lsp = { enabled = true, actions = true, completion = true, hover = true },
+        lsp = { enabled = true, actions = true, completion = true, hover = false },
       })
     end
   end,

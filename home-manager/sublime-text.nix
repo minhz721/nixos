@@ -40,7 +40,6 @@ in
     nerd-fonts.symbols-only
 
     # LSP & Formatters
-    lua-language-server
     stylua
     nixfmt
     biome
@@ -96,11 +95,6 @@ in
           enabled = true;
           command = [ "rust-analyzer" ];
           selector = "source.rust";
-        };
-        lua-language-server = {
-          enabled = true;
-          command = [ "lua-language-server" ];
-          selector = "source.lua";
         };
         vtsls = {
           enabled = true;
