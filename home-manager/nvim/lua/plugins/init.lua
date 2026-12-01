@@ -1,71 +1,59 @@
--- Core UI loaded immediately: mini (icons / statusline / tabline) and snacks
+-- Core UI & editing (loaded immediately at startup)
 require("plugins.mini")
+require("plugins.mini-edit")
 require("plugins.snacks")
+
 -- Key-triggered lazy tools (loaded on first keypress)
 require("plugins.undo-tree")
 require("plugins.grug-far")
+require("plugins.fzf-lua")
 
--- 1. VeryLazy: which-key and the mini editing modules, after the UI is settled
+-- Language-specific lazy tools
+require("plugins.rust")
+
+-- Event-based lazy loading via Neovim's built-in :packadd
+local group = vim.api.nvim_create_augroup("LazyPlugins", { clear = true })
+
 vim.api.nvim_create_autocmd("User", {
+  group = group,
   pattern = "VeryLazy",
   once = true,
   callback = function()
     pcall(vim.cmd.packadd, "which-key.nvim")
-
-    for _, mod in ipairs({ "plugins.which-key", "plugins.mini-edit" }) do
-      local ok, err = pcall(require, mod)
-      if not ok then
-        vim.notify(("Failed to load %s:\n%s"):format(mod, err), vim.log.levels.WARN)
-      end
-    end
+    require("plugins.which-key")
   end,
 })
 
-vim.api.nvim_create_autocmd("UIEnter", {
-  once = true,
-  callback = function()
-    vim.defer_fn(function()
-      vim.api.nvim_exec_autocmds("User", { pattern = "VeryLazy" })
-    end, 50)
-  end,
-})
-
--- 2. BufReadPre / BufNewFile: Load general editing, git, LSP, formatters, and linters on file open
 vim.api.nvim_create_autocmd({ "BufReadPre", "BufNewFile" }, {
+  group = group,
   once = true,
   callback = function()
-    local file_plugins = {
-      "gitsigns.nvim",
+    for _, name in ipairs({
       "conform.nvim",
       "nvim-ts-autotag",
       "ts-comments.nvim",
       "rainbow-delimiters.nvim",
-    }
-    for _, p in ipairs(file_plugins) do
-      pcall(vim.cmd.packadd, p)
+    }) do
+      pcall(vim.cmd.packadd, name)
     end
-
-    require("lsp")
-    require("plugins.gitsigns")
     require("plugins.conform")
     require("plugins.editing")
   end,
 })
 
--- 3. InsertEnter: Load completion engine on entering insert mode
 vim.api.nvim_create_autocmd("InsertEnter", {
+  group = group,
   once = true,
   callback = function()
-    pcall(vim.cmd.packadd, "blink.cmp")
     pcall(vim.cmd.packadd, "friendly-snippets")
-
+    pcall(vim.cmd.packadd, "blink.cmp")
     require("plugins.blink-cmp")
   end,
 })
 
--- 4. FileType: Load language-specific plugins only when needed
 vim.api.nvim_create_autocmd("FileType", {
-  pattern = { "markdown" },
+  group = group,
+  pattern = "markdown",
   once = true,
   callback = function()
     pcall(vim.cmd.packadd, "render-markdown.nvim")
@@ -73,4 +61,13 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
-require("plugins.rust")
+-- Fire VeryLazy after initial UI render
+vim.api.nvim_create_autocmd("UIEnter", {
+  group = group,
+  once = true,
+  callback = function()
+    vim.schedule(function()
+      vim.api.nvim_exec_autocmds("User", { pattern = "VeryLazy", modeline = false })
+    end)
+  end,
+})

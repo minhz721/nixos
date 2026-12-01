@@ -1,9 +1,18 @@
 local map = vim.keymap.set
 local loaded = false
+
 local function grug()
   if not loaded then
     loaded = true
     pcall(vim.cmd.packadd, "grug-far.nvim")
+    local ok, grug_far = pcall(require, "grug-far")
+    if ok then
+      grug_far.setup({
+        keymaps = {
+          close = { n = "q" },
+        },
+      })
+    end
   end
   local ok, grug_far = pcall(require, "grug-far")
   if not ok then

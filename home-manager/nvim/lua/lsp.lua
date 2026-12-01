@@ -5,13 +5,11 @@ if vim.fn.has("nvim-0.11") ~= 1 then
   return
 end
 
--- Use the Snacks picker when available, otherwise fall back to the native LSP function.
+-- Use fzf-lua when available, otherwise fall back to the native LSP function.
 local function pick(source, native)
   return function()
-    local ok, snacks = pcall(require, "snacks")
-    if ok and snacks.picker and type(snacks.picker[source]) == "function" then
-      snacks.picker[source]()
-    else
+    local ok, fzf = pcall(require, "plugins.fzf")
+    if not (ok and fzf.run(source)) then
       native()
     end
   end
