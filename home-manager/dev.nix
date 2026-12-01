@@ -43,7 +43,6 @@ let
     shfmt
     taplo
     emmet-language-server
-    vscode-langservers-extracted
   ];
 in
 {
