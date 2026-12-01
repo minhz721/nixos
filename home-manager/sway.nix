@@ -89,7 +89,7 @@ in
     checkConfig = false;
 
     extraConfig = ''
-      exec --no-startup-id swaymsg workspace 1
+      # exec --no-startup-id swaymsg workspace 1
       client.focused          #f9e2af   #f9e2af   #1e1e2e   #f9e2af     #f9e2af
       client.focused_inactive #313244   #313244   #cdd6f4   #313244     #313244
       client.unfocused        #1e1e2e   #1e1e2e   #cdd6f4   #1e1e2e     #1e1e2e
@@ -117,6 +117,17 @@ in
         };
       };
 
+      workspaceOutputAssign = [
+        {
+          workspace = "1";
+          output = "DP-1";
+        }
+        {
+          workspace = "2";
+          output = "HDMI-A-1";
+        }
+      ];
+
       output = {
         "DP-1" = {
           mode = "2560x1440@200Hz";
@@ -135,6 +146,7 @@ in
         }
         { command = "fcitx5 -d"; }
         { command = "blueman-applet"; }
+        { command = ''swaymsg "workspace 2; workspace 1"''; }
       ];
 
       bars = [

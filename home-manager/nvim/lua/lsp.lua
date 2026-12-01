@@ -82,23 +82,6 @@ local rust_analyzer_settings = {
 }
 
 local servers = {
-  nil_ls = {
-    cmd = { "nil" },
-    filetypes = { "nix" },
-    root_markers = { "flake.nix", ".git" },
-    settings = {
-      ["nil"] = {
-        formatting = { command = { "nixfmt" } },
-        diagnostics = { ignored = { "unused_binding", "unused_with" } },
-        nix = {
-          flake = {
-            autoArchive = true,
-          },
-        },
-      },
-    },
-  },
-
   vtsls = {
     cmd = { "vtsls", "--stdio" },
     filetypes = {

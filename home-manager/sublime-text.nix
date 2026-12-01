@@ -38,8 +38,13 @@ in
     sublime4
     maple-mono.NF
     nerd-fonts.symbols-only
-    stylua
+
+    # LSP & Formatters
     lua-language-server
+    stylua
+    nixfmt
+    biome
+    shfmt
   ];
 
   xdg.configFile = {
@@ -87,18 +92,6 @@ in
       show_diagnostics_panel_on_save = 0;
       lsp_format_on_save = true;
       clients = {
-        nil = {
-          enabled = true;
-          command = [ "nil" ];
-          selector = "source.nix";
-          settings = {
-            nil = {
-              formatting = {
-                command = [ "nixfmt" ];
-              };
-            };
-          };
-        };
         rust-analyzer = {
           enabled = true;
           command = [ "rust-analyzer" ];
@@ -116,6 +109,14 @@ in
             "--stdio"
           ];
           selector = "source.ts | source.tsx | source.js | source.jsx";
+        };
+        ty = {
+          enabled = true;
+          command = [
+            "ty"
+            "server"
+          ];
+          selector = "source.python";
         };
         ruff = {
           enabled = true;
@@ -141,6 +142,13 @@ in
       debug = false;
       format_on_save = true;
       formatters = {
+        nixfmt = {
+          enabled = true;
+          format_on_save = true;
+          syntaxes = [ "nix" ];
+          executable_path = [ "nixfmt" ];
+          args = [ ];
+        };
         biome = {
           enabled = true;
           format_on_save = true;
