@@ -1,9 +1,112 @@
+-- Basic settings
 vim.g.mapleader = ","
 vim.g.maplocalleader = ","
+
+local opt = vim.opt
+
+opt.number = true
+opt.relativenumber = true
+opt.title = true
+opt.wrap = true
+opt.linebreak = true
+opt.scrolloff = 10
+opt.sidescrolloff = 8
+
+-- Indentation
+opt.tabstop = 2
+opt.shiftwidth = 2
+opt.softtabstop = 2
+opt.expandtab = true
+opt.smartindent = true
+opt.shiftround = true
+
+-- Search settings
+opt.ignorecase = true
+opt.smartcase = true
+opt.inccommand = "split"
+
+-- Visual settings
+opt.termguicolors = true
+opt.signcolumn = "yes"
+opt.matchtime = 2
+opt.showmode = false
+opt.pumheight = 15
+opt.pumblend = 10
+opt.conceallevel = 0
+
+-- Completion
+opt.completeopt = {
+  "menu",
+  "menuone",
+  "noselect",
+}
+
+-- File handling
+opt.swapfile = false
+opt.backup = false
+opt.writebackup = false
+opt.undofile = true
+opt.undolevels = 10000
+opt.updatetime = 250
+
+-- Behavior settings
+opt.mouse = "a"
+opt.clipboard = "unnamedplus"
+opt.confirm = true
+
+opt.timeoutlen = 400
+opt.ttimeoutlen = 10
+
+opt.path:append("**")
+
+opt.wildmode = {
+  "longest:full",
+  "full",
+}
+
+opt.wildignore:append({
+  "*/node_modules/*",
+  "*/.git/*",
+  "*/target/*",
+  "*.o",
+  "*.obj",
+  "*.pyc",
+  "*.class",
+  "*.jar",
+})
+
+-- Folding settings (Treesitter)
+opt.foldmethod = "expr"
+opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+opt.foldlevel = 99
+opt.foldlevelstart = 99
+opt.foldenable = true
+
+-- Split behavior
+opt.splitbelow = true
+opt.splitright = true
+opt.splitkeep = "screen"
+opt.equalalways = true
+
+-- List characters
+opt.list = true
+opt.listchars = {
+  tab = "  ",
+  trail = "·",
+  nbsp = "␣",
+}
+
+-- Diff
+opt.fillchars:append({
+  diff = "╱",
+})
+
+opt.diffopt:append("linematch:60")
+
+-- Built-in plugins
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 
--- Skip built-in plugins and providers that are never used (faster startup)
 for _, name in ipairs({
   "gzip",
   "tarPlugin",
@@ -14,50 +117,18 @@ for _, name in ipairs({
 }) do
   vim.g["loaded_" .. name] = 1
 end
-for _, name in ipairs({ "python3", "ruby", "perl", "node" }) do
+
+-- Providers
+for _, name in ipairs({
+  "python3",
+  "ruby",
+  "perl",
+  "node",
+}) do
   vim.g["loaded_" .. name .. "_provider"] = 0
 end
 
-local opt = vim.opt
-opt.number = true
-opt.relativenumber = true
-opt.tabstop = 2
-opt.shiftwidth = 2
-opt.expandtab = true
-opt.smartindent = true
-opt.cursorline = true
-opt.termguicolors = true
-opt.splitbelow = true
-opt.splitright = true
-opt.scrolloff = 8
-opt.clipboard = "unnamedplus"
-opt.undofile = true
-opt.updatetime = 250
-opt.completeopt = { "menu", "menuone", "noselect" }
-opt.mouse = "a"
-opt.wrap = true
-opt.linebreak = true
-opt.signcolumn = "yes"
-opt.conceallevel = 0
-opt.cmdheight = 0
-opt.pumheight = 15
-opt.swapfile = false
-opt.ignorecase = true
-opt.smartcase = true
-opt.inccommand = "split"
-opt.confirm = true
-
--- Show trailing whitespace (replaces mini.trailspace). Tabs stay invisible.
-opt.list = true
-opt.listchars = { tab = "  ", trail = "·", nbsp = "␣" }
-
--- Treesitter folding
-opt.foldmethod = "expr"
-opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
-opt.foldlevel = 99
-opt.foldenable = true
-
--- Floating cmdline and messages (Neovim 0.12 UI2)
+-- UI2 (Neovim 0.12)
 pcall(function()
   require("vim._core.ui2").enable({
     enable = true,
@@ -98,21 +169,34 @@ pcall(function()
   })
 end)
 
--- Theme VSCode
+-- Theme: VSCode
 require("vscode").setup({
   style = "dark",
   transparent = false,
 })
+
 vim.cmd.colorscheme("vscode")
 
--- TODO / FIXME / HACK / NOTE colours. The captures come from the treesitter `comment`
--- parser (a keyword followed by a colon, e.g. `-- TODO: ...`), no plugin needed.
+-- TODO / FIXME / HACK / NOTE highlights
 local comment_tags = {
   ["@comment.todo"] = "#569CD6",
   ["@comment.error"] = "#F44747",
   ["@comment.warning"] = "#DCDCAA",
   ["@comment.note"] = "#4EC9B0",
 }
-for group, bg in pairs(comment_tags) do
-  vim.api.nvim_set_hl(0, group, { fg = "#1E1E1E", bg = bg, bold = true })
+
+local function set_comment_highlights()
+  for group, bg in pairs(comment_tags) do
+    vim.api.nvim_set_hl(0, group, {
+      fg = "#1E1E1E",
+      bg = bg,
+      bold = true,
+    })
+  end
 end
+
+vim.api.nvim_create_autocmd("ColorScheme", {
+  callback = set_comment_highlights,
+})
+
+set_comment_highlights()

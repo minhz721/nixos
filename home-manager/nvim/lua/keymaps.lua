@@ -34,6 +34,9 @@ map({ "n", "x" }, "D", '"_D', { desc = "Delete to end of line without yanking" }
 map({ "n", "x" }, "x", '"_x', { desc = "Delete character without yanking" })
 map({ "n", "x" }, "c", '"_c', { desc = "Change without yanking" })
 map({ "n", "x" }, "C", '"_C', { desc = "Change to end of line without yanking" })
+map({ "n", "x" }, "s", '"_s', { desc = "Substitute without yanking" })
+map({ "n", "x" }, "S", '"_S', { desc = "Substitute line without yanking" })
+map("n", "X", '"_X', { desc = "Delete character before cursor without yanking" })
 map("x", "p", "P", { desc = "Paste over selection without losing clipboard" })
 
 -- Duplicate line up/down

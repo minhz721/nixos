@@ -8,7 +8,7 @@ end
 -- Use fzf-lua when available, otherwise fall back to the native LSP function.
 local function pick(source, native)
   return function()
-    local ok, fzf = pcall(require, "plugins.fzf")
+    local ok, fzf = pcall(require, "plugins.fzf-lua")
     if not (ok and fzf.run(source)) then
       native()
     end
@@ -27,7 +27,14 @@ vim.api.nvim_create_autocmd("LspAttach", {
       silent = true,
     }
 
-    -- Enable inlay hints by default if supported
+    -- Remove Neovim's built-in gr-prefixed LSP maps so `gr` is immediate.
+    for _, lhs in ipairs({ "grn", "gra", "grr", "gri", "grt", "grx" }) do
+      for _, mode in ipairs({ "n", "x" }) do
+        pcall(vim.keymap.del, mode, lhs, { buffer = ev.buf })
+      end
+    end
+
+    -- Enable inlay hints by default if supported.
     if vim.lsp.inlay_hint and vim.lsp.inlay_hint.enable then
       vim.lsp.inlay_hint.enable(true, { bufnr = ev.buf })
     end
@@ -94,7 +101,29 @@ local servers = {
       "package.json",
       ".git",
     },
-    settings = { vtsls = { autoUseWorkspaceTsdk = true } },
+    settings = {
+      vtsls = { autoUseWorkspaceTsdk = true },
+      typescript = {
+        inlayHints = {
+          parameterNames = { enabled = "all" },
+          parameterTypes = { enabled = true },
+          variableTypes = { enabled = true },
+          propertyDeclarationTypes = { enabled = true },
+          functionLikeReturnTypes = { enabled = true },
+          enumMemberValues = { enabled = true },
+        },
+      },
+      javascript = {
+        inlayHints = {
+          parameterNames = { enabled = "all" },
+          parameterTypes = { enabled = true },
+          variableTypes = { enabled = true },
+          propertyDeclarationTypes = { enabled = true },
+          functionLikeReturnTypes = { enabled = true },
+          enumMemberValues = { enabled = true },
+        },
+      },
+    },
   },
 
   biome = {

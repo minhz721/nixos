@@ -35,14 +35,6 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
--- Avoid continuing comments on a new line.
-vim.api.nvim_create_autocmd("BufEnter", {
-  group = group,
-  callback = function(args)
-    vim.bo[args.buf].formatoptions = vim.bo[args.buf].formatoptions:gsub("[cro]", "")
-  end,
-})
-
 local function set_indent(width, expandtab)
   vim.opt_local.expandtab = expandtab
   vim.opt_local.tabstop = width
@@ -85,18 +77,39 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
--- Show cursorline only in the active window (skip special/floating buffers)
-vim.api.nvim_create_autocmd({ "VimEnter", "WinEnter", "BufWinEnter" }, {
+-- Treat hyphens as part of a word only in CSS and HTML.
+vim.api.nvim_create_autocmd("FileType", {
   group = group,
-  callback = function(args)
-    if vim.bo[args.buf].buftype == "" then
-      vim.wo.cursorline = true
-    end
+  pattern = { "css", "html" },
+  callback = function()
+    vim.opt_local.iskeyword:append("-")
   end,
 })
+
+-- Show cursorline only in the active normal, non-floating window.
+local function update_cursorline()
+  local win = vim.api.nvim_get_current_win()
+  local buf = vim.api.nvim_win_get_buf(win)
+  local win_config = vim.api.nvim_win_get_config(win)
+
+  vim.wo[win].cursorline = win_config.relative == "" and vim.bo[buf].buftype == ""
+end
+
+vim.api.nvim_create_autocmd({ "VimEnter", "WinEnter", "BufWinEnter" }, {
+  group = group,
+  callback = update_cursorline,
+})
+
 vim.api.nvim_create_autocmd("WinLeave", {
   group = group,
   callback = function()
     vim.wo.cursorline = false
+  end,
+})
+
+vim.api.nvim_create_autocmd("FileType", {
+  group = group,
+  callback = function()
+    vim.opt_local.formatoptions:remove({ "c", "r", "o" })
   end,
 })

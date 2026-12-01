@@ -106,7 +106,10 @@ let
               # LSP servers
               vtsls
               biome
-              vscode-langservers-extracted
+              rust-analyzer
+              rustfmt
+              lua-language-server
+              nixd
               emmet-language-server
               ty
               ruff
@@ -120,6 +123,7 @@ let
               ripgrep
               fd
               git
+              fzf
               lazygit
             ]
           )
