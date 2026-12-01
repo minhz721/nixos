@@ -35,7 +35,6 @@ let
   ];
 
   devTools = with pkgsUnstable; [
-    nil
     nixfmt
     vtsls
     biome

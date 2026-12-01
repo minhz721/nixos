@@ -84,6 +84,7 @@ let
           # VeryLazy / On-demand
           "which-key-nvim"
           "render-markdown-nvim"
+          "grug-far-nvim"
 
           # IDE / Rust
           "rustaceanvim"
@@ -102,7 +103,6 @@ let
             with pkgsUnstable;
             lib.makeBinPath [
               # LSP servers
-              nil
               vtsls
               biome
               vscode-langservers-extracted

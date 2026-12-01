@@ -17,6 +17,7 @@ require("which-key").setup({
     { "<leader>R", group = "Rust" },
     { "<leader>b", group = "Buffer" },
     { "<leader>t", group = "Toggle" },
+    { "<leader>s", group = "Search / Replace" },
     { "gs", group = "Surround" },
     { "z", group = "Fold" },
     { "za", desc = "Toggle fold" },
