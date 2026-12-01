@@ -129,8 +129,23 @@ for _, name in ipairs({ "pairs", "splitjoin" }) do
   setup_mod(name)
 end
 
--- Text objects: mini.ai defaults (f = function call, a = argument, t = tag, q = quote, ...)
-setup_mod("ai", { n_lines = 500 })
+-- Text objects: mini.ai + Treesitter textobjects
+local ok_ai, ai = pcall(require, "mini.ai")
+if ok_ai then
+  local spec_ts = ai.gen_spec.treesitter
+  ai.setup({
+    n_lines = 500,
+    custom_textobjects = {
+      f = spec_ts({ a = "@function.outer", i = "@function.inner" }),
+      c = spec_ts({ a = "@class.outer", i = "@class.inner" }),
+      o = spec_ts({
+        a = { "@block.outer", "@conditional.outer", "@loop.outer" },
+        i = { "@block.inner", "@conditional.inner", "@loop.inner" },
+      }),
+      a = spec_ts({ a = "@parameter.outer", i = "@parameter.inner" }),
+    },
+  })
+end
 
 -- Hex colour preview (single setup)
 local ok_hi, hipatterns = pcall(require, "mini.hipatterns")

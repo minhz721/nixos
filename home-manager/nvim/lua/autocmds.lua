@@ -22,15 +22,15 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
--- Close help with q.
+-- Close help and ui2 pager windows with q.
 vim.api.nvim_create_autocmd("FileType", {
   group = group,
-  pattern = "help",
+  pattern = { "help", "pager" },
   callback = function(args)
     vim.keymap.set("n", "q", "<cmd>close<CR>", {
       buffer = args.buf,
       silent = true,
-      desc = "Close help window",
+      desc = "Close window",
     })
   end,
 })
@@ -82,5 +82,21 @@ vim.api.nvim_create_autocmd("FileType", {
   pattern = { "nix", "yaml", "toml", "lua" },
   callback = function()
     set_indent(2, true)
+  end,
+})
+
+-- Show cursorline only in the active window (skip special/floating buffers)
+vim.api.nvim_create_autocmd({ "VimEnter", "WinEnter", "BufWinEnter" }, {
+  group = group,
+  callback = function(args)
+    if vim.bo[args.buf].buftype == "" then
+      vim.wo.cursorline = true
+    end
+  end,
+})
+vim.api.nvim_create_autocmd("WinLeave", {
+  group = group,
+  callback = function()
+    vim.wo.cursorline = false
   end,
 })

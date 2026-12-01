@@ -65,13 +65,13 @@ let
           "vscode-nvim"
           "mini-nvim"
           "snacks-nvim"
+          "nvim-treesitter-textobjects"
         ];
       };
       optional = {
         lazy = true;
         data = pick [
           # BufRead / BufNewFile
-          "gitsigns-nvim"
           "conform-nvim"
           "nvim-ts-autotag"
           "ts-comments-nvim"
@@ -85,6 +85,7 @@ let
           "which-key-nvim"
           "render-markdown-nvim"
           "grug-far-nvim"
+          "fzf-lua"
 
           # IDE / Rust
           "rustaceanvim"

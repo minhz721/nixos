@@ -1,5 +1,6 @@
 {
   pkgs,
+  pkgsUnstable,
   lib,
   config,
   ...
@@ -8,14 +9,18 @@ let
   mod = "Mod4";
 in
 {
-  home.packages = with pkgs; [
-    swaybg
-    grim
-    slurp
-    wl-clipboard
-    zenity
-    libnotify
-  ];
+  home.packages =
+    (with pkgs; [
+      swaybg
+      grim
+      slurp
+      wl-clipboard
+      zenity
+      libnotify
+    ])
+    ++ [
+      pkgsUnstable.autotiling-rs
+    ];
 
   services.mako = {
     enable = true;
@@ -147,6 +152,10 @@ in
         { command = "fcitx5 -d"; }
         { command = "blueman-applet"; }
         { command = ''swaymsg "workspace 2; workspace 1"''; }
+        {
+          command = "sh -c 'pkill -x autotiling-rs || true; autotiling-rs'";
+          always = true;
+        }
       ];
 
       bars = [
@@ -244,6 +253,7 @@ in
         "${mod}+Shift+f" = "floating toggle";
         "${mod}+t" = "layout toggle split";
         "${mod}+Shift+b" = "splith";
+        "${mod}+Shift+v" = "splitv";
 
         # Resize
         "${mod}+Ctrl+Left" = "resize shrink width 20 px";
