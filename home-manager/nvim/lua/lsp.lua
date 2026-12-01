@@ -1,5 +1,15 @@
 local map = vim.keymap.set
 
+-- Keep diagnostics in the buffer/signcolumn instead of opening floating windows.
+vim.diagnostic.config({
+  virtual_text = { spacing = 2, source = "if_many" },
+  signs = true,
+  underline = true,
+  update_in_insert = false,
+  severity_sort = true,
+  float = { border = "none", source = "if_many" },
+})
+
 if vim.fn.has("nvim-0.11") ~= 1 then
   vim.notify("This LSP configuration requires Neovim 0.11 or newer.", vim.log.levels.ERROR)
   return
@@ -44,11 +54,9 @@ vim.api.nvim_create_autocmd("LspAttach", {
     map("n", "gi", pick("lsp_implementations", vim.lsp.buf.implementation), opts)
     map("n", "gr", pick("lsp_references", vim.lsp.buf.references), opts)
     map("n", "gy", pick("lsp_type_definitions", vim.lsp.buf.type_definition), opts)
-    map("n", "K", vim.lsp.buf.hover, opts)
 
     map("n", "<leader>rn", vim.lsp.buf.rename, opts)
     map("n", "<leader>ca", vim.lsp.buf.code_action, opts)
-    map("n", "<leader>cd", vim.diagnostic.open_float, opts)
 
     map("n", "<leader>ih", function()
       local enabled = vim.lsp.inlay_hint.is_enabled({ bufnr = ev.buf })
@@ -56,11 +64,11 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end, vim.tbl_extend("force", opts, { desc = "Toggle inlay hints" }))
 
     map("n", "[d", function()
-      vim.diagnostic.jump({ count = -1, float = true })
+      vim.diagnostic.jump({ count = -1, float = false })
     end, opts)
 
     map("n", "]d", function()
-      vim.diagnostic.jump({ count = 1, float = true })
+      vim.diagnostic.jump({ count = 1, float = false })
     end, opts)
   end,
 })

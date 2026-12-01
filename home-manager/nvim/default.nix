@@ -86,6 +86,7 @@ let
           "render-markdown-nvim"
           "grug-far-nvim"
           "fzf-lua"
+          "oil-nvim"
 
           # IDE / Rust
           "rustaceanvim"
@@ -106,10 +107,10 @@ let
               # LSP servers
               vtsls
               biome
+              fzf
               rust-analyzer
               rustfmt
-              lua-language-server
-              nixd
+              vscode-langservers-extracted
               emmet-language-server
               ty
               ruff
@@ -123,7 +124,6 @@ let
               ripgrep
               fd
               git
-              fzf
               lazygit
             ]
           )

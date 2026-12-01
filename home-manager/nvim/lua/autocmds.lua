@@ -18,7 +18,21 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 vim.api.nvim_create_autocmd("FileType", {
   group = group,
   callback = function(args)
-    pcall(vim.treesitter.start, args.buf)
+    local buf = args.buf
+    if vim.bo[buf].buftype ~= "" then
+      return
+    end
+
+    local path = vim.api.nvim_buf_get_name(buf)
+    if path ~= "" then
+      local stat = vim.uv.fs_stat(path)
+      -- Skip parser/highlighter startup for files larger than 1 MiB.
+      if stat and stat.size > 1024 * 1024 then
+        return
+      end
+    end
+
+    pcall(vim.treesitter.start, buf)
   end,
 })
 
@@ -92,7 +106,8 @@ local function update_cursorline()
   local buf = vim.api.nvim_win_get_buf(win)
   local win_config = vim.api.nvim_win_get_config(win)
 
-  vim.wo[win].cursorline = win_config.relative == "" and vim.bo[buf].buftype == ""
+  vim.wo[win].cursorline =
+    win_config.relative == "" and vim.bo[buf].buftype == ""
 end
 
 vim.api.nvim_create_autocmd({ "VimEnter", "WinEnter", "BufWinEnter" }, {
