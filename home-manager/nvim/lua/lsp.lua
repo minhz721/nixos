@@ -115,16 +115,6 @@ local servers = {
     workspace_required = true,
   },
 
-  html = {
-    cmd = { "vscode-html-language-server", "--stdio" },
-    filetypes = { "html" },
-  },
-
-  cssls = {
-    cmd = { "vscode-css-language-server", "--stdio" },
-    filetypes = { "css", "scss", "less" },
-  },
-
   emmet_language_server = {
     cmd = { "emmet-language-server", "--stdio" },
     filetypes = {
