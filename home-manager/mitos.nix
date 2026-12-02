@@ -7,6 +7,8 @@
 }:
 let
   biomeConfigDir = "${config.xdg.configHome}/biome";
+  flakePath = "${config.home.homeDirectory}/nixos";
+  hostName = config.home.username;
   biomeWrapper = pkgs.writeShellScript "biome-wrapper" ''
     dir="$PWD"
     prev=""
@@ -30,7 +32,6 @@ let
 
     exec biome "$@" --config-path ${biomeConfigDir}
   '';
-  # done
   # ── languages.toml building blocks ────────────────────────────────────────
   quote = s: "\"${s}\"";
   servers = names: "[${lib.concatMapStringsSep ", " quote names}]";
@@ -57,6 +58,7 @@ in
 
   xdg.configFile."mitos/config.toml".text = ''
     theme = "dark_plus"
+
     [terminal]
     true-color = true
 
@@ -113,19 +115,58 @@ in
     "C-A-up" = ["extend_line_below", "yank", "paste_before"]
     "C-z" = "undo"
     "C-S-r" = "redo"
-    "C-S-z" = "redo"
     "C-x" = ["goto_line_start", "extend_to_line_bounds", "delete_selection"]
+    "A-j" = "move_lines_down"
+    "A-k" = "move_lines_up"
 
+    # Leader = "," (same layout as <leader> in Neovim)
     [keys.normal.","]
-    "w" = ":write"
-    "q" = ":quit"
-    "f" = "file_picker"
-    "s" = "symbol_picker"
+    label = "Leader"
+    space = "file_picker"
+    w = ":write"
+    q = ":quit"
     "/" = "toggle_comments"
-    "r" = ":config-reload"
-    b.d = ":buffer-close"
-    b.a = ":buffer-close-all"
-    b.b = "buffer_picker"
+
+    [keys.normal.",".b]
+    label = "Buffers"
+    b = "buffer_picker"
+    d = ":buffer-close"
+    o = ":buffer-close-others"
+    a = ":buffer-close-all"
+
+    [keys.normal.",".f]
+    label = "Find"
+    f = "file_picker"
+    g = "search_picker_in_current_working_directory"
+    b = "buffer_picker"
+    s = "lsp_or_syntax_symbol_picker"
+    S = "lsp_or_syntax_workspace_symbol_picker"
+    d = "diagnostics_picker"
+    D = "workspace_diagnostics_picker"
+    C = "command_palette"
+    R = "last_picker"
+
+    [keys.normal.",".c]
+    label = "Code / Format"
+    f = ":format"
+    a = "code_action"
+
+    [keys.normal.",".r]
+    label = "Rename / Reload"
+    n = "rename_symbol"
+    r = ":reload"
+
+    [keys.normal.",".s]
+    label = "Search & Replace"
+    r = "search_picker_in_current_working_directory"
+
+    [keys.normal.",".i]
+    label = "Inlay hints"
+    h = ":toggle lsp.inlay-hints.enable"
+
+    # In the buffer picker (<leader>fb), Ctrl-x closes the selected buffer
+    [keys.buffer-picker]
+    C-x = "close_buffer"
 
     [keys.insert]
     "C-a" = "select_all"
@@ -136,10 +177,11 @@ in
     "C-A-up" = ["normal_mode", "extend_line_below", "yank", "paste_before", "insert_mode"]
     "C-z" = ["normal_mode", "undo", "insert_mode"]
     "C-S-z" = ["normal_mode", "redo", "insert_mode"]
-    "C-S-r" = ["normal_mode", "redo", "insert_mode"]
     "C-x" = ["normal_mode", "goto_line_start", "extend_to_line_bounds", "delete_selection", "insert_mode"]
     "tab" = "insert_tab"
     "S-tab" = "unindent"
+    "A-j" = ["normal_mode", "move_lines_down", "insert_mode"]
+    "A-k" = ["normal_mode", "move_lines_up", "insert_mode"]
 
     [keys.select]
     "C-a" = "select_all"
@@ -149,9 +191,10 @@ in
     "C-A-down" = ["yank", "paste_after"]
     "C-A-up" = ["yank", "paste_before"]
     "C-z" = "undo"
-    "C-S-r" = "redo"
     "C-S-z" = "redo"
     "C-x" = ["delete_selection"]
+    "A-j" = "move_lines_down"
+    "A-k" = "move_lines_up"
   '';
 
   xdg.configFile."mitos/languages.toml".text = ''
@@ -251,13 +294,11 @@ in
     # ── Other languages ─────────────────────────────────────────────────────
     [[language]]
     name = "yaml"
-    language-servers = []
     ${spaces2}
     ${biomeFormatter}
 
     [[language]]
     name = "bash"
-    language-servers = []
     ${tabIndent}
     formatter = { command = "shfmt", args = ["-i", "0"] }
 
@@ -277,7 +318,6 @@ in
 
     [[language]]
     name = "nix"
-    language-servers = []
     ${spaces2}
     formatter = { command = "nixfmt" }
 
@@ -289,7 +329,6 @@ in
 
     [[language]]
     name = "lua"
-    language-servers = []
     ${spaces2}
     formatter = { command = "stylua", args = ["--indent-type", "Spaces", "--indent-width", "2", "--stdin-filepath", "%{buffer_name}", "-"] }
   '';
