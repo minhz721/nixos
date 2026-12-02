@@ -3,7 +3,6 @@
 {
   imports = [
     ./shell.nix
-    ./dev.nix
     ./apps.nix
     ./nemo.nix
     ./gtk.nix

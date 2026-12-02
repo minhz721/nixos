@@ -19,7 +19,8 @@ vim.api.nvim_create_autocmd("FileType", {
   group = group,
   callback = function(args)
     local buf = args.buf
-    if vim.bo[buf].buftype ~= "" then
+    local buftype = vim.bo[buf].buftype
+    if buftype ~= "" and buftype ~= "help" then
       return
     end
 
@@ -100,14 +101,14 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
--- Show cursorline only in the active normal, non-floating window.
+-- Show cursorline only in the active normal (or Oil), non-floating window.
 local function update_cursorline()
   local win = vim.api.nvim_get_current_win()
   local buf = vim.api.nvim_win_get_buf(win)
   local win_config = vim.api.nvim_win_get_config(win)
 
-  vim.wo[win].cursorline =
-    win_config.relative == "" and vim.bo[buf].buftype == ""
+  local normal = vim.bo[buf].buftype == "" or vim.bo[buf].filetype == "oil"
+  vim.wo[win].cursorline = win_config.relative == "" and normal
 end
 
 vim.api.nvim_create_autocmd({ "VimEnter", "WinEnter", "BufWinEnter" }, {

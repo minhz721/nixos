@@ -1,5 +1,6 @@
 {
   inputs,
+  pkgs,
   pkgsUnstable,
   ...
 }:
@@ -48,6 +49,51 @@ let
     p: builtins.filter (g: g != null) (map (n: p.${n} or null) grammars)
   );
 
+  rustToolchain = pkgs.symlinkJoin {
+    name = "rust-toolchain";
+    paths = with pkgsUnstable; [
+      cargo
+      rustc
+      clippy
+      rustfmt
+      rust-analyzer
+    ];
+  };
+
+  rustExtras = with pkgsUnstable; [
+    bacon
+    cargo-nextest
+    cargo-expand
+    cargo-audit
+    cargo-deny
+    cargo-machete
+  ];
+
+  runtimes = with pkgsUnstable; [
+    uv
+    bun
+    nodejs
+  ];
+
+  # LSP servers & formatters (installed in the user profile, so Neovim finds
+  # them on the normal PATH).
+  devTools = with pkgsUnstable; [
+    nixfmt
+    vtsls
+    biome
+    ruff
+    ty
+    shfmt
+    taplo
+    emmet-language-server
+  ];
+
+  editorOnlyTools = with pkgsUnstable; [
+    stylua
+  ];
+
+  nvimPath = pkgsUnstable.lib.makeBinPath editorOnlyTools;
+
   nvimWrapped = inputs.nix-wrapper-modules.wrappers.neovim.wrap {
     pkgs = pkgsUnstable;
     binName = "nvim";
@@ -95,38 +141,14 @@ let
       };
     };
 
-    # Add LSP servers, formatters & CLI tools to Neovim's PATH
+    # Neovim-only tools appended to its PATH (suffix: the system / direnv
+    # versions still win).
     suffixVar = [
       {
         data = [
           "PATH"
           ":"
-          (
-            with pkgsUnstable;
-            lib.makeBinPath [
-              # LSP servers
-              vtsls
-              biome
-              fzf
-              rust-analyzer
-              rustfmt
-              vscode-langservers-extracted
-              emmet-language-server
-              ty
-              ruff
-              taplo
-
-              # Formatters / CLI tools
-              nixfmt
-              stylua
-              shfmt
-              wl-clipboard
-              ripgrep
-              fd
-              git
-              lazygit
-            ]
-          )
+          nvimPath
         ];
       }
     ];
@@ -136,5 +158,44 @@ in
 {
   home.packages = [
     nvimWrapped
+    rustToolchain
+    pkgs.gcc
+    pkgs.bruno
+  ]
+  ++ rustExtras
+  ++ runtimes
+  ++ devTools;
+
+  home.sessionPath = [
+    "$HOME/.bun/bin"
   ];
+
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
+  };
+
+  # Fallback Biome config, used by conform.lua when a project has no biome.json
+  xdg.configFile."biome/biome.json".text = builtins.toJSON {
+    formatter = {
+      enabled = true;
+      indentStyle = "tab";
+      indentWidth = 4;
+    };
+    html.formatter.enabled = true;
+    javascript.formatter.semicolons = "always";
+    overrides = [
+      {
+        includes = [
+          "**/*.yaml"
+          "**/*.yml"
+          "**/*.md"
+        ];
+        formatter = {
+          indentStyle = "space";
+          indentWidth = 2;
+        };
+      }
+    ];
+  };
 }
