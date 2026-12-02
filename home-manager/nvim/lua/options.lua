@@ -28,7 +28,6 @@ opt.inccommand = "split"
 -- Visual settings
 opt.termguicolors = true
 opt.signcolumn = "yes"
-opt.matchtime = 2
 opt.showmode = false
 opt.pumheight = 15
 opt.pumblend = 10
@@ -56,7 +55,6 @@ opt.confirm = true
 
 opt.timeoutlen = 400
 opt.ttimeoutlen = 10
-
 
 opt.wildmode = {
   "longest:full",
@@ -105,6 +103,7 @@ opt.diffopt:append("linematch:60")
 -- Built-in plugins
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
+vim.g.loaded_matchit = 1
 
 for _, name in ipairs({
   "gzip",

@@ -1,12 +1,20 @@
-{ pkgs, ... }:
+{ pkgs, pkgsUnstable, ... }:
 
 {
-  home.packages = with pkgs; [
-    ripgrep
-    curl
-    yq
-    bottom
-  ];
+  home.packages =
+    (with pkgs; [
+      ripgrep
+      curl
+      yq
+      bottom
+    ])
+    ++ (with pkgsUnstable; [
+      # TUI / build tools (see the lg / ld / lsql aliases below)
+      lazydocker
+      lazygit
+      lazysql
+      gnumake
+    ]);
 
   # Eza
   programs.eza = {
@@ -43,10 +51,9 @@
     };
   };
 
-  # FZF
   programs.fzf = {
     enable = true;
-    enableFishIntegration = true;
+    enableFishIntegration = false;
   };
 
   # Zoxide
@@ -100,10 +107,8 @@
     ];
 
     shellAliases = {
-      ls = "eza";
-      ll = "eza -l";
+      # ls, ll and lt are already provided by programs.eza
       la = "eza -la";
-      lt = "eza --tree";
       l = "eza -lah --git --icons";
 
       lg = "lazygit";
@@ -124,7 +129,7 @@
       gaa = "git add --all";
       gcm = "git commit -m";
       gp = "git push";
-      gpf = "git push -f";
+      gpf = "git push --force-with-lease";
       gst = "git status";
       gl = "git log --oneline --graph --decorate";
       gcan = "git commit --amend --no-edit";
@@ -141,13 +146,11 @@
 
   programs.git = {
     enable = true;
-
     settings = {
       user = {
         name = "leomin";
         email = "minhtd721@gmail.com";
       };
-
       init.defaultBranch = "master";
       push.autoSetupRemote = true;
       color.ui = "auto";

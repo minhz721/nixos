@@ -72,6 +72,13 @@ local function save()
       pcall(vim.api.nvim_win_close, win, true)
     end
   end
+  -- Oil is lazy-loaded, so an `oil://` buffer in a session would not restore
+  -- correctly. Drop any that remain (e.g. Oil open in the only window).
+  for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+    if vim.bo[buf].filetype == "oil" then
+      pcall(vim.api.nvim_buf_delete, buf, { force = true })
+    end
+  end
   -- fnameescape also escapes the `%` used in the file name
   vim.cmd("mksession! " .. vim.fn.fnameescape(session_file()))
 end

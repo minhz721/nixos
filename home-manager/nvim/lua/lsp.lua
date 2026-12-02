@@ -15,6 +15,15 @@ if vim.fn.has("nvim-0.11") ~= 1 then
   return
 end
 
+-- Neovim's default `gr*` LSP maps (grn, gra, grr, gri, grt, grx) are GLOBAL, not
+-- buffer-local. They must be removed globally, otherwise our `gr` waits for
+-- `timeoutlen` to see whether another key follows.
+for _, lhs in ipairs({ "grn", "gra", "grr", "gri", "grt", "grx" }) do
+  for _, mode in ipairs({ "n", "x" }) do
+    pcall(vim.keymap.del, mode, lhs)
+  end
+end
+
 -- Use fzf-lua when available, otherwise fall back to the native LSP function.
 local function pick(source, native)
   return function()
@@ -32,16 +41,8 @@ local group = vim.api.nvim_create_augroup("UserLspKeymaps", {
 vim.api.nvim_create_autocmd("LspAttach", {
   group = group,
   callback = function(ev)
-    local opts = {
-      buffer = ev.buf,
-      silent = true,
-    }
-
-    -- Remove Neovim's built-in gr-prefixed LSP maps so `gr` is immediate.
-    for _, lhs in ipairs({ "grn", "gra", "grr", "gri", "grt", "grx" }) do
-      for _, mode in ipairs({ "n", "x" }) do
-        pcall(vim.keymap.del, mode, lhs, { buffer = ev.buf })
-      end
+    local function nmap(lhs, rhs, desc)
+      map("n", lhs, rhs, { buffer = ev.buf, silent = true, desc = desc })
     end
 
     -- Enable inlay hints by default if supported.
@@ -49,27 +50,27 @@ vim.api.nvim_create_autocmd("LspAttach", {
       vim.lsp.inlay_hint.enable(true, { bufnr = ev.buf })
     end
 
-    map("n", "gd", pick("lsp_definitions", vim.lsp.buf.definition), opts)
-    map("n", "gD", vim.lsp.buf.declaration, opts)
-    map("n", "gi", pick("lsp_implementations", vim.lsp.buf.implementation), opts)
-    map("n", "gr", pick("lsp_references", vim.lsp.buf.references), opts)
-    map("n", "gy", pick("lsp_type_definitions", vim.lsp.buf.type_definition), opts)
+    nmap("gd", pick("lsp_definitions", vim.lsp.buf.definition), "Go to definition")
+    nmap("gD", vim.lsp.buf.declaration, "Go to declaration")
+    nmap("gi", pick("lsp_implementations", vim.lsp.buf.implementation), "Go to implementation")
+    nmap("gr", pick("lsp_references", vim.lsp.buf.references), "References")
+    nmap("gy", pick("lsp_type_definitions", vim.lsp.buf.type_definition), "Go to type definition")
 
-    map("n", "<leader>rn", vim.lsp.buf.rename, opts)
-    map("n", "<leader>ca", vim.lsp.buf.code_action, opts)
+    nmap("<leader>rn", vim.lsp.buf.rename, "Rename symbol")
+    nmap("<leader>ca", vim.lsp.buf.code_action, "Code action")
 
-    map("n", "<leader>ih", function()
+    nmap("<leader>ih", function()
       local enabled = vim.lsp.inlay_hint.is_enabled({ bufnr = ev.buf })
       vim.lsp.inlay_hint.enable(not enabled, { bufnr = ev.buf })
-    end, vim.tbl_extend("force", opts, { desc = "Toggle inlay hints" }))
+    end, "Toggle inlay hints")
 
-    map("n", "[d", function()
+    nmap("[d", function()
       vim.diagnostic.jump({ count = -1, float = false })
-    end, opts)
+    end, "Previous diagnostic")
 
-    map("n", "]d", function()
+    nmap("]d", function()
       vim.diagnostic.jump({ count = 1, float = false })
-    end, opts)
+    end, "Next diagnostic")
   end,
 })
 
