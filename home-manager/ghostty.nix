@@ -47,9 +47,9 @@
         "ctrl+v=paste_from_clipboard"
 
         # Split panes
-        "alt+p=new_split:right"
-        "alt+n=new_split:down"
-        "alt+x=close_surface"
+        "alt+shift+p=new_split:right"
+        "alt+shift+n=new_split:down"
+        "alt+shift+x=close_surface"
 
         # Move focus between panes
         "alt+left=goto_split:left"
