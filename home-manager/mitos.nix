@@ -126,6 +126,7 @@ in
     w = ":write"
     q = ":quit"
     "/" = "toggle_comments"
+    e = "file_explorer_in_current_buffer_directory"
 
     [keys.normal.",".b]
     label = "Buffers"
