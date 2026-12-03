@@ -20,6 +20,8 @@ let
     "css"
     "comment"
     "diff"
+    "dockerfile"
+    "fish"
     "git_config"
     "gitcommit"
     "gitignore"

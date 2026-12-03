@@ -33,6 +33,12 @@ opt.pumheight = 15
 opt.pumblend = 10
 opt.conceallevel = 0
 
+-- Native float / popup borders (winborder: 0.11+, pumborder: 0.12+).
+vim.o.winborder = "rounded"
+if vim.fn.exists("&pumborder") == 1 then
+  vim.o.pumborder = "rounded"
+end
+
 -- Completion
 opt.completeopt = {
   "menu",
