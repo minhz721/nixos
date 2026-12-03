@@ -44,11 +44,11 @@
       };
       cpu = {
         format = "CPU: {usage}%";
-        interval = 3;
+        interval = 5;
       };
       memory = {
         format = "RAM: {used}GB";
-        interval = 3;
+        interval = 5;
       };
       pulseaudio = {
         format = "{icon} {volume}%";
@@ -79,7 +79,7 @@
         critical-threshold = 80;
         format-critical = "󰈸 {temperatureC}°C";
         format = " {temperatureC}°C";
-        interval = 2;
+        interval = 5;
       };
     };
 

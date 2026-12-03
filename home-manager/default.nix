@@ -19,5 +19,6 @@
   home.username = user;
   home.homeDirectory = "/home/${user}";
   programs.home-manager.enable = true;
+  manual.manpages.enable = false;
   home.stateVersion = "26.11";
 }
