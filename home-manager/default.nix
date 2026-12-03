@@ -14,11 +14,10 @@
     ./waybar.nix
     ./sublime-text.nix
     ./mitos.nix
-    # ./swaybar.nix
   ];
 
   home.username = user;
   home.homeDirectory = "/home/${user}";
   programs.home-manager.enable = true;
-  home.stateVersion = "26.05";
+  home.stateVersion = "26.11";
 }

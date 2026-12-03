@@ -5,7 +5,7 @@
 }:
 let
   themeName = "adw-gtk3-dark";
-  iconThemeName = "Adwaita";
+  iconThemeName = "Papirus-Dark";
   font = {
     name = "Maple Mono NF";
     size = 12;
@@ -23,6 +23,7 @@ let
 in
 {
   home.pointerCursor = {
+    enable = true;
     inherit (cursor) name package size;
     gtk.enable = true;
     x11.enable = true;
@@ -35,12 +36,14 @@ in
     };
     iconTheme = {
       name = iconThemeName;
-      package = pkgs.adwaita-icon-theme;
+      package = pkgs.papirus-icon-theme;
     };
     inherit font;
 
     gtk3 = {
-      extraConfig = recentOff;
+      extraConfig = recentOff // {
+        gtk-application-prefer-dark-theme = true;
+      };
       bookmarks = [
         "file://${dirs.download} Downloads"
         "file://${dirs.documents} Documents"
@@ -58,7 +61,7 @@ in
   };
   qt = {
     enable = true;
-    platformTheme.name = "gtk";
+    platformTheme.name = "gtk3";
   };
   services.xsettingsd = {
     enable = true;

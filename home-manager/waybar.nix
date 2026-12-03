@@ -52,7 +52,7 @@
       };
       pulseaudio = {
         format = "{icon} {volume}%";
-        format-muted = "🔇 Mute";
+        format-muted = "󰝟 Mute";
         format-icons = {
           default = [
             ""
@@ -60,7 +60,6 @@
             ""
           ];
         };
-        on-click = "pavucontrol";
         on-click-right = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
       };
       tray = {
@@ -74,10 +73,11 @@
       };
 
       temperature = {
-        hwmon-path-abs = "/sys/class/hwmon";
+        # k10temp (AMD CPU). Stable PCI path: hwmonN numbers change between boots.
+        hwmon-path-abs = "/sys/devices/pci0000:00/0000:00:18.3/hwmon";
         input-filename = "temp1_input";
         critical-threshold = 80;
-        format-critical = "🔥 {temperatureC}°C";
+        format-critical = "󰈸 {temperatureC}°C";
         format = " {temperatureC}°C";
         interval = 2;
       };

@@ -1,66 +1,29 @@
 {
-  pkgs,
   pkgsUnstable,
   config,
+  inputs,
   ...
 }:
-let
-  sublLsp = pkgs.fetchFromGitHub {
-    owner = "sublimelsp";
-    repo = "LSP";
-    rev = "main";
-    hash = "sha256-1wJ428ThxHGcSVO0uz+hpINvBkHhREA5LVBR+u3cd5c=";
-  };
-
-  sublFormatter = pkgs.fetchFromGitHub {
-    owner = "bitst0rm-pub";
-    repo = "Formatter";
-    rev = "master";
-    hash = "sha256-2zCQl4acGGCIRAAGATIRSjBrxcN2bJTl9OmHQpQgyak=";
-  };
-
-  sublNix = pkgs.fetchFromGitHub {
-    owner = "wmertens";
-    repo = "sublime-nix";
-    rev = "master";
-    hash = "sha256-1JYZ3A8Dg2h2iNTBpIgtRjHyKD/7GHoHidMf9CopMQE=";
-  };
-
-  sublDracula = pkgs.fetchFromGitHub {
-    owner = "dracula";
-    repo = "sublime";
-    rev = "master";
-    hash = "sha256-7veVVrLPW3T7KkkelDmgPW5kp+b12naKSKwCXBgjL1k=";
-  };
-in
 {
   home.packages = with pkgsUnstable; [
     sublime4
-    maple-mono.NF
-    nerd-fonts.symbols-only
-
-    # LSP & Formatters
-    stylua
-    nixfmt
-    biome
-    shfmt
   ];
 
   xdg.configFile = {
     "sublime-text/Packages/LSP" = {
-      source = sublLsp;
+      source = inputs.sublime-lsp;
       recursive = true;
     };
     "sublime-text/Packages/Formatter" = {
-      source = sublFormatter;
+      source = inputs.sublime-formatter;
       recursive = true;
     };
     "sublime-text/Packages/Nix" = {
-      source = sublNix;
+      source = inputs.sublime-nix;
       recursive = true;
     };
     "sublime-text/Packages/Dracula Color Scheme" = {
-      source = sublDracula;
+      source = inputs.sublime-dracula;
       recursive = true;
     };
 
@@ -152,7 +115,6 @@ in
             "jsonc"
             "javascript"
             "typescript"
-            "markdown"
             "html"
             "css"
           ];
@@ -174,7 +136,7 @@ in
           executable_path = [ "shfmt" ];
           args = [
             "-i"
-            "2"
+            "0"
           ];
         };
         stylua = {

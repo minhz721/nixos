@@ -3,46 +3,7 @@ set -euo pipefail
 
 # Configuration
 REPO="${REPO:-gz83/thorium}"
-NIX_FILE="${NIX_FILE:-packages/thorium/default.nix}"
-ENV_OUT="${ENV_OUT:-${GITHUB_ENV:-/dev/null}}"
-TARGET_TAG="${TARGET_TAG:-}"
-
-# Validate dependencies
-for cmd in curl jq nix sed; do
-	if ! command -v "$cmd" >/dev/null 2>&1; then
-		echo "Missing dependency: $cmd"
-		exit 1
-	fi
-done
-
-if [ ! -f "$NIX_FILE" ]; then
-	echo "Nix file not found: $NIX_FILE"
-	exit 1
-fi
-
-# Read current package information
-CURRENT_URL=$(
-	sed -nE 's/^[[:space:]]*url = "([^"]*)";/\1/p' "$NIX_FILE"
-)
-CURRENT_HASH=$(
-	sed -nE 's/^[[:space:]]*hash = "([^"]*)";/\1/p' "$NIX_FILE"
-)
-
-echo "Current URL:  $CURRENT_URL"
-echo "Current Hash: $CURRENT_HASH"
-
-# Optional GitHub token (avoids the 60 requests/hour anonymous API limit)
-AUTH_ARGS=()
-if [ -n "${GITHUB_TOKEN:-}" ]; then
-	AUTH_ARGS=(-H "Authorization: Bearer ${GITHUB_TOKEN}")
-fi
-
-#!/usr/bin/env bash
-set -euo pipefail
-
-# Configuration
-REPO="${REPO:-gz83/thorium}"
-NIX_FILE="${NIX_FILE:-packages/thorium/default.nix}"
+NIX_FILE="${NIX_FILE:-home-manager/thorium.nix}"
 ENV_OUT="${ENV_OUT:-${GITHUB_ENV:-/dev/null}}"
 TARGET_TAG="${TARGET_TAG:-}"
 

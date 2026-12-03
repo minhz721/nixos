@@ -29,5 +29,6 @@
     # System Themes / Icons
     gnome-themes-extra
     adwaita-icon-theme
+    papirus-icon-theme
   ];
 }

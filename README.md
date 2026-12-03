@@ -4,9 +4,9 @@ Welcome to my personal **NixOS** configuration repository. This setup manages my
 
 ## ✨ Features
 
-- **Nix Flakes (26.05 & Unstable)**: Reproducible dependency management with locked package versions (`flake.lock`) alongside bleeding-edge packages via `nixpkgs-unstable`, `nix-wrapper-modules`, and `noctalia-greeter`.
+- **Nix Flakes (26.11 & Unstable)**: Reproducible dependency management with locked package versions (`flake.lock`) alongside bleeding-edge packages via `nixpkgs-unstable`, `nix-wrapper-modules`, and `noctalia-greeter`.
 - **Single-Variable User & Host**: Parameterized `user` variable in `flake.nix` controlling system user, `hostname`, greeter defaults, and Home Manager paths from one place.
-- **Home Manager**: Declarative user environments including terminals (`alacritty`, `ghostty`), editors (`neovim` wrapped via `nix-wrapper-modules`, `sublime-text`), multiplexer (`tmux`), shell (`fish`), and file manager (`nemo` with custom archive extraction).
+- **Home Manager**: Declarative user environments including terminal (`ghostty`), editors (`neovim` wrapped via `nix-wrapper-modules`, `sublime-text`), shell (`fish`), and file manager (`nemo` with custom archive extraction).
 - **SwayFX Window Manager**: Wayland tiling window management with smooth animations and rounded corners, paired with **Noctalia Greeter**, `waybar`, custom `fuzzel` scripts (`control-center.sh`, `wallpaper.sh`), `mako`, and `hyprlock`.
 - **NH (Nix Helper)**: Streamlined system rebuilds and automated garbage collection (`--keep-since 4d --keep 3`).
 - **Vietnamese Input**: Pre-configured `fcitx5` with `fcitx5-bamboo` for seamless Vietnamese typing on Wayland.
@@ -26,23 +26,20 @@ Welcome to my personal **NixOS** configuration repository. This setup manages my
 │   ├── default.nix            # Home Manager module aggregator
 │   ├── apps.nix               # GUI/multimedia applications, XDG userDirs & MIME defaults
 │   ├── nemo.nix               # Nemo file manager settings, Ghostty action & extract script
-│   ├── dev.nix                # Rust toolchain, LSPs, formatters, direnv & dev tools
 │   ├── shell.nix              # Fish shell, Starship prompt, Eza & Git configuration
-│   ├── tmux.nix               # Tmux multiplexer configuration
 │   ├── sway.nix               # SwayFX keybindings, outputs, Mako & Hyprlock
-│   ├── swaybar.nix            # Alternative Swaybar configuration
+│   ├── swaybar.nix            # Alternative Swaybar configuration (not imported)
 │   ├── waybar.nix             # Status bar configuration
 │   ├── fuzzel/                # Application launcher config & custom Wayland scripts
 │   │   ├── default.nix
 │   │   └── scripts/
 │   │       ├── control-center.sh
 │   │       └── wallpaper.sh
-│   ├── alacritty.nix          # Alacritty terminal configuration
 │   ├── ghostty.nix            # Ghostty terminal configuration
 │   ├── gtk.nix                # GTK, Qt, cursor & font theming (adw-gtk3-dark + Maple Mono NF)
-│   ├── thorium.nix            # Thorium browser with Wayland & VAAPI flags
+│   ├── thorium.nix            # Thorium (AVX2 AppImage package + Wayland & IME flags)
 │   ├── sublime-text.nix       # Sublime Text configuration
-│   └── nvim/                  # Neovim configuration via nix-wrapper-modules (Lua-based)
+│   └── nvim/                  # Neovim + LSPs, formatters & Rust toolchain via nix-wrapper-modules (Lua-based)
 │       ├── default.nix
 │       ├── init.lua
 │       └── lua/
@@ -53,9 +50,6 @@ Welcome to my personal **NixOS** configuration repository. This setup manages my
 │   ├── desktop.nix            # SwayFX, Noctalia Greeter, Fcitx5-Bamboo & system fonts
 │   ├── packages.nix           # Nix Flakes settings, nix-ld & system packages
 │   └── virtualization.nix     # Docker (socket-activated) & Virt-Manager (QEMU/KVM)
-├── packages/
-│   └── thorium/
-│       └── default.nix        # Custom Thorium browser package derivation
 ├── scripts/
 │   └── update-thorium.sh      # Helper script to update Thorium version & hashes
 └── README.md                  # Repository documentation
@@ -68,7 +62,7 @@ Welcome to my personal **NixOS** configuration repository. This setup manages my
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com ~/nixos
+git clone https://github.com/minhz721/<your-repo> ~/nixos
 cd ~/nixos
 ```
 
@@ -149,7 +143,6 @@ sudo ventoy -i /dev/sdX
 
 ## 👤 Author
 
-- **GitHub:** [@minhz721](https://github.com)
+- **GitHub:** [@minhz721](https://github.com/minhz721)
 
 Feel free to fork this repository or borrow snippets for your own NixOS journey!
-
