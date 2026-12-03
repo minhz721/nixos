@@ -82,12 +82,26 @@ in
     extract
   ];
 
+  # Right-click ON a folder: open Ghostty inside that folder.
+  xdg.dataFile."nemo/actions/ghostty-folder.nemo_action".text = ''
+    [Nemo Action]
+    Active=true
+    Name=Open in Ghostty
+    Comment=Open Ghostty terminal in the selected folder
+    Exec=ghostty +new-window --working-directory=%F
+    Icon-Name=com.mitchellh.ghostty
+    Selection=s
+    Extensions=dir;
+    Quote=double
+  '';
+
+  # Right-click on empty space: open Ghostty in the folder being viewed.
   xdg.dataFile."nemo/actions/ghostty.nemo_action".text = ''
     [Nemo Action]
     Active=true
     Name=Open in Ghostty
     Comment=Open Ghostty terminal in the current directory
-    Exec=ghostty --working-directory=%P
+    Exec=ghostty +new-window --working-directory=%P
     Icon-Name=com.mitchellh.ghostty
     Selection=none
     Extensions=dir;

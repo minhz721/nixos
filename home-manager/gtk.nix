@@ -16,18 +16,14 @@ let
     package = pkgs.adwaita-icon-theme;
   };
   dirs = config.xdg.userDirs;
-  recentOff = {
-    gtk-recent-files-max-age = 0;
-    gtk-recent-files-limit = 0;
-  };
 in
 {
   home.pointerCursor = {
     enable = true;
     inherit (cursor) name package size;
-    gtk.enable = true;
     x11.enable = true;
   };
+
   gtk = {
     enable = true;
     theme = {
@@ -41,7 +37,9 @@ in
     inherit font;
 
     gtk3 = {
-      extraConfig = recentOff // {
+      extraConfig = {
+        gtk-recent-files-max-age = 0;
+        gtk-recent-files-limit = 0;
         gtk-application-prefer-dark-theme = true;
       };
       bookmarks = [
@@ -52,17 +50,26 @@ in
         "file://${dirs.pictures} Pictures"
       ];
     };
-    gtk4.extraConfig = recentOff;
+
+    gtk4.extraConfig = {
+      gtk-recent-files-max-age = 0;
+      gtk-application-prefer-dark-theme = true;
+    };
   };
+
   dconf.settings."org/gnome/desktop/interface" = {
     color-scheme = "prefer-dark";
+    gtk-theme = themeName;
+    icon-theme = iconThemeName;
     cursor-theme = cursor.name;
     cursor-size = cursor.size;
   };
+
   qt = {
     enable = true;
     platformTheme.name = "gtk3";
   };
+
   services.xsettingsd = {
     enable = true;
     settings = {

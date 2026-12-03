@@ -1,20 +1,16 @@
-{ pkgs, pkgsUnstable, ... }:
+{ pkgs, ... }:
 
 {
-  home.packages =
-    (with pkgs; [
-      ripgrep
-      curl
-      yq
-      bottom
-    ])
-    ++ (with pkgsUnstable; [
-      # TUI / build tools (see the lg / ld / lsql aliases below)
-      lazydocker
-      lazygit
-      lazysql
-      gnumake
-    ]);
+  home.packages = with pkgs; [
+    ripgrep
+    curl
+    yq
+    bottom
+    lazydocker
+    lazygit
+    lazysql
+    gnumake
+  ];
 
   # Eza
   programs.eza = {

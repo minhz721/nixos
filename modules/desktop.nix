@@ -1,12 +1,22 @@
 {
   pkgs,
-  pkgsUnstable,
   inputs,
   user,
   ...
 }:
 
 {
+  xdg.portal = {
+    wlr.enable = true;
+    extraPortals = with pkgs; [
+      xdg-desktop-portal-gtk
+    ];
+    config.common.default = [
+      "wlr"
+      "gtk"
+    ];
+  };
+
   # Fonts
   fonts = {
     packages = with pkgs; [
@@ -55,12 +65,13 @@
   # SwayFX & Wayland Session Variables
   programs.sway = {
     enable = true;
-    package = pkgsUnstable.swayfx;
+    package = pkgs.swayfx;
     wrapperFeatures.gtk = true;
     extraPackages = [ ];
   };
 
   environment.sessionVariables = {
+    MESA_SHADER_CACHE_MAX_SIZE = "2G";
     NIXOS_OZONE_WL = "1";
     ELECTRON_OZONE_PLATFORM_HINT = "auto";
     QT_QPA_PLATFORM = "wayland;xcb";
