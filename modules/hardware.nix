@@ -24,12 +24,14 @@
   hardware.amdgpu.initrd.enable = true;
   hardware.graphics = {
     enable = true;
-    enable32Bit = true;
+    # enable32Bit = true; # only for Steam / Wine / 32-bit games (pulls a second, 32-bit Mesa stack)
   };
 
   # Networking & Firewall (LocalSend)
   networking.hostName = user;
   networking.networkmanager.enable = true;
+  # Desktop: nothing needs the network at boot, so don't wait for it.
+  systemd.services.NetworkManager-wait-online.enable = false;
   networking.firewall = {
     enable = true;
     allowedTCPPorts = [ 53317 ];
@@ -42,7 +44,7 @@
     enable = true;
     alsa = {
       enable = true;
-      support32Bit = true;
+      # support32Bit = true; # only for 32-bit apps
     };
     pulse.enable = true;
   };

@@ -52,6 +52,9 @@
     ];
   };
 
+  # Lighter rebuilds: skip building the NixOS manual and options docs.
+  documentation.nixos.enable = false;
+
   # Nix Helper (nh) & Automated GC
   programs.nh = {
     enable = true;
