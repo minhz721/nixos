@@ -2,12 +2,12 @@
   description = "NixOS configuration";
   inputs = {
     # Stable
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     # Unstable
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -23,6 +23,23 @@
 
     mitos = {
       url = "github:mitos-editor/mitos";
+    };
+
+    sublime-lsp = {
+      url = "github:sublimelsp/LSP";
+      flake = false;
+    };
+    sublime-formatter = {
+      url = "github:bitst0rm-pub/Formatter";
+      flake = false;
+    };
+    sublime-nix = {
+      url = "github:wmertens/sublime-nix";
+      flake = false;
+    };
+    sublime-dracula = {
+      url = "github:dracula/sublime";
+      flake = false;
     };
   };
 
