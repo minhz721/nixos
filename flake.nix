@@ -18,10 +18,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    mitos = {
-      url = "github:mitos-editor/mitos";
-    };
-
     sublime-fmt = {
       url = "github:mitranim/sublime-fmt";
       flake = false;
