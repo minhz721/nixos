@@ -3,6 +3,7 @@
     enable = true;
     package = pkgs.ghostty;
     systemd.enable = true;
+
     settings = {
       quit-after-last-window-closed = false;
       gtk-single-instance = true;
@@ -40,17 +41,16 @@
         "ctrl+8=goto_tab:8"
         "ctrl+9=goto_tab:9"
 
-        # Custom keybindings
         "super+r=reload_config"
         "f10=toggle_fullscreen"
         "ctrl+v=paste_from_clipboard"
 
         # Split panes
-        "alt+shift+p=new_split:right"
-        "alt+shift+n=new_split:down"
-        "alt+shift+x=close_surface"
+        "alt+p=new_split:right"
+        "alt+n=new_split:down"
+        "alt+x=close_surface"
 
-        # Move focus between panes
+        # Move focus
         "alt+left=goto_split:left"
         "alt+right=goto_split:right"
         "alt+up=goto_split:up"
@@ -64,4 +64,11 @@
       ];
     };
   };
+
+  # Preload Ghostty when Sway starts
+  wayland.windowManager.sway.config.startup = [
+    {
+      command = "ghostty --initial-window=false";
+    }
+  ];
 }

@@ -47,7 +47,7 @@
         interval = 5;
       };
       memory = {
-        format = "RAM: {used:0.2f}GB";
+        format = "RAM: {used:0.1f}GB";
         interval = 5;
       };
       pulseaudio = {

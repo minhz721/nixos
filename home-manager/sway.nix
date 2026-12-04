@@ -240,7 +240,7 @@ in
           "exec sh -c 'mkdir -p ~/Pictures/Screenshots && out=$(swaymsg -t get_outputs | ${pkgs.jq}/bin/jq -r \".[] | select(.focused) | .name\") && grim -o \"$out\" - | tee ~/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png | wl-copy'";
 
         # Apps
-        "${mod}+e" = "exec nemo";
+        "${mod}+e" = "exec pcmanfm";
         "${mod}+b" = "exec thorium";
         "${mod}+c" = "exec subl";
 

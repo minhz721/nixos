@@ -4,7 +4,6 @@
   imports = [
     ./shell.nix
     ./apps.nix
-    ./nemo.nix
     ./gtk.nix
     ./thorium.nix
     ./ghostty.nix
@@ -13,6 +12,7 @@
     ./sway.nix
     ./waybar.nix
     ./sublime-text.nix
+    ./pcmanfm.nix
   ];
 
   home.username = user;

@@ -1,8 +1,5 @@
-{
-  config,
-  pkgs,
-  ...
-}:
+{ config, pkgs, ... }:
+
 let
   themeName = "adw-gtk3-dark";
   iconThemeName = "Papirus-Dark";
@@ -15,15 +12,18 @@ let
     size = 16;
     package = pkgs.adwaita-icon-theme;
   };
+
   dirs = config.xdg.userDirs;
 in
 {
+  # Cursor
   home.pointerCursor = {
     enable = true;
     inherit (cursor) name package size;
     x11.enable = true;
   };
 
+  # GTK
   gtk = {
     enable = true;
     theme = {
@@ -38,9 +38,9 @@ in
 
     gtk3 = {
       extraConfig = {
+        gtk-application-prefer-dark-theme = true;
         gtk-recent-files-max-age = 0;
         gtk-recent-files-limit = 0;
-        gtk-application-prefer-dark-theme = true;
       };
       bookmarks = [
         "file://${dirs.download} Downloads"
@@ -51,25 +51,29 @@ in
       ];
     };
 
-    gtk4.extraConfig = {
-      gtk-recent-files-max-age = 0;
-      gtk-application-prefer-dark-theme = true;
+    gtk4 = {
+      theme = null;
+      extraConfig = {
+        gtk-application-prefer-dark-theme = true;
+        gtk-recent-files-max-age = 0;
+      };
     };
   };
 
-  dconf.settings."org/gnome/desktop/interface" = {
-    color-scheme = "prefer-dark";
-    gtk-theme = themeName;
-    icon-theme = iconThemeName;
-    cursor-theme = cursor.name;
-    cursor-size = cursor.size;
+  dconf = {
+    enable = true;
+    settings."org/gnome/desktop/interface" = {
+      color-scheme = "prefer-dark";
+    };
   };
 
+  # Qt
   qt = {
     enable = true;
     platformTheme.name = "gtk3";
   };
 
+  # XSettings for Sway
   services.xsettingsd = {
     enable = true;
     settings = {
