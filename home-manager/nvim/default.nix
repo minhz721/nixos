@@ -1,7 +1,6 @@
 {
   inputs,
   pkgs,
-  pkgsUnstable,
   ...
 }:
 let
@@ -9,9 +8,7 @@ let
     names:
     builtins.filter (p: p != null) (
       map (
-        n:
-        pkgsUnstable.vimPlugins.${n}
-          or (builtins.trace "nvim-wrapper: vimPlugins.${n} not found, skipped" null)
+        n: pkgs.vimPlugins.${n} or (builtins.trace "nvim-wrapper: vimPlugins.${n} not found, skipped" null)
       ) names
     );
 
@@ -47,13 +44,13 @@ let
     "yaml"
   ];
 
-  treesitterWithGrammars = pkgsUnstable.vimPlugins.nvim-treesitter.withPlugins (
+  treesitterWithGrammars = pkgs.vimPlugins.nvim-treesitter.withPlugins (
     p: builtins.filter (g: g != null) (map (n: p.${n} or null) grammars)
   );
 
   rustToolchain = pkgs.symlinkJoin {
     name = "rust-toolchain";
-    paths = with pkgsUnstable; [
+    paths = with pkgs; [
       cargo
       rustc
       clippy
@@ -62,7 +59,7 @@ let
     ];
   };
 
-  rustExtras = with pkgsUnstable; [
+  rustExtras = with pkgs; [
     bacon
     cargo-nextest
     cargo-expand
@@ -71,7 +68,7 @@ let
     cargo-machete
   ];
 
-  runtimes = with pkgsUnstable; [
+  runtimes = with pkgs; [
     uv
     bun
     nodejs
@@ -79,7 +76,7 @@ let
 
   # LSP servers & formatters (installed in the user profile, so Neovim finds
   # them on the normal PATH).
-  devTools = with pkgsUnstable; [
+  devTools = with pkgs; [
     nixfmt
     vtsls
     biome
@@ -90,14 +87,14 @@ let
     emmet-language-server
   ];
 
-  editorOnlyTools = with pkgsUnstable; [
+  editorOnlyTools = with pkgs; [
     stylua
   ];
 
-  nvimPath = pkgsUnstable.lib.makeBinPath editorOnlyTools;
+  nvimPath = pkgs.lib.makeBinPath editorOnlyTools;
 
   nvimWrapped = inputs.nix-wrapper-modules.wrappers.neovim.wrap {
-    pkgs = pkgsUnstable;
+    pkgs = pkgs;
     binName = "nvim";
     settings = {
       aliases = [ "vim" ];

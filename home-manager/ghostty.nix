@@ -1,10 +1,13 @@
-{ pkgsUnstable, ... }: {
+{ pkgs, ... }: {
   programs.ghostty = {
     enable = true;
-    package = pkgsUnstable.ghostty;
+    package = pkgs.ghostty;
+    systemd.enable = true;
     settings = {
+      quit-after-last-window-closed = false;
+      gtk-single-instance = true;
+
       background-opacity = 0.8;
-      background-blur = 30;
       window-decoration = false;
       window-padding-x = 12;
       window-padding-y = 12;
@@ -15,16 +18,12 @@
 
       font-family = "Maple Mono NF";
       font-size = 11;
-      font-feature = [
-        "calt"
-        "liga"
-      ];
+
       cursor-style = "block";
       cursor-style-blink = false;
-      cursor-invert-fg-bg = true;
       mouse-hide-while-typing = true;
       unfocused-split-opacity = 1;
-      # Extras
+
       shell-integration-features = true;
       copy-on-select = "clipboard";
       focus-follows-mouse = true;

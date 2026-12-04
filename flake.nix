@@ -1,10 +1,7 @@
 {
   description = "NixOS configuration";
   inputs = {
-    # Stable
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
-    # Unstable
-    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
@@ -25,12 +22,8 @@
       url = "github:mitos-editor/mitos";
     };
 
-    sublime-lsp = {
-      url = "github:sublimelsp/LSP";
-      flake = false;
-    };
-    sublime-formatter = {
-      url = "github:bitst0rm-pub/Formatter";
+    sublime-fmt = {
+      url = "github:mitranim/sublime-fmt";
       flake = false;
     };
     sublime-nix = {
@@ -52,21 +45,12 @@
     let
       system = "x86_64-linux";
       user = "leomin";
-      # package unstable
-      pkgsUnstable = import inputs.nixpkgs-unstable {
-        inherit system;
-        config.allowUnfree = true;
-      };
     in
     {
       nixosConfigurations.${user} = nixpkgs.lib.nixosSystem {
         inherit system;
         specialArgs = {
-          inherit
-            inputs
-            pkgsUnstable
-            user
-            ;
+          inherit inputs user;
         };
         modules = [
           ./configuration.nix
@@ -77,11 +61,7 @@
               useUserPackages = true;
               backupFileExtension = "bak";
               extraSpecialArgs = {
-                inherit
-                  inputs
-                  pkgsUnstable
-                  user
-                  ;
+                inherit inputs user;
               };
               users.${user} = import ./home-manager/default.nix;
             };
