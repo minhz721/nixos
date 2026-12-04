@@ -21,6 +21,24 @@
         "type": "github"
       }
     },
+    "mitos": {
+      "inputs": {
+        "nixpkgs": "nixpkgs"
+      },
+      "locked": {
+        "lastModified": 1796330346,
+        "narHash": "sha256-/pL9e8kt9tDbhxccUe1v5erEJYhof33ARPemBw5cnao=",
+        "owner": "mitos-editor",
+        "repo": "mitos",
+        "rev": "1c114596aa80e332aee3d5f59b996ee67a60ccf5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mitos-editor",
+        "repo": "mitos",
+        "type": "github"
+      }
+    },
     "nix-wrapper-modules": {
       "inputs": {
         "nixpkgs": [
@@ -42,6 +60,22 @@
       }
     },
     "nixpkgs": {
+      "locked": {
+        "lastModified": 1790185690,
+        "narHash": "sha256-xJ+X4hBtOcAFGBOe5nAMyMUeF9foJBmIOu3NjBqBycU=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "4975466d324710c576dc11ad614684e6bd8cad8e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_2": {
       "locked": {
         "lastModified": 1796288735,
         "narHash": "sha256-T8KUB70oTLD9fjeCP0yS2gNVD4FiVTParnFUtZy42oI=",
@@ -80,8 +114,9 @@
     "root": {
       "inputs": {
         "home-manager": "home-manager",
+        "mitos": "mitos",
         "nix-wrapper-modules": "nix-wrapper-modules",
-        "nixpkgs": "nixpkgs",
+        "nixpkgs": "nixpkgs_2",
         "noctalia-greeter": "noctalia-greeter",
         "sublime-dracula": "sublime-dracula",
         "sublime-fmt": "sublime-fmt",

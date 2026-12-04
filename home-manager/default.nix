@@ -13,6 +13,7 @@
     ./sway.nix
     ./waybar.nix
     ./sublime-text.nix
+    ./mitos.nix
   ];
 
   home.username = user;
