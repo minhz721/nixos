@@ -107,8 +107,8 @@ local function update_cursorline()
   local buf = vim.api.nvim_win_get_buf(win)
   local win_config = vim.api.nvim_win_get_config(win)
 
-  -- Snacks explorer / pickers draw their own cursor line.
-  if vim.bo[buf].filetype:find("^snacks_") then
+  -- The mini.files explorer manages the cursor line of its own windows.
+  if vim.bo[buf].filetype == "minifiles" then
     return
   end
 
@@ -124,7 +124,9 @@ vim.api.nvim_create_autocmd({ "VimEnter", "WinEnter", "BufWinEnter" }, {
 vim.api.nvim_create_autocmd("WinLeave", {
   group = group,
   callback = function()
-    vim.wo.cursorline = false
+    if vim.bo.filetype ~= "minifiles" then
+      vim.wo.cursorline = false
+    end
   end,
 })
 

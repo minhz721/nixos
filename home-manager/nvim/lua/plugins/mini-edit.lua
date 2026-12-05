@@ -64,15 +64,9 @@ local function should_save()
 end
 
 local function save()
-  -- Snacks explorer / picker side windows must not end up in the session.
-  -- Closing one window can close the whole picker, so re-check validity each time.
-  for _, win in ipairs(vim.api.nvim_list_wins()) do
-    if vim.api.nvim_win_is_valid(win) and #vim.api.nvim_list_wins() > 1 then
-      local buf = vim.api.nvim_win_get_buf(win)
-      if vim.bo[buf].filetype:find("^snacks_") then
-        pcall(vim.api.nvim_win_close, win, true)
-      end
-    end
+  -- The mini.files explorer must not end up in the session.
+  if _G.MiniFiles then
+    pcall(MiniFiles.close)
   end
   -- fnameescape also escapes the `%` used in the file name
   vim.cmd("mksession! " .. vim.fn.fnameescape(session_file()))

@@ -24,6 +24,31 @@ setup_mod("tabline")
 -- Cursorword (highlight word under cursor)
 setup_mod("cursorword", { delay = 200 })
 
+-- Indent scope line for the current scope (replaces snacks.indent), no animation
+local ok_is, indentscope = pcall(require, "mini.indentscope")
+if ok_is then
+  indentscope.setup({
+    symbol = "│",
+    options = { try_as_border = true },
+    draw = { animation = indentscope.gen_animation.none() },
+  })
+
+  local group = vim.api.nvim_create_augroup("UserIndentscope", { clear = true })
+  vim.api.nvim_create_autocmd("FileType", {
+    group = group,
+    pattern = { "help", "man", "minifiles", "qf", "gitcommit" },
+    callback = function()
+      vim.b.miniindentscope_disable = true
+    end,
+  })
+  vim.api.nvim_create_autocmd("TermOpen", {
+    group = group,
+    callback = function()
+      vim.b.miniindentscope_disable = true
+    end,
+  })
+end
+
 -- Git diff signs & hunk actions (replaces gitsigns.nvim)
 local diff = setup_mod("diff", {
   view = {
