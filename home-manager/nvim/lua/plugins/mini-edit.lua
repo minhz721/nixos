@@ -64,9 +64,11 @@ local function should_save()
 end
 
 local function save()
-  -- The mini.files explorer must not end up in the session.
-  if _G.MiniFiles then
-    pcall(MiniFiles.close)
+  -- The nvim-tree window must not end up in the session.
+  if package.loaded["nvim-tree"] then
+    pcall(function()
+      require("nvim-tree.api").tree.close()
+    end)
   end
   -- fnameescape also escapes the `%` used in the file name
   vim.cmd("mksession! " .. vim.fn.fnameescape(session_file()))

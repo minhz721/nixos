@@ -36,7 +36,7 @@ if ok_is then
   local group = vim.api.nvim_create_augroup("UserIndentscope", { clear = true })
   vim.api.nvim_create_autocmd("FileType", {
     group = group,
-    pattern = { "help", "man", "minifiles", "qf", "gitcommit" },
+    pattern = { "help", "man", "NvimTree", "qf", "gitcommit" },
     callback = function()
       vim.b.miniindentscope_disable = true
     end,
