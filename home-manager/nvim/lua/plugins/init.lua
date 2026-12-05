@@ -4,7 +4,6 @@ require("plugins.mini-edit")
 require("plugins.snacks")
 
 -- Key-triggered lazy tools (loaded on first keypress)
-require("plugins.oil")
 require("plugins.undo-tree")
 require("plugins.grug-far")
 require("plugins.fzf-lua")

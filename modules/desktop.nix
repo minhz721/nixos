@@ -65,6 +65,10 @@
     extraPackages = [ ];
   };
 
+  # hyprlock comes from Home Manager, so the system needs a PAM service for it.
+  # Without this it falls back to the `su` service to check the password.
+  security.pam.services.hyprlock = { };
+
   environment.sessionVariables = {
     MESA_SHADER_CACHE_MAX_SIZE = "2G";
     NIXOS_OZONE_WL = "1";

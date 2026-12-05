@@ -1,7 +1,11 @@
 local map = vim.keymap.set
 
 require("snacks").setup({
-  explorer = { enabled = false },
+  explorer = {
+    enabled = true,
+    replace_netrw = true,
+    trash = false, -- delete permanently (same behaviour as the old oil.nvim config)
+  },
   indent = {
     enabled = true,
     char = "│",
@@ -12,6 +16,14 @@ require("snacks").setup({
   bigfile = { enabled = true },
   quickfile = { enabled = true },
 })
+
+-- Explorer
+map("n", "<leader>e", function()
+  Snacks.explorer()
+end, { desc = "Explorer" })
+map("n", "<leader>E", function()
+  Snacks.explorer.reveal()
+end, { desc = "Explorer (reveal current file)" })
 
 -- Lazygit
 map("n", "<leader>gg", function()

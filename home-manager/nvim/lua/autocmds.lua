@@ -101,13 +101,18 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
--- Show cursorline only in the active normal (or Oil), non-floating window.
+-- Show cursorline only in the active normal, non-floating window.
 local function update_cursorline()
   local win = vim.api.nvim_get_current_win()
   local buf = vim.api.nvim_win_get_buf(win)
   local win_config = vim.api.nvim_win_get_config(win)
 
-  local normal = vim.bo[buf].buftype == "" or vim.bo[buf].filetype == "oil"
+  -- Snacks explorer / pickers draw their own cursor line.
+  if vim.bo[buf].filetype:find("^snacks_") then
+    return
+  end
+
+  local normal = vim.bo[buf].buftype == ""
   vim.wo[win].cursorline = win_config.relative == "" and normal
 end
 

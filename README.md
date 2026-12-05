@@ -6,7 +6,7 @@ Welcome to my personal **NixOS** configuration repository. This setup manages my
 
 - **Nix Flakes (NixOS 26.11)**: Reproducible dependency management with locked package versions (`flake.lock`) together with `nix-wrapper-modules` and `noctalia-greeter`.
 - **Single-Variable User & Host**: Parameterized `user` variable in `flake.nix` controlling system user, `hostname`, greeter defaults, and Home Manager paths from one place.
-- **Home Manager**: Declarative user environments including terminal (`ghostty`), editors (`neovim` wrapped via `nix-wrapper-modules`, `sublime-text`), shell (`fish`), and file manager (`nemo` with custom archive extraction).
+- **Home Manager**: Declarative user environments including terminal (`ghostty`), editors (`neovim` wrapped via `nix-wrapper-modules` with the `snacks.nvim` explorer, `sublime-text`), shell (`fish`), and file manager (`pcmanfm` with custom archive extraction).
 - **SwayFX Window Manager**: Wayland tiling window management with smooth animations and rounded corners, paired with **Noctalia Greeter**, `waybar`, custom `fuzzel` scripts (`control-center.sh`, `wallpaper.sh`), `mako`, and `hyprlock`.
 - **NH (Nix Helper)**: Streamlined system rebuilds and automated garbage collection (`--keep-since 4d --keep 3`).
 - **Vietnamese Input**: Pre-configured `fcitx5` with `fcitx5-bamboo` for seamless Vietnamese typing on Wayland.
@@ -25,7 +25,7 @@ Welcome to my personal **NixOS** configuration repository. This setup manages my
 ├── home-manager/              # User-level configurations and dotfiles
 │   ├── default.nix            # Home Manager module aggregator
 │   ├── apps.nix               # GUI/multimedia applications, XDG userDirs & MIME defaults
-│   ├── nemo.nix               # Nemo file manager settings, Ghostty action & extract script
+│   ├── pcmanfm.nix            # PCManFM settings, Ghostty action & extract script
 │   ├── shell.nix              # Fish shell, Starship prompt, Eza & Git configuration
 │   ├── sway.nix               # SwayFX keybindings, outputs, Mako & Hyprlock
 │   ├── swaybar.nix            # Alternative Swaybar configuration (not imported)
@@ -74,7 +74,7 @@ Overwrite the repository's hardware file with your local hardware setup:
 sudo cp /etc/nixos/hardware-configuration.nix .
 ```
 
-*(Optional)* Change `user = "leomin";` in `flake.nix` if deploying for a different user/hostname.
+_(Optional)_ Change `user = "leomin";` in `flake.nix` if deploying for a different user/hostname.
 
 ### 3. Apply the configuration
 
@@ -91,24 +91,34 @@ sudo nixos-rebuild switch --flake .#leomin
 ## 🛠️ Useful Commands
 
 - **Update all flake inputs:**
+
   ```bash
   nix flake update
   ```
 - **Update custom Thorium package:**
+
   ```bash
   ./scripts/update-thorium.sh
   ```
 - **Rebuild and switch using NH:**
+
   ```bash
   nh os switch
   ```
 - **Clean up old generations manually:**
+
   ```bash
   nh clean all --keep 3
   ```
 - **Optimize the Nix store:**
+
   ```bash
   nix-store --optimise
+  ```
+- **Format all Nix files:**
+
+  ```bash
+  nix fmt
   ```
 
 ## 🔍 Troubleshooting & Utilities

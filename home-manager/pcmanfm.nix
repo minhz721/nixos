@@ -139,7 +139,7 @@ in
       use_trash=1
       confirm_del=1
       confirm_trash=0
-      terminal=ghostty +new-window --working-directory=%s
+      terminal=ghostty -e %s
       archiver=
       thumbnail_local=1
       thumbnail_max=2048

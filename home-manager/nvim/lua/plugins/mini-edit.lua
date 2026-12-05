@@ -64,19 +64,14 @@ local function should_save()
 end
 
 local function save()
-  -- File explorer / picker side windows must not end up in the session.
+  -- Snacks explorer / picker side windows must not end up in the session.
+  -- Closing one window can close the whole picker, so re-check validity each time.
   for _, win in ipairs(vim.api.nvim_list_wins()) do
-    local buf = vim.api.nvim_win_get_buf(win)
-    local ft = vim.bo[buf].filetype
-    if (ft == "oil" or ft:find("^snacks_")) and #vim.api.nvim_list_wins() > 1 then
-      pcall(vim.api.nvim_win_close, win, true)
-    end
-  end
-  -- Oil is lazy-loaded, so an `oil://` buffer in a session would not restore
-  -- correctly. Drop any that remain (e.g. Oil open in the only window).
-  for _, buf in ipairs(vim.api.nvim_list_bufs()) do
-    if vim.bo[buf].filetype == "oil" then
-      pcall(vim.api.nvim_buf_delete, buf, { force = true })
+    if vim.api.nvim_win_is_valid(win) and #vim.api.nvim_list_wins() > 1 then
+      local buf = vim.api.nvim_win_get_buf(win)
+      if vim.bo[buf].filetype:find("^snacks_") then
+        pcall(vim.api.nvim_win_close, win, true)
+      end
     end
   end
   -- fnameescape also escapes the `%` used in the file name
