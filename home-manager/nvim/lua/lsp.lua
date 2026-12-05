@@ -10,8 +10,9 @@ vim.diagnostic.config({
   float = { border = "none", source = "if_many" },
 })
 
-if vim.fn.has("nvim-0.11") ~= 1 then
-  vim.notify("This LSP configuration requires Neovim 0.11 or newer.", vim.log.levels.ERROR)
+-- 0.11.3 added "equal priority" groups (nested lists) to `root_markers`.
+if vim.fn.has("nvim-0.11.3") ~= 1 then
+  vim.notify("This LSP configuration requires Neovim 0.11.3 or newer.", vim.log.levels.ERROR)
   return
 end
 
@@ -104,12 +105,7 @@ local servers = {
       "typescript",
       "typescriptreact",
     },
-    root_markers = {
-      "tsconfig.json",
-      "jsconfig.json",
-      "package.json",
-      ".git",
-    },
+    root_markers = { { "tsconfig.json", "jsconfig.json", "package.json" }, ".git" },
     settings = {
       vtsls = { autoUseWorkspaceTsdk = true },
       typescript = {
@@ -146,10 +142,7 @@ local servers = {
       "jsonc",
       "css",
     },
-    root_markers = {
-      "biome.json",
-      "biome.jsonc",
-    },
+    root_markers = { { "biome.json", "biome.jsonc" } },
     workspace_required = true,
   },
 
@@ -175,23 +168,13 @@ local servers = {
   ty = {
     cmd = { "ty", "server" },
     filetypes = { "python" },
-    root_markers = {
-      "pyproject.toml",
-      "setup.py",
-      "setup.cfg",
-      ".git",
-    },
+    root_markers = { { "pyproject.toml", "setup.py", "setup.cfg" }, ".git" },
   },
 
   ruff = {
     cmd = { "ruff", "server" },
     filetypes = { "python" },
-    root_markers = {
-      "pyproject.toml",
-      "ruff.toml",
-      ".ruff.toml",
-      ".git",
-    },
+    root_markers = { { "pyproject.toml", "ruff.toml", ".ruff.toml" }, ".git" },
     on_attach = function(client)
       client.server_capabilities.hoverProvider = false
     end,
