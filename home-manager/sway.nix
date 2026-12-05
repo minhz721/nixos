@@ -112,8 +112,6 @@ in
         "type:keyboard" = {
           repeat_delay = "200";
           repeat_rate = "40";
-          # xinmeng m75
-          xkb_options = "altwin:swap_lalt_lwin";
         };
         "type:pointer" = {
           accel_profile = "flat";
