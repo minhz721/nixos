@@ -52,8 +52,18 @@
     ];
   };
 
-  # Lighter rebuilds: skip building the NixOS manual and options docs.
-  documentation.nixos.enable = false;
+  # Lighter rebuilds: skip the NixOS manual, /share/doc and info pages (man pages stay).
+  documentation = {
+    nixos.enable = false;
+    doc.enable = false;
+    info.enable = false;
+  };
+
+  # Cap the journal so it does not grow without bound.
+  services.journald.settings.Journal = {
+    SystemMaxUse = "500M";
+    MaxRetentionSec = "2week";
+  };
 
   # Nix Helper (nh) & Automated GC
   programs.nh = {

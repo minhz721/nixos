@@ -37,7 +37,7 @@ in
     defaultApplications = {
       "application/pdf" = [ "org.pwmt.zathura.desktop" ];
     }
-    // assoc "thorium.desktop" [
+    // assoc "thorium-browser.desktop" [
       "text/html"
       "application/xhtml+xml"
       "x-scheme-handler/http"

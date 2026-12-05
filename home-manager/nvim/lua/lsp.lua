@@ -54,7 +54,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     nmap("gD", vim.lsp.buf.declaration, "Go to declaration")
     nmap("gi", pick("lsp_implementations", vim.lsp.buf.implementation), "Go to implementation")
     nmap("gr", pick("lsp_references", vim.lsp.buf.references), "References")
-    nmap("gy", pick("lsp_type_definitions", vim.lsp.buf.type_definition), "Go to type definition")
+    nmap("gy", pick("lsp_typedefs", vim.lsp.buf.type_definition), "Go to type definition")
 
     nmap("<leader>rn", vim.lsp.buf.rename, "Rename symbol")
     nmap("<leader>ca", vim.lsp.buf.code_action, "Code action")

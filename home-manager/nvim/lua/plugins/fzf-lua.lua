@@ -23,10 +23,34 @@ local function load()
   end
   loaded = true
   fzf.setup({
-    winopts = { height = 0.85, width = 0.80, border = "rounded" },
-    previewers = { builtin = { syntax = true } },
+    winopts = {
+      height = 0.85,
+      width = 0.80,
+      border = "rounded",
+      preview = { scrollbar = false },
+    },
+    previewers = {
+      builtin = {
+        syntax = true,
+        -- Skip syntax highlighting / loading for big files in the preview.
+        syntax_limit_b = 1024 * 256,
+        limit_b = 1024 * 1024 * 2,
+      },
+    },
+    -- Don't run `git status` just to decorate every entry.
+    files = { git_icons = false },
+    grep = { git_icons = false },
+    -- Also list files opened in the current session (shada is only written on exit).
+    oldfiles = { include_current_session = true },
   })
-  fzf.register_ui_select()
+
+  -- Compact vim.ui.select (code actions etc.): height follows the number of items.
+  fzf.register_ui_select(function(_, items)
+    local min_h, max_h = 0.15, 0.70
+    local h = (#items + 4) / vim.o.lines
+    h = math.max(min_h, math.min(max_h, h))
+    return { winopts = { height = h, width = 0.60, row = 0.40 } }
+  end)
   return true
 end
 
