@@ -1,13 +1,13 @@
 -- Core UI & editing (loaded immediately at startup)
 require("plugins.mini")
 require("plugins.mini-edit")
-require("plugins.mini-files")
 require("plugins.lazygit")
 
 -- Key-triggered lazy tools (loaded on first keypress)
 require("plugins.undo-tree")
 require("plugins.grug-far")
 require("plugins.fzf-lua")
+require("plugins.nvim-tree")
 
 -- Language-specific lazy tools
 require("plugins.rust")

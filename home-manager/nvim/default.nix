@@ -131,6 +131,7 @@ let
           "render-markdown-nvim"
           "grug-far-nvim"
           "fzf-lua"
+          "nvim-tree-lua"
 
           # IDE / Rust
           "rustaceanvim"
