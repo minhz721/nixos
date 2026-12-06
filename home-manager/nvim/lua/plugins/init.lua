@@ -1,7 +1,7 @@
 -- Core UI & editing (loaded immediately at startup)
 require("plugins.mini")
 require("plugins.mini-edit")
-require("plugins.lazygit")
+require("plugins.snacks")
 
 -- Key-triggered lazy tools (loaded on first keypress)
 require("plugins.undo-tree")
