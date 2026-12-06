@@ -75,6 +75,13 @@ let
   ];
 
   assoc = app: types: lib.genAttrs types (_: [ app ]);
+
+  terminalHere = pkgs.writeShellScript "pcmanfm-terminal" ''
+    if [ -n "''${1:-}" ]; then
+      exec ${pkgs.ghostty}/bin/ghostty +new-window -e "$@"
+    fi
+    exec ${pkgs.ghostty}/bin/ghostty +new-window
+  '';
 in
 {
   home.packages = [
@@ -88,7 +95,7 @@ in
       [Desktop Entry]
       Type=Action
       Name=Open in Ghostty
-      Tooltip=Open Ghostty terminal in this folder
+      Tooltip=Open Ghostty
       Icon=com.mitchellh.ghostty
       Profiles=profile-zero;
 
@@ -139,7 +146,7 @@ in
       use_trash=1
       confirm_del=1
       confirm_trash=0
-      terminal=ghostty -e %s
+      terminal=${terminalHere} %s
       archiver=
       thumbnail_local=1
       thumbnail_max=2048

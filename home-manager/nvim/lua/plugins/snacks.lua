@@ -1,0 +1,35 @@
+local map = vim.keymap.set
+
+-- Snacks is only used for: indent guides, big-file handling, quick first paint of the
+-- opened file and lazygit. Finding is fzf-lua, the explorer is nvim-tree.
+require("snacks").setup({
+  -- VSCode-style guides: every indent level, plus a brighter guide for the current scope.
+  indent = {
+    enabled = true,
+    char = "│",
+    animate = { enabled = false },
+    scope = { enabled = true },
+  },
+  bigfile = { enabled = true },
+  quickfile = { enabled = true },
+  lazygit = { enabled = true },
+})
+
+-- VSCode Dark+ colours (editorIndentGuide.background / activeBackground).
+local function set_indent_colors()
+  vim.api.nvim_set_hl(0, "SnacksIndent", { fg = "#404040", nocombine = true })
+  vim.api.nvim_set_hl(0, "SnacksIndentScope", { fg = "#707070", nocombine = true })
+end
+set_indent_colors()
+vim.api.nvim_create_autocmd("ColorScheme", { callback = set_indent_colors })
+
+-- Lazygit
+map("n", "<leader>gg", function()
+  Snacks.lazygit()
+end, { desc = "Lazygit" })
+map("n", "<leader>gl", function()
+  Snacks.lazygit.log()
+end, { desc = "Lazygit log" })
+map("n", "<leader>gf", function()
+  Snacks.lazygit.log_file()
+end, { desc = "Lazygit file history" })
