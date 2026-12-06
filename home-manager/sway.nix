@@ -113,6 +113,15 @@ in
           repeat_delay = "200";
           repeat_rate = "40";
         };
+
+        #  Xinmeng M75 (2.4G Dongle)
+        "3141:65274:2.4G_Dongle_Keyboard" = {
+          xkb_options = "altwin:swap_alt_win";
+        };
+        "3141:65274:2.4G_Dongle" = {
+          xkb_options = "altwin:swap_alt_win";
+        };
+
         "type:pointer" = {
           accel_profile = "flat";
         };
