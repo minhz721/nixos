@@ -8,6 +8,7 @@ require("plugins.undo-tree")
 require("plugins.grug-far")
 require("plugins.fzf-lua")
 require("plugins.nvim-tree")
+require("plugins.flash")
 
 -- Language-specific lazy tools
 require("plugins.rust")
@@ -32,7 +33,6 @@ vim.api.nvim_create_autocmd({ "BufReadPre", "BufNewFile" }, {
     for _, name in ipairs({
       "conform.nvim",
       "nvim-ts-autotag",
-      "ts-comments.nvim",
       "rainbow-delimiters.nvim",
     }) do
       pcall(vim.cmd.packadd, name)

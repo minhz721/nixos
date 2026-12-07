@@ -10,7 +10,8 @@ require("snacks").setup({
     animate = { enabled = false },
     scope = { enabled = true },
   },
-  bigfile = { enabled = true },
+  -- Files above 1 MiB get filetype `bigfile`: no treesitter, LSP or heavy UI plugins.
+  bigfile = { enabled = true, size = 1024 * 1024 },
   quickfile = { enabled = true },
   lazygit = { enabled = true },
 })

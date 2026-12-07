@@ -96,6 +96,11 @@ local rust_analyzer_settings = {
   },
 }
 
+local ts_inlay_hints = {
+  parameterNames = { enabled = "literals" },
+  functionLikeReturnTypes = { enabled = true },
+}
+
 local servers = {
   vtsls = {
     cmd = { "vtsls", "--stdio" },
@@ -107,27 +112,14 @@ local servers = {
     },
     root_markers = { { "tsconfig.json", "jsconfig.json", "package.json" }, ".git" },
     settings = {
-      vtsls = { autoUseWorkspaceTsdk = true },
-      typescript = {
-        inlayHints = {
-          parameterNames = { enabled = "all" },
-          parameterTypes = { enabled = true },
-          variableTypes = { enabled = true },
-          propertyDeclarationTypes = { enabled = true },
-          functionLikeReturnTypes = { enabled = true },
-          enumMemberValues = { enabled = true },
+      vtsls = {
+        autoUseWorkspaceTsdk = true,
+        experimental = {
+          completion = { enableServerSideFuzzyMatch = true },
         },
       },
-      javascript = {
-        inlayHints = {
-          parameterNames = { enabled = "all" },
-          parameterTypes = { enabled = true },
-          variableTypes = { enabled = true },
-          propertyDeclarationTypes = { enabled = true },
-          functionLikeReturnTypes = { enabled = true },
-          enumMemberValues = { enabled = true },
-        },
-      },
+      typescript = { inlayHints = ts_inlay_hints },
+      javascript = { inlayHints = ts_inlay_hints },
     },
   },
 

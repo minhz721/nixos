@@ -82,3 +82,6 @@ map("n", "<leader>cw", function()
   vim.cmd([[keeppatterns %s/\s\+$//e]])
   vim.fn.winrestview(view)
 end, { desc = "Trim trailing whitespace" })
+
+vim.keymap.set("x", "gx", "<Nop>", { desc = "Disable xdg-open on visual selection" })
+vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight" })

@@ -4,7 +4,7 @@ local map = vim.keymap.set
 local loaded = false
 local failed = false
 
--- No cursor-word highlighting inside the tree (indent scope is handled in mini.lua).
+-- No cursor-word highlighting inside the tree.
 vim.api.nvim_create_autocmd("FileType", {
   pattern = "NvimTree",
   callback = function(args)
@@ -45,14 +45,18 @@ local function load()
     return false
   end
 
+  -- Plain file tree: view, create, rename, delete.
+  -- No git, diagnostics or "modified" markers, and no auto-following of the buffer.
   tree.setup({
     on_attach = on_attach,
-    hijack_cursor = true,
-    update_focused_file = { enable = true },
     view = { width = 32 },
+    git = { enable = false },
+    diagnostics = { enable = false },
+    modified = { enable = false },
     renderer = {
-      group_empty = true,
-      indent_markers = { enable = true },
+      icons = {
+        show = { git = false, modified = false, diagnostics = false, bookmarks = false },
+      },
     },
     filters = {
       dotfiles = false, -- show dotfiles (`H` toggles them)

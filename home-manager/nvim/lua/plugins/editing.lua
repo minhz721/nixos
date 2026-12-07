@@ -1,15 +1,12 @@
 require("nvim-ts-autotag").setup({})
 
-local ok_tsc, tsc = pcall(require, "ts-comments")
-if ok_tsc then
-  tsc.setup({})
-end
-
 local ok_rd_setup, rd_setup = pcall(require, "rainbow-delimiters.setup")
 if ok_rd_setup then
   local ok_rd, rd = pcall(require, "rainbow-delimiters")
   if ok_rd then
-    rd_setup({
+    -- The documented entry point is `require("rainbow-delimiters.setup").setup(opts)`.
+    local setup_rd = type(rd_setup) == "function" and rd_setup or rd_setup.setup
+    setup_rd({
       strategy = {
         [""] = function()
           -- Disabled for very large files

@@ -28,6 +28,7 @@ conform.setup({
     rust = { "rustfmt" },
     sh = { "shfmt" },
     bash = { "shfmt" },
+    fish = { "fish_indent" },
     toml = { "taplo" },
   },
   formatters = {
@@ -42,8 +43,10 @@ conform.setup({
     },
     stylua = {
       prepend_args = {
-        "--indent-type", "Spaces",
-        "--indent-width", "2",
+        "--indent-type",
+        "Spaces",
+        "--indent-width",
+        "2",
       },
     },
     shfmt = { prepend_args = { "-i", "0" } },

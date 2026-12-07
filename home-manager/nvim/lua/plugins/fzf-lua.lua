@@ -67,12 +67,14 @@ function M.run(name, opts)
   return true
 end
 
-vim.ui.select = function(...)
-  if load() then
+local custom_select
+custom_select = function(...)
+  if load() and vim.ui.select ~= custom_select then
     return vim.ui.select(...)
   end
   return original_select(...)
 end
+vim.ui.select = custom_select
 
 local function fzf(name, opts)
   return function()
