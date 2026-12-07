@@ -18,7 +18,6 @@ let
     "comment"
     "diff"
     "dockerfile"
-    "fish"
     "git_config"
     "gitcommit"
     "gitignore"
@@ -74,8 +73,6 @@ let
     nodejs
   ];
 
-  # LSP servers & formatters (installed in the user profile, so Neovim finds
-  # them on the normal PATH).
   devTools = with pkgs; [
     nixfmt
     vtsls
@@ -110,7 +107,6 @@ let
           "vscode-nvim"
           "mini-nvim"
           "snacks-nvim"
-          "nvim-treesitter-textobjects"
         ];
       };
       optional = {
@@ -119,7 +115,6 @@ let
           # BufRead / BufNewFile
           "conform-nvim"
           "nvim-ts-autotag"
-          "ts-comments-nvim"
           "rainbow-delimiters-nvim"
 
           # InsertEnter
@@ -132,6 +127,7 @@ let
           "grug-far-nvim"
           "fzf-lua"
           "nvim-tree-lua"
+          "flash-nvim"
 
           # IDE / Rust
           "rustaceanvim"
@@ -140,8 +136,6 @@ let
       };
     };
 
-    # Neovim-only tools appended to its PATH (suffix: the system / direnv
-    # versions still win).
     suffixVar = [
       {
         data = [
@@ -174,7 +168,6 @@ in
     nix-direnv.enable = true;
   };
 
-  # Fallback Biome config, used by conform.lua when a project has no biome.json
   xdg.configFile."biome/biome.json".text = builtins.toJSON {
     formatter = {
       enabled = true;

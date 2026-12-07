@@ -37,14 +37,12 @@ local function cleanup_old_sessions()
     end
   end
 end
-cleanup_old_sessions()
+vim.schedule(cleanup_old_sessions)
 
 local function session_file()
-  -- the cwd as a file name: replace path separators
   return session_dir .. (vim.fn.getcwd():gsub("[/\\:]", "%%")) .. ".vim"
 end
 
--- Save only when real files are open, and never for `git commit` / rebase editors.
 local function should_save()
   local found = false
   for _, buf in ipairs(vim.api.nvim_list_bufs()) do
@@ -64,13 +62,11 @@ local function should_save()
 end
 
 local function save()
-  -- The nvim-tree window must not end up in the session.
   if package.loaded["nvim-tree"] then
     pcall(function()
       require("nvim-tree.api").tree.close()
     end)
   end
-  -- fnameescape also escapes the `%` used in the file name
   vim.cmd("mksession! " .. vim.fn.fnameescape(session_file()))
 end
 
@@ -111,47 +107,34 @@ map("n", "<leader>px", function()
   end
 end, { desc = "Delete session of this directory" })
 
--- Surround: `gs` prefix
-setup_mod("surround", {
-  mappings = {
-    add = "gsa",
-    delete = "gsd",
-    find = "gsf",
-    find_left = "gsF",
-    highlight = "gsh",
-    replace = "gsr",
-    update_n_lines = "gsn",
-  },
-})
+-- Defer editing helpers to keep startup instant
+vim.schedule(function()
+  setup_mod("surround", {
+    mappings = {
+      add = "gsa",
+      delete = "gsd",
+      find = "gsf",
+      find_left = "gsF",
+      highlight = "gsh",
+      replace = "gsr",
+      update_n_lines = "gsn",
+    },
+  })
 
-for _, name in ipairs({ "pairs", "splitjoin" }) do
-  setup_mod(name)
-end
+  for _, name in ipairs({ "pairs", "splitjoin" }) do
+    setup_mod(name)
+  end
 
--- Text objects: mini.ai + Treesitter textobjects
-local ok_ai, ai = pcall(require, "mini.ai")
-if ok_ai then
-  local spec_ts = ai.gen_spec.treesitter
-  ai.setup({
+  setup_mod("ai", {
     n_lines = 500,
-    custom_textobjects = {
-      f = spec_ts({ a = "@function.outer", i = "@function.inner" }),
-      c = spec_ts({ a = "@class.outer", i = "@class.inner" }),
-      o = spec_ts({
-        a = { "@block.outer", "@conditional.outer", "@loop.outer" },
-        i = { "@block.inner", "@conditional.inner", "@loop.inner" },
-      }),
-      a = spec_ts({ a = "@parameter.outer", i = "@parameter.inner" }),
-    },
   })
-end
 
--- Hex colour preview (single setup)
-local ok_hi, hipatterns = pcall(require, "mini.hipatterns")
-if ok_hi then
-  hipatterns.setup({
-    highlighters = {
-      hex_color = hipatterns.gen_highlighter.hex_color(),
-    },
-  })
-end
+  local ok_hi, hipatterns = pcall(require, "mini.hipatterns")
+  if ok_hi then
+    hipatterns.setup({
+      highlighters = {
+        hex_color = hipatterns.gen_highlighter.hex_color(),
+      },
+    })
+  end
+end)

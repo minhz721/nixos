@@ -1,8 +1,9 @@
-local sources = {
-  default = { "lsp", "snippets", "path", "buffer" },
-}
+local ok, blink = pcall(require, "blink.cmp")
+if not ok then
+  return
+end
 
-require("blink.cmp").setup({
+blink.setup({
   keymap = { preset = "super-tab" },
   appearance = { nerd_font_variant = "mono" },
   completion = {
@@ -11,6 +12,8 @@ require("blink.cmp").setup({
     menu = { border = "rounded" },
     ghost_text = { enabled = true },
   },
-  sources = sources,
+  sources = {
+    default = { "lsp", "snippets", "path", "buffer" },
+  },
   signature = { enabled = true },
 })

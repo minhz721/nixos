@@ -21,33 +21,45 @@ setup_mod("statusline", {
 })
 setup_mod("tabline")
 
+-- Make the active buffer obvious (VSCode Dark+ tab colours): it shares the editor
+-- background, is bold and gets a blue underline; every other buffer sits on a
+-- darker tab background with dimmer text. Modified buffers use a yellow text colour.
+local function set_tabline_colors()
+  local normal = vim.api.nvim_get_hl(0, { name = "Normal", link = false })
+  local active_bg = normal.bg and string.format("#%06x", normal.bg) or "#1f1f1f"
+  local inactive_bg = "#2d2d2d"
+  local accent = "#007acc"
+
+  local function set(name, spec)
+    vim.api.nvim_set_hl(0, name, spec)
+  end
+
+  -- Focused buffer
+  set(
+    "MiniTablineCurrent",
+    { fg = "#ffffff", bg = active_bg, bold = true, underline = true, sp = accent }
+  )
+  set(
+    "MiniTablineModifiedCurrent",
+    { fg = "#e2c08d", bg = active_bg, bold = true, underline = true, sp = accent }
+  )
+
+  -- Buffer shown in another window (splits), but not focused
+  set("MiniTablineVisible", { fg = "#cccccc", bg = inactive_bg })
+  set("MiniTablineModifiedVisible", { fg = "#e2c08d", bg = inactive_bg })
+
+  -- Hidden buffers
+  set("MiniTablineHidden", { fg = "#808080", bg = inactive_bg })
+  set("MiniTablineModifiedHidden", { fg = "#a89868", bg = inactive_bg })
+
+  set("MiniTablineFill", { bg = "#252526" })
+end
+
+set_tabline_colors()
+vim.api.nvim_create_autocmd("ColorScheme", { callback = set_tabline_colors })
+
 -- Cursorword (highlight word under cursor)
 setup_mod("cursorword", { delay = 200 })
-
--- Indent scope line for the current scope (replaces snacks.indent), no animation
-local ok_is, indentscope = pcall(require, "mini.indentscope")
-if ok_is then
-  indentscope.setup({
-    symbol = "│",
-    options = { try_as_border = true },
-    draw = { animation = indentscope.gen_animation.none() },
-  })
-
-  local group = vim.api.nvim_create_augroup("UserIndentscope", { clear = true })
-  vim.api.nvim_create_autocmd("FileType", {
-    group = group,
-    pattern = { "help", "man", "NvimTree", "qf", "gitcommit" },
-    callback = function()
-      vim.b.miniindentscope_disable = true
-    end,
-  })
-  vim.api.nvim_create_autocmd("TermOpen", {
-    group = group,
-    callback = function()
-      vim.b.miniindentscope_disable = true
-    end,
-  })
-end
 
 -- Git diff signs & hunk actions (replaces gitsigns.nvim)
 local diff = setup_mod("diff", {

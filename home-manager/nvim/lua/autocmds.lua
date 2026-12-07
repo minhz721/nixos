@@ -14,7 +14,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
   end,
 })
 
--- Enable Treesitter highlighting when a parser is available.
+-- Enable Treesitter highlighting asynchronously when a parser is available.
 vim.api.nvim_create_autocmd("FileType", {
   group = group,
   callback = function(args)
@@ -24,20 +24,25 @@ vim.api.nvim_create_autocmd("FileType", {
       return
     end
 
-    local path = vim.api.nvim_buf_get_name(buf)
-    if path ~= "" then
-      local stat = vim.uv.fs_stat(path)
-      -- Skip parser/highlighter startup for files larger than 1 MiB.
-      if stat and stat.size > 1024 * 1024 then
-        return
-      end
+    -- Only filetypes that have a Treesitter parser lose the legacy regex syntax;
+    -- the others (fish, make, conf...) keep it. Looking for the parser file is cheap.
+    local lang = vim.treesitter.language.get_lang(vim.bo[buf].filetype)
+    if not (lang and #vim.api.nvim_get_runtime_file("parser/" .. lang .. ".*", false) > 0) then
+      return
     end
 
-    pcall(vim.treesitter.start, buf)
+    -- Disable legacy regex syntax immediately and defer loading the Treesitter
+    -- C parser (.so) to the next event loop tick so buffer opening stays instant.
+    vim.bo[buf].syntax = ""
+    vim.schedule(function()
+      if vim.api.nvim_buf_is_valid(buf) then
+        pcall(vim.treesitter.start, buf)
+      end
+    end)
   end,
 })
 
--- Close help and ui2 pager windows with q.
+-- Close help and ui3 pager windows with q.
 vim.api.nvim_create_autocmd("FileType", {
   group = group,
   pattern = { "help", "pager" },
