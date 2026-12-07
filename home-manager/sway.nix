@@ -243,8 +243,10 @@ in
         "${mod}+l" = "exec hyprlock";
 
         # Screenshot
-        "${mod}+Shift+s" =
-          "exec sh -c 'mkdir -p ~/Pictures/Screenshots && geom=$(slurp) && grim -g \"$geom\" - | tee ~/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png | wl-copy'";
+        # --no-repeat: holding the keys must not start a new slurp on every key repeat.
+        # pkill: pressing the keys again replaces the selection overlay instead of stacking a second one.
+        "--no-repeat ${mod}+Shift+s" =
+          "exec sh -c 'pkill -x slurp; mkdir -p ~/Pictures/Screenshots && geom=$(slurp) && grim -g \"$geom\" - | tee ~/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png | wl-copy'";
         "${mod}+p" =
           "exec sh -c 'mkdir -p ~/Pictures/Screenshots && out=$(swaymsg -t get_outputs | ${pkgs.jq}/bin/jq -r \".[] | select(.focused) | .name\") && grim -o \"$out\" - | tee ~/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png | wl-copy'";
 
