@@ -14,6 +14,7 @@
     ./waybar.nix
     ./sublime-text.nix
     ./pcmanfm.nix
+    ./tmux.nix
   ];
 
   home.username = user;
