@@ -105,7 +105,8 @@ in
 
     config = {
       modifier = mod;
-      terminal = "ghostty";
+      terminal = "alacritty";
+      # terminal = "ghostty";
       menu = "fuzzel";
 
       input = {

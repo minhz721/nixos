@@ -8,7 +8,6 @@ require("plugins.undo-tree")
 require("plugins.grug-far")
 require("plugins.fzf-lua")
 require("plugins.nvim-tree")
-require("plugins.flash")
 
 -- Language-specific lazy tools
 require("plugins.rust")

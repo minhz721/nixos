@@ -127,7 +127,6 @@ let
           "grug-far-nvim"
           "fzf-lua"
           "nvim-tree-lua"
-          "flash-nvim"
 
           # IDE / Rust
           "rustaceanvim"
