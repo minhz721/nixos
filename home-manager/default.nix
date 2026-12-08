@@ -7,6 +7,7 @@
     ./gtk.nix
     ./thorium.nix
     ./ghostty.nix
+    ./alacritty.nix
     ./nvim
     ./fuzzel
     ./sway.nix
