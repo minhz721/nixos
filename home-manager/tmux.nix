@@ -15,33 +15,51 @@ let
     newSession = "command-prompt -p 'New Session Name:' \"new-session -s '%%'\"";
     renameSession = "command-prompt -I '#S' \"rename-session '%%'\"";
     renameWindow = "command-prompt -I '#W' \"rename-window '%%'\"";
+    saveSession = "run-shell '${resurrectScripts}/save.sh'";
+    restoreSession = "run-shell '${resurrectScripts}/restore.sh'";
   };
 
-  alt = key: command: "bind -n ${key} ${q command}";
-  altBindings = {
-    # Navigation
-    "M-Left" = "select-pane -L";
-    "M-Right" = "select-pane -R";
-    "M-Up" = "select-pane -U";
-    "M-Down" = "select-pane -D";
+  menuCommand = "display-menu -T ${q "#[align=centre,bold,fg=#cba6f7]  Tmux Menu (Prefix: Alt+Space)  "} -x C -y C ${menu}";
+
+  # All keybindings below trigger after the prefix key (Alt + Space)
+  prefixBindings = {
+    # Open visual menu by pressing Alt+Space twice (or Alt+Space -> m)
+    "M-Space" = menuCommand;
+    "m" = menuCommand;
+
+    # Navigation (-r allows pressing arrow keys repeatedly within repeat-time)
+    "Left" = "-r select-pane -L";
+    "Right" = "-r select-pane -R";
+    "Up" = "-r select-pane -U";
+    "Down" = "-r select-pane -D";
+
     # Panes
-    "M-n" = cmd.splitDown;
-    "M-p" = cmd.splitRight;
-    "M-x" = "kill-pane";
-    "M-f" = "resize-pane -Z";
+    "n" = cmd.splitDown;
+    "p" = cmd.splitRight;
+    "x" = "kill-pane";
+    "f" = "resize-pane -Z";
+
     # Windows / Tabs
-    "M-t" = cmd.newWindow;
-    "M-q" = "kill-window";
-    # Sessions
-    "M-s" = "choose-tree -sZ";
-    "M-w" = cmd.newSession;
-    "M-r" = cmd.renameSession;
-    "M-d" = "detach-client";
-    # Resizing
-    "M-S-Left" = "resize-pane -L 5";
-    "M-S-Right" = "resize-pane -R 5";
-    "M-S-Up" = "resize-pane -U 5";
-    "M-S-Down" = "resize-pane -D 5";
+    "t" = cmd.newWindow;
+    "," = cmd.renameWindow;
+    "q" = "kill-window";
+
+    # Sessions & Resurrect (Alt+Space -> key)
+    "s" = "choose-tree -sZ";
+    "w" = cmd.newSession;
+    "r" = cmd.renameSession;
+    "d" = "detach-client";
+    "S" = cmd.saveSession;
+    "R" = cmd.restoreSession;
+
+    # Copy Mode
+    "v" = "copy-mode";
+
+    # Resizing (-r allows holding/repeating Shift+Arrow keys)
+    "S-Left" = "-r resize-pane -L 5";
+    "S-Right" = "-r resize-pane -R 5";
+    "S-Up" = "-r resize-pane -U 5";
+    "S-Down" = "-r resize-pane -D 5";
   }
   // lib.listToAttrs (
     lib.genList (
@@ -49,11 +67,18 @@ let
       let
         n = toString (i + 1);
       in
-      lib.nameValuePair "M-${n}" "select-window -t ${n}"
+      lib.nameValuePair "${n}" "select-window -t ${n}"
     ) 9
   );
 
-  altBinds = lib.concatStringsSep "\n" (lib.mapAttrsToList alt altBindings);
+  mkBind =
+    key: val:
+    if lib.hasPrefix "-r " val then
+      "bind -r ${key} ${q (lib.removePrefix "-r " val)}"
+    else
+      "bind ${key} ${q val}";
+
+  prefixBinds = lib.concatStringsSep "\n" (lib.mapAttrsToList mkBind prefixBindings);
 
   header = color: title: "${q "#[fg=${color}]── ${title} ──"} \"\" \"\"";
   item =
@@ -62,32 +87,33 @@ let
   separator = "\"\"";
   menu = lib.concatStringsSep " \\\n        " [
     (header "#a6e3a1" "PANES")
-    (item "Split Vertical (Alt+p)" "p" cmd.splitRight)
-    (item "Split Horizontal (Alt+n)" "n" cmd.splitDown)
-    (item "Zoom / Unzoom Pane (Alt+f)" "f" "resize-pane -Z")
-    (item "Close Pane (Alt+x)" "x" "kill-pane")
+    (item "Split Vertical (p)" "p" cmd.splitRight)
+    (item "Split Horizontal (n)" "n" cmd.splitDown)
+    (item "Zoom / Unzoom Pane (f)" "f" "resize-pane -Z")
+    (item "Close Pane (x)" "x" "kill-pane")
     separator
     (header "#89b4fa" "TABS / WINDOWS")
-    (item "New Tab (Alt+t)" "t" cmd.newWindow)
-    (item "Rename Tab (Alt+,)" "," cmd.renameWindow)
-    (item "Close Tab (Alt+q)" "q" "kill-window")
+    (item "New Tab (t)" "t" cmd.newWindow)
+    (item "Rename Tab (,)" "," cmd.renameWindow)
+    (item "Close Tab (q)" "q" "kill-window")
     separator
     (header "#f9e2af" "SESSIONS")
-    (item "Switch Session (Alt+s)" "s" "choose-tree -sZ")
-    (item "New Session (Alt+w)" "w" cmd.newSession)
-    (item "Rename Session (Alt+r)" "r" cmd.renameSession)
-    (item "Detach Session (Alt+d)" "d" "detach-client")
+    (item "Switch Session (s)" "s" "choose-tree -sZ")
+    (item "New Session (w)" "w" cmd.newSession)
+    (item "Rename Session (r)" "r" cmd.renameSession)
+    (item "Detach Session (d)" "d" "detach-client")
+    (item "Save Session (S)" "S" cmd.saveSession)
+    (item "Restore Session (R)" "R" cmd.restoreSession)
     separator
-    (header "#f38ba8" "OTHER & SESSION RESURRECT")
-    (item "Copy Mode (Alt+v)" "v" "copy-mode")
-    (item "Save Session" "C-s" "run-shell '${resurrectScripts}/save.sh'")
-    (item "Restore Session" "C-r" "run-shell '${resurrectScripts}/restore.sh'")
+    (header "#f38ba8" "OTHER")
+    (item "Copy Mode (v)" "v" "copy-mode")
     (item "Exit Menu (Esc)" "Escape" "")
   ];
 in
 {
   programs.tmux = {
     enable = true;
+    prefix = "M-Space";
     mouse = true;
     baseIndex = 1;
     escapeTime = 0;
@@ -111,7 +137,7 @@ in
       {
         plugin = resurrect;
         extraConfig = ''
-          set -g @resurrect-processes 'hx'
+          set -g @resurrect-processes 'nvim'
           set -g @resurrect-capture-pane-contents 'on'
         '';
       }
@@ -125,6 +151,9 @@ in
     ];
 
     extraConfig = ''
+      # Unbind default Ctrl+b so Alt+Space is the sole prefix
+      unbind C-b
+
       set -g extended-keys on
       set -as terminal-features 'xterm*:extkeys'
       set -as terminal-features 'alacritty*:extkeys'
@@ -132,20 +161,18 @@ in
 
       set -g renumber-windows on
       set -g status-position top
+      set -g repeat-time 400
 
       set -g status-left ""
       set -g status-right-length 100
       set -g status-right "#{E:@catppuccin_status_directory}#{E:@catppuccin_status_session}#{E:@catppuccin_status_date_time}"
 
-      ${altBinds}
+      ${prefixBinds}
 
       set -g menu-style "bg=#1e1e2e,fg=#cdd6f4"
       set -g menu-selected-style "bg=#89b4fa,fg=#1e1e2e,bold"
       set -g menu-border-style "fg=#89b4fa"
       set -g menu-border-lines "rounded"
-
-      bind -n M-Space display-menu -T ${q "#[align=centre,bold,fg=#cba6f7]  Tmux Menu (Alt-based)  "} -x C -y C \
-        ${menu}
     '';
   };
 }
