@@ -56,7 +56,6 @@ opt.updatetime = 250
 
 -- Behavior settings
 opt.mouse = "a"
-opt.clipboard = "unnamedplus"
 opt.confirm = true
 
 opt.timeoutlen = 400

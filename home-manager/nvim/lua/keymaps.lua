@@ -28,16 +28,9 @@ map("n", "<C-x>", '"+dd', { desc = "Cut current line" })
 map("i", "<C-x>", '<Esc>"+ddi', { desc = "Cut current line" })
 map("x", "<C-v>", '"+P', { desc = "Paste clipboard over selection without losing clipboard" })
 
--- Delete without overwriting system clipboard
-map({ "n", "x" }, "d", '"_d', { desc = "Delete without yanking" })
-map({ "n", "x" }, "D", '"_D', { desc = "Delete to end of line without yanking" })
-map({ "n", "x" }, "x", '"_x', { desc = "Delete character without yanking" })
-map({ "n", "x" }, "c", '"_c', { desc = "Change without yanking" })
-map({ "n", "x" }, "C", '"_C', { desc = "Change to end of line without yanking" })
-map({ "n", "x" }, "s", '"_s', { desc = "Substitute without yanking" })
-map({ "n", "x" }, "S", '"_S', { desc = "Substitute line without yanking" })
-map("n", "X", '"_X', { desc = "Delete character before cursor without yanking" })
-map("x", "p", "P", { desc = "Paste over selection without losing clipboard" })
+-- Paste over a selection without replacing the unnamed register with the old text.
+-- The system clipboard is only touched by the explicit "+ mappings above.
+map("x", "p", "P", { desc = "Paste over selection without losing the yanked text" })
 
 -- Duplicate line up/down
 map("n", "<C-A-down>", "<cmd>t.<cr>", { desc = "Duplicate line down" })
@@ -82,6 +75,3 @@ map("n", "<leader>cw", function()
   vim.cmd([[keeppatterns %s/\s\+$//e]])
   vim.fn.winrestview(view)
 end, { desc = "Trim trailing whitespace" })
-
-vim.keymap.set("x", "gx", "<Nop>", { desc = "Disable xdg-open on visual selection" })
-vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight" })

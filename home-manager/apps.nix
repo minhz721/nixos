@@ -20,7 +20,6 @@ in
     cava
 
     # Desktop & Communication
-    zathura
     localsend
     telegram-desktop
   ];
@@ -35,7 +34,7 @@ in
   xdg.mimeApps = {
     enable = true;
     defaultApplications = {
-      "application/pdf" = [ "org.pwmt.zathura.desktop" ];
+      "application/pdf" = [ "thorium-browser.desktop" ];
     }
     // assoc "thorium-browser.desktop" [
       "text/html"
