@@ -157,7 +157,7 @@ in
         }
         { command = "fcitx5 -d"; }
         { command = "blueman-applet"; }
-        { command = ''swaymsg "workspace 1; workspace 2"''; }
+        { command = ''swaymsg "workspace 2; workspace 1"''; }
         {
           command = "sh -c 'pkill -x autotiling-rs || true; autotiling-rs'";
           always = true;
