@@ -14,6 +14,18 @@ require("snacks").setup({
   bigfile = { enabled = true, size = 1024 * 1024 },
   quickfile = { enabled = true },
   lazygit = { enabled = true },
+  scroll = {
+    enabled = true,
+    animate = {
+      duration = { step = 15, total = 150 },
+      easing = "linear",
+    },
+    animate_repeat = {
+      delay = 100,
+      duration = { step = 5, total = 50 },
+      easing = "linear",
+    },
+  },
 })
 
 -- VSCode Dark+ colours (editorIndentGuide.background / activeBackground).
