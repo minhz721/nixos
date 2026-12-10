@@ -19,6 +19,10 @@ in
     ffmpeg
     cava
 
+    # Tui & Other
+    bluetui
+    tldr
+
     # Desktop & Communication
     localsend
     telegram-desktop

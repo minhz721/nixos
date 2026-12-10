@@ -21,13 +21,12 @@ let
 
   menuCommand = "display-menu -T ${q "#[align=centre,bold,fg=#cba6f7]  Tmux Menu (Prefix: Alt+Space)  "} -x C -y C ${menu}";
 
-  # All keybindings below trigger after the prefix key (Alt + Space)
   prefixBindings = {
-    # Open visual menu by pressing Alt+Space twice (or Alt+Space -> m)
+    # Open visual menu (Alt+Space twice or Alt+Space -> m)
     "M-Space" = menuCommand;
     "m" = menuCommand;
 
-    # Navigation (-r allows pressing arrow keys repeatedly within repeat-time)
+    # Navigation (repeatable)
     "Left" = "-r select-pane -L";
     "Right" = "-r select-pane -R";
     "Up" = "-r select-pane -U";
@@ -44,7 +43,7 @@ let
     "," = cmd.renameWindow;
     "q" = "kill-window";
 
-    # Sessions & Resurrect (Alt+Space -> key)
+    # Sessions & Resurrect
     "s" = "choose-tree -sZ";
     "w" = cmd.newSession;
     "r" = cmd.renameSession;
@@ -55,7 +54,7 @@ let
     # Copy Mode
     "v" = "copy-mode";
 
-    # Resizing (-r allows holding/repeating Shift+Arrow keys)
+    # Resizing (repeatable)
     "S-Left" = "-r resize-pane -L 5";
     "S-Right" = "-r resize-pane -R 5";
     "S-Up" = "-r resize-pane -U 5";
@@ -118,54 +117,61 @@ in
     baseIndex = 1;
     escapeTime = 0;
     historyLimit = 50000;
-    keyMode = "emacs";
+    keyMode = "vi";
     terminal = "tmux-256color";
 
     plugins = with pkgs.tmuxPlugins; [
-      {
-        plugin = catppuccin;
-        extraConfig = ''
-          set -g @catppuccin_flavor 'mocha'
-          set -g @catppuccin_window_status_style "rounded"
-          set -g @catppuccin_window_text " #W "
-          set -g @catppuccin_window_current_text "  #[bold]#W  "
-          set -g @catppuccin_date_time_text "%H:%M %d-%m-%Y"
-          set -g @catppuccin_session_color "#{E:@thm_green}"
-        '';
-      }
       yank
       {
         plugin = resurrect;
         extraConfig = ''
-          set -g @resurrect-processes 'nvim'
-          set -g @resurrect-capture-pane-contents 'on'
+          set -g @resurrect-default-processes 'vi vim emacs man less more tail top htop irssi weechat mutt'
+          set -g @resurrect-processes '"~nvim->nvim"'
+          set -g @resurrect-capture-pane-contents 'off'
         '';
       }
       {
         plugin = continuum;
         extraConfig = ''
           set -g @continuum-restore 'on'
-          set -g @continuum-save-interval '15'
+          set -g @continuum-save-interval '5'
         '';
       }
     ];
 
     extraConfig = ''
-      # Unbind default Ctrl+b so Alt+Space is the sole prefix
       unbind C-b
 
       set -g extended-keys on
       set -as terminal-features 'xterm*:extkeys'
       set -as terminal-features 'alacritty*:extkeys'
       set -as terminal-features '*:RGB'
+      set -g focus-events on
 
       set -g renumber-windows on
       set -g status-position top
       set -g repeat-time 400
+      set -g status-interval 5
 
+      set -g status-style "bg=#1e1e2e,fg=#cdd6f4"
       set -g status-left ""
       set -g status-right-length 100
-      set -g status-right "#{E:@catppuccin_status_directory}#{E:@catppuccin_status_session}#{E:@catppuccin_status_date_time}"
+
+      # Session pill turns yellow (#f9e2af) when Alt+Space prefix is active
+      set -g status-right "#[fg=#89b4fa,bg=#313244]  #{b:pane_current_path} #{?client_prefix,#[fg=#1e1e2e#,bg=#f9e2af#,bold],#[fg=#1e1e2e#,bg=#a6e3a1#,bold]}  #S #[fg=#cdd6f4,bg=#313244,nobold]  %H:%M "
+
+      set -g window-status-separator " "
+      set -g window-status-format "#[fg=#a6adc8,bg=#313244] #I:#W "
+      set -g window-status-current-format "#[fg=#1e1e2e,bg=#cba6f7,bold] #I:#W "
+
+      # Pane borders
+      set -g pane-border-style "fg=#313244"
+      set -g pane-active-border-style "fg=#cba6f7"
+
+      # Vi copy-mode bindings (works seamlessly with tmux-yank + wl-copy)
+      bind -T copy-mode-vi v send-keys -X begin-selection
+      bind -T copy-mode-vi C-v send-keys -X rectangle-toggle
+      bind -T copy-mode-vi y send-keys -X copy-selection-and-cancel
 
       ${prefixBinds}
 
