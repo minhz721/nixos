@@ -116,6 +116,9 @@
       nix-clean = "sudo nix-collect-garbage -d";
       nhos = "nh os switch";
       nhca = "nh clean all";
+
+      vi = "vim";
+      bl = "bluetui";
     };
 
     # Abbreviations

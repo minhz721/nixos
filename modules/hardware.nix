@@ -59,7 +59,7 @@
       KernelExperimental = true;
     };
   };
-  services.blueman.enable = true;
+  # services.blueman.enable = true;
 
   # Security & Authentication
   security.polkit.enable = true;
