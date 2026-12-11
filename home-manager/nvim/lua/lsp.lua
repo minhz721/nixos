@@ -83,6 +83,9 @@ local rust_analyzer_settings = {
     cargo = {
       allFeatures = true,
       buildScripts = { enable = true },
+      -- Own target directory (target/rust-analyzer): its background `cargo check` no
+      -- longer blocks or invalidates your manual `cargo build`, at the cost of disk space.
+      targetDir = true,
     },
     procMacro = { enable = true },
     inlayHints = {

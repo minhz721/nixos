@@ -47,26 +47,6 @@ let
     p: builtins.filter (g: g != null) (map (n: p.${n} or null) grammars)
   );
 
-  rustToolchain = pkgs.symlinkJoin {
-    name = "rust-toolchain";
-    paths = with pkgs; [
-      cargo
-      rustc
-      clippy
-      rustfmt
-      rust-analyzer
-    ];
-  };
-
-  rustExtras = with pkgs; [
-    bacon
-    cargo-nextest
-    cargo-expand
-    cargo-audit
-    cargo-deny
-    cargo-machete
-  ];
-
   runtimes = with pkgs; [
     uv
     bun
@@ -150,11 +130,8 @@ in
 {
   home.packages = [
     nvimWrapped
-    rustToolchain
     pkgs.gcc
-    pkgs.bruno
   ]
-  ++ rustExtras
   ++ runtimes
   ++ devTools;
 
