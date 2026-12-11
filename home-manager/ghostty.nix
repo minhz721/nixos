@@ -64,4 +64,11 @@
       ];
     };
   };
+
+  # Preload Ghostty when Sway starts
+  wayland.windowManager.sway.config.startup = [
+    {
+      command = "ghostty --initial-window=false";
+    }
+  ];
 }

@@ -97,7 +97,7 @@ in
 
       # SwayFX
       corner_radius 8
-      animation_duration_ms 250
+      animation_duration_ms 300
       default_dim_inactive 0.0
       blur disable
       shadows disable
@@ -107,26 +107,6 @@ in
       modifier = mod;
       terminal = "alacritty";
       menu = "fuzzel";
-
-      input = {
-        "type:keyboard" = {
-          repeat_delay = "200";
-          repeat_rate = "40";
-        };
-
-        #  Xinmeng M75 (2.4G Dongle)
-        "3141:65274:2.4G_Dongle_Keyboard" = {
-          xkb_options = "altwin:swap_alt_win";
-        };
-        "3141:65274:2.4G_Dongle" = {
-          xkb_options = "altwin:swap_alt_win";
-        };
-
-        "type:pointer" = {
-          accel_profile = "flat";
-        };
-      };
-
       workspaceOutputAssign = [
         {
           workspace = "1";
@@ -151,7 +131,7 @@ in
 
       startup = [
         {
-          command = "sh -c 'pkill -x swaybg || true; [ -s ~/.cache/wallpaper_current ] && swaybg -i \"$(cat ~/.cache/wallpaper_current)\" -m fill'";
+          command = "$HOME/.config/fuzzel/scripts/wallpaper.sh --restore";
           always = true;
         }
         { command = "fcitx5 -d"; }
