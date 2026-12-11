@@ -21,5 +21,8 @@
   home.homeDirectory = "/home/${user}";
   programs.home-manager.enable = true;
   manual.manpages.enable = false;
+  # Same reason as documentation.man.generateCaches in modules/core.nix: skip the slow
+  # man-db cache build on every switch.
+  programs.man.generateCaches = false;
   home.stateVersion = "26.11";
 }
