@@ -9,6 +9,7 @@
     ./ghostty.nix
     ./alacritty.nix
     ./nvim
+    ./rust.nix
     ./fuzzel
     ./sway.nix
     ./waybar.nix

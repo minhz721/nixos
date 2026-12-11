@@ -78,10 +78,17 @@ let
 
   terminalHere = pkgs.writeShellScript "pcmanfm-terminal" ''
     if [ -n "''${1:-}" ]; then
-      exec ${pkgs.ghostty}/bin/ghostty +new-window -e "$@"
+      exec ${pkgs.alacritty}/bin/alacritty -e "$@"
     fi
-    exec ${pkgs.ghostty}/bin/ghostty +new-window
+    exec ${pkgs.alacritty}/bin/alacritty
   '';
+
+  # terminalHere = pkgs.writeShellScript "pcmanfm-terminal" ''
+  #   if [ -n "''${1:-}" ]; then
+  #     exec ${pkgs.ghostty}/bin/ghostty +new-window -e "$@"
+  #   fi
+  #   exec ${pkgs.ghostty}/bin/ghostty +new-window
+  # '';
 in
 {
   home.packages = [
@@ -89,22 +96,39 @@ in
     extract
   ];
 
-  xdg.dataFile."file-manager/actions/ghostty.desktop" = {
+  xdg.dataFile."file-manager/actions/alacritty.desktop" = {
     force = true;
     text = ''
       [Desktop Entry]
       Type=Action
-      Name=Open in Ghostty
-      Tooltip=Open Ghostty
-      Icon=com.mitchellh.ghostty
+      Name=Open in Alacritty
+      Tooltip=Open Alacritty
+      Icon=Alacritty
       Profiles=profile-zero;
 
       [X-Action-Profile profile-zero]
       Name=Default profile
       MimeTypes=inode/directory;
-      Exec=ghostty +new-window --working-directory=%f
+      Exec=alacritty --working-directory %f
     '';
   };
+
+  # xdg.dataFile."file-manager/actions/ghostty.desktop" = {
+  #   force = true;
+  #   text = ''
+  #     [Desktop Entry]
+  #     Type=Action
+  #     Name=Open in Ghostty
+  #     Tooltip=Open Ghostty
+  #     Icon=com.mitchellh.ghostty
+  #     Profiles=profile-zero;
+  #
+  #     [X-Action-Profile profile-zero]
+  #     Name=Default profile
+  #     MimeTypes=inode/directory;
+  #     Exec=ghostty +new-window --working-directory=%f
+  #   '';
+  # };
 
   xdg.configFile."pcmanfm/default/pcmanfm.conf" = {
     force = true;
