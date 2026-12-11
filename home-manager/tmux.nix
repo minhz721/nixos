@@ -130,13 +130,6 @@ in
           set -g @resurrect-capture-pane-contents 'off'
         '';
       }
-      {
-        plugin = continuum;
-        extraConfig = ''
-          set -g @continuum-restore 'on'
-          set -g @continuum-save-interval '5'
-        '';
-      }
     ];
 
     extraConfig = ''
@@ -179,6 +172,12 @@ in
       set -g menu-selected-style "bg=#89b4fa,fg=#1e1e2e,bold"
       set -g menu-border-style "fg=#89b4fa"
       set -g menu-border-lines "rounded"
+
+      # Continuum goes LAST: on load it injects its auto-save into status-right,
+      # so anything that sets status-right afterwards would wipe it.
+      set -g @continuum-restore 'on'
+      set -g @continuum-save-interval '5'
+      run-shell ${pkgs.tmuxPlugins.continuum.rtp}
     '';
   };
 }

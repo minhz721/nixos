@@ -52,11 +52,11 @@
     ];
   };
 
-  # Lighter rebuilds: skip the NixOS manual, /share/doc and info pages (man pages stay).
   documentation = {
     nixos.enable = false;
     doc.enable = false;
     info.enable = false;
+    man.generateCaches = false;
   };
 
   # Cap the journal so it does not grow without bound.
