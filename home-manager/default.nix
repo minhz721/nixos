@@ -6,7 +6,6 @@
     ./apps.nix
     ./gtk.nix
     ./thorium.nix
-    ./ghostty.nix
     ./alacritty.nix
     ./nvim
     ./rust.nix
