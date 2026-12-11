@@ -13,7 +13,6 @@ in
     grim
     slurp
     wl-clipboard
-    zenity
     libnotify
     autotiling-rs
   ];
