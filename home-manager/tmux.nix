@@ -121,7 +121,13 @@ in
     terminal = "tmux-256color";
 
     plugins = with pkgs.tmuxPlugins; [
-      yank
+      {
+        plugin = yank;
+        extraConfig = ''
+          # Mouse selection goes to the Wayland CLIPBOARD (Ctrl+V), not PRIMARY (the plugin default).
+          set -g @yank_selection_mouse 'clipboard'
+        '';
+      }
       {
         plugin = resurrect;
         extraConfig = ''
@@ -161,10 +167,10 @@ in
       set -g pane-border-style "fg=#313244"
       set -g pane-active-border-style "fg=#cba6f7"
 
-      # Vi copy-mode bindings (works seamlessly with tmux-yank + wl-copy)
+      # Vi copy-mode bindings. `y` is NOT rebound here on purpose: tmux-yank already binds it
+      # to copy-pipe-and-cancel through wl-copy, so the selection reaches the system clipboard.
       bind -T copy-mode-vi v send-keys -X begin-selection
       bind -T copy-mode-vi C-v send-keys -X rectangle-toggle
-      bind -T copy-mode-vi y send-keys -X copy-selection-and-cancel
 
       ${prefixBinds}
 

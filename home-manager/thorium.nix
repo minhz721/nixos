@@ -40,25 +40,37 @@ let
         "$desktop_file"
       sed -i 's/^Icon=.*/Icon=thorium/' "$desktop_file"
 
-      # PNG icons: keep every hicolor size shipped in the AppImage
+      # PNG icons: keep hicolor sizes if present, otherwise install from AppImage root/tree
       found_icon=""
       while IFS= read -r icon; do
         size=$(basename "$(dirname "$(dirname "$icon")")")
-        install -Dm444 "$icon" "$out/share/icons/hicolor/$size/apps/thorium.png"
-        found_icon=1
-      done < <(find "${appimageContents}" -path "*/icons/hicolor/*/apps/*thorium*.png")
+        case "$size" in
+          [0-9]*x[0-9]*|scalable)
+            install -Dm444 "$icon" "$out/share/icons/hicolor/$size/apps/thorium.png"
+            install -Dm444 "$icon" "$out/share/icons/hicolor/$size/apps/thorium-browser.png"
+            found_icon=1
+            ;;
+        esac
+      done < <(find "${appimageContents}" -path "*/icons/hicolor/*" -iname "*thorium*.png")
 
       if [ -z "$found_icon" ]; then
-        icon_src=$(find "${appimageContents}" -iname "*thorium*.png" -print -quit)
-        if [ -n "$icon_src" ]; then
-          install -Dm444 "$icon_src" "$out/share/icons/hicolor/512x512/apps/thorium.png"
+        png_src=$(find "${appimageContents}" -maxdepth 2 -name "thorium-browser.png" -print -quit)
+        [ -z "$png_src" ] && png_src=$(find "${appimageContents}" -maxdepth 3 -iname "*thorium*.png" -print -quit)
+        if [ -n "$png_src" ]; then
+          for size in 32x32 48x48 64x64 128x128 256x256 512x512; do
+            install -Dm444 "$png_src" "$out/share/icons/hicolor/$size/apps/thorium.png"
+            install -Dm444 "$png_src" "$out/share/icons/hicolor/$size/apps/thorium-browser.png"
+          done
+          install -Dm444 "$png_src" "$out/share/pixmaps/thorium.png"
+          install -Dm444 "$png_src" "$out/share/pixmaps/thorium-browser.png"
         fi
       fi
 
       # SVG icon
       svg_src=$(
         find "${appimageContents}" \
-          -iname "*thorium*.svg" \
+          -maxdepth 3 \
+          \( -name "thorium.svg" -o -iname "*thorium*.svg" \) \
           -print -quit
       )
 
@@ -66,6 +78,17 @@ let
         install -Dm444 \
           "$svg_src" \
           "$out/share/icons/hicolor/scalable/apps/thorium.svg"
+        install -Dm444 \
+          "$svg_src" \
+          "$out/share/icons/hicolor/scalable/apps/thorium-browser.svg"
+      fi
+
+      # Ensure hicolor index.theme exists and point Icon= directly to the installed icon
+      install -Dm444 "${pkgs.hicolor-icon-theme}/share/icons/hicolor/index.theme" "$out/share/icons/hicolor/index.theme"
+      if [ -e "$out/share/icons/hicolor/256x256/apps/thorium-browser.png" ]; then
+        sed -i "s|^Icon=.*|Icon=$out/share/icons/hicolor/256x256/apps/thorium-browser.png|" "$desktop_file"
+      elif [ -e "$out/share/icons/hicolor/scalable/apps/thorium-browser.svg" ]; then
+        sed -i "s|^Icon=.*|Icon=$out/share/icons/hicolor/scalable/apps/thorium-browser.svg|" "$desktop_file"
       fi
     '';
 

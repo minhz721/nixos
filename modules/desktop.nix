@@ -16,6 +16,10 @@
   fonts = {
     packages = with pkgs; [
       maple-mono.NF
+
+      # Fallback fonts: Maple Mono stays the first choice, these only fill in the glyphs it lacks.
+      noto-fonts # Latin / Vietnamese / symbols, plus a proportional serif for web pages
+      noto-fonts-color-emoji # emoji in Thorium, Telegram, GTK apps
     ];
 
     fontconfig = {
