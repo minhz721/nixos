@@ -6,7 +6,7 @@ Welcome to my personal **NixOS** configuration repository. This setup manages my
 
 - **Nix Flakes (NixOS 26.11)**: Reproducible dependency management with locked package versions (`flake.lock`) together with `nix-wrapper-modules` and `noctalia-greeter`.
 - **Single-Variable User & Host**: Parameterized `user` variable in `flake.nix` controlling system user, `hostname`, greeter defaults, and Home Manager paths from one place.
-- **Home Manager**: Declarative user environments including terminal (`ghostty`), editors (`neovim` wrapped via `nix-wrapper-modules` with the `nvim-tree` explorer, the `mini.nvim` suite and `snacks.nvim` (indent, lazygit), `sublime-text`), shell (`fish`), and file manager (`pcmanfm` with custom archive extraction).
+- **Home Manager**: Declarative user environments including terminal (`alacritty`), editors (`neovim` wrapped via `nix-wrapper-modules` with the `nvim-tree` explorer, the `mini.nvim` suite and `snacks.nvim` (indent, lazygit), `sublime-text`), shell (`fish`), and file manager (`pcmanfm` with custom archive extraction).
 - **SwayFX Window Manager**: Wayland tiling window management with smooth animations and rounded corners, paired with **Noctalia Greeter**, `waybar`, custom `fuzzel` scripts (`control-center.sh`, `wallpaper.sh`), `mako`, and `hyprlock`.
 - **NH (Nix Helper)**: Streamlined system rebuilds and automated garbage collection (`--keep-since 4d --keep 3`).
 - **Vietnamese Input**: Pre-configured `fcitx5` with `fcitx5-bamboo` for seamless Vietnamese typing on Wayland.

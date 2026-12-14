@@ -11,7 +11,7 @@ in
     # System & Notification
     czkawka
     gnome-disk-utility
-    mission-center
+    # mission-center
 
     # Multimedia
     imv

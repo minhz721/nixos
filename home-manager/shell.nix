@@ -9,7 +9,6 @@
     lazydocker
     lazygit
     lazysql
-    gnumake
   ];
 
   # Eza
@@ -50,6 +49,8 @@
   programs.fzf = {
     enable = true;
     enableFishIntegration = false;
+    # Plain `fzf` lists files through fd (hidden files too; fd's ignore list below applies).
+    defaultCommand = "fd --type f --hidden";
   };
 
   # Zoxide
@@ -59,7 +60,22 @@
   };
 
   # FD
-  programs.fd.enable = true;
+  programs.fd = {
+    enable = true;
+    # Written to ~/.config/fd/ignore. Folders listed here are skipped even with --hidden;
+    # use `fd -I` when you really want to search inside them.
+    ignores = [
+      ".git/"
+      "node_modules/"
+      "target/"
+      ".venv/"
+      "__pycache__/"
+      ".direnv/"
+      ".mypy_cache/"
+      ".ruff_cache/"
+      ".cache/"
+    ];
+  };
 
   # Bat
   programs.bat.enable = true;
@@ -73,6 +89,12 @@
 
     interactiveShellInit = ''
       set fish_greeting
+
+      # fzf.fish: list hidden files (ignored folders come from ~/.config/fd/ignore),
+      # preview directories with eza, Ctrl+/ toggles the preview, Ctrl+O opens in nvim.
+      set -g fzf_fd_opts --hidden
+      set -g fzf_preview_dir_cmd eza --all --color=always
+      set -g fzf_directory_opts --bind "ctrl-/:toggle-preview" --bind "ctrl-o:execute(nvim {} &> /dev/tty)"
     '';
 
     plugins = with pkgs.fishPlugins; [
