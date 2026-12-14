@@ -18,6 +18,7 @@ in
     mpv
     ffmpeg
     cava
+    stremio-linux-shell
 
     # Tui & Other
     bluetui

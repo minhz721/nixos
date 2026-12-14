@@ -1,47 +1,53 @@
 # 1. NixOS Host Configuration
 
+This is what the repo already has (`modules/virtualization.nix` + `modules/core.nix`):
+
 ```nix
-{pkgs, ...}: {
-  # Enable the virt-manager GUI application
+# modules/virtualization.nix
+{ pkgs, ... }:
+
+{
+  # Virt-Manager (QEMU/KVM + SPICE)
   programs.virt-manager.enable = true;
-  services.qemuGuest.enable = true;
-  services.spice-vdagentd.enable = true;
-
-  # Allow USB redirection support (optional)
   virtualisation.spiceUSBRedirection.enable = true;
-
-  # Add your regular user to the libvirtd group
-  users.users.leomin.extraGroups = ["libvirtd"];
-
-  environment.systemPackages = with pkgs; [
-    dnsmasq
-    spice-gtk
-    spice
-  ];
 
   virtualisation.libvirtd = {
     enable = true;
-    qemu.vhostUserPackages = with pkgs; [ virtiofsd ];
+    qemu = {
+      vhostUserPackages = with pkgs; [ virtiofsd ];
+    };
   };
 }
 ```
 
-Check `virtiofsd`:
-
-```bash
-which virtiofsd
+```nix
+# modules/core.nix
+users.users.${user}.extraGroups = [ "libvirtd" ];
 ```
 
-Expected output:
+### Notes
 
-```text
-/run/current-system/sw/bin/virtiofsd
-```
+- Log out and back in (or reboot) after the user is added to `libvirtd`.
+- `virtiofsd` **must** be in `virtualisation.libvirtd.qemu.vhostUserPackages`, not in
+  `environment.systemPackages`. libvirt finds it through that option, so `which virtiofsd`
+  returning nothing is normal.
+- `services.qemuGuest` and `services.spice-vdagentd` are **guest-side** services (only for a
+  NixOS guest). Do not enable them on the host.
+- `dnsmasq` does not need to be installed by hand, the libvirtd module already provides it.
+- Shared folders do not work when the source folder is a symlink.
 
 Check libvirt status:
 
 ```bash
 systemctl status libvirtd
+```
+
+Make sure the default NAT network is running and starts on boot:
+
+```bash
+virsh -c qemu:///system net-list --all
+virsh -c qemu:///system net-start default       # only if it is inactive
+virsh -c qemu:///system net-autostart default
 ```
 
 ---
@@ -76,12 +82,24 @@ Launch `virt-manager`:
 virt-manager
 ```
 
-Select your Arch Linux VM:
+## 3.1. Enable shared memory (required)
+
+VirtioFS needs the guest RAM to be shared with `virtiofsd`. Without this the VM fails to start
+with a memory backing / vhost-user error.
 
 ```text
-Open
-→ Show virtual hardware
-→ Add Hardware
+Arch VM
+→ Open
+→ Show virtual hardware details
+→ Memory
+→ Enable shared memory   (tick it)
+→ Apply
+```
+
+## 3.2. Add the Filesystem
+
+```text
+Add Hardware
 → Filesystem
 ```
 
@@ -91,16 +109,6 @@ Configuration:
 Driver:       virtiofs
 Source path:  /home/leomin/Share
 Target path:  hostshare
-```
-
-For example:
-
-```text
-Source path:
-    /home/leomin/Share
-
-Target path:
-    hostshare
 ```
 
 ### Note
@@ -152,6 +160,21 @@ arch.txt
 test.txt
 ```
 
+### Mount automatically at boot (optional)
+
+Add this line to `/etc/fstab` inside Arch:
+
+```text
+hostshare  /mnt/hostshare  virtiofs  defaults,nofail  0  0
+```
+
+Then test it without rebooting:
+
+```bash
+sudo umount /mnt/hostshare
+sudo mount -a
+```
+
 ---
 
 # 4. Bidirectional Clipboard with SPICE
@@ -165,6 +188,10 @@ NixOS Host ↔ Arch Guest
 ```
 
 you must use **SPICE + spice-vdagent**.
+
+> `spice-vdagent` mainly targets X11 sessions. If the Arch guest runs a pure Wayland compositor
+> (Sway, Hyprland...), clipboard sync may not work. Use an X11 session, or a desktop that
+> supports it, if you need the clipboard.
 
 ## 4.1. Check Display
 
@@ -208,7 +235,8 @@ Channel
     Name: com.redhat.spice.0
 ```
 
-This channel allows the SPICE agent inside Arch to communicate with the host.
+This channel allows the SPICE agent inside Arch to communicate with the host. virt-manager
+usually adds it by itself when the display is SPICE, so only add it if it is missing.
 
 ---
 

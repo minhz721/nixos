@@ -7,7 +7,7 @@
         font = "Maple Mono NF:size=13";
         dpi-aware = "yes";
         icon-theme = "Papirus-Dark";
-        terminal = "ghostty -e";
+        terminal = "alacritty -e";
         lines = 10;
         width = 35;
         horizontal-pad = 20;

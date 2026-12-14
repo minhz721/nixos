@@ -4,13 +4,14 @@ Welcome to my personal **NixOS** configuration repository. This setup manages my
 
 ## ✨ Features
 
-- **Nix Flakes (NixOS 26.11)**: Reproducible dependency management with locked package versions (`flake.lock`) together with `nix-wrapper-modules` and `noctalia-greeter`.
+- **Nix Flakes (NixOS 26.11)**: Reproducible dependency management with locked package versions (`flake.lock`), plus extra flake inputs for `nix-wrapper-modules` (Neovim) and `noctalia-greeter`.
 - **Single-Variable User & Host**: Parameterized `user` variable in `flake.nix` controlling system user, `hostname`, greeter defaults, and Home Manager paths from one place.
-- **Home Manager**: Declarative user environments including terminal (`alacritty`), editors (`neovim` wrapped via `nix-wrapper-modules` with the `nvim-tree` explorer, the `mini.nvim` suite and `snacks.nvim` (indent, lazygit), `sublime-text`), shell (`fish`), and file manager (`pcmanfm` with custom archive extraction).
-- **SwayFX Window Manager**: Wayland tiling window management with smooth animations and rounded corners, paired with **Noctalia Greeter**, `waybar`, custom `fuzzel` scripts (`control-center.sh`, `wallpaper.sh`), `mako`, and `hyprlock`.
+- **Home Manager**: Declarative user environments including terminal (`alacritty` + `tmux`), editors (`neovim` wrapped via `nix-wrapper-modules`, `sublime-text`), shell (`fish` + `starship`), and file manager (`pcmanfm` with custom archive extraction and an "Open in Alacritty" action).
+- **SwayFX Window Manager**: Wayland tiling window management with rounded corners, paired with **Noctalia Greeter**, `waybar`, custom `fuzzel` scripts (`control-center.sh`, `wallpaper.sh`), `mako`, and `hyprlock`.
 - **NH (Nix Helper)**: Streamlined system rebuilds and automated garbage collection (`--keep-since 4d --keep 3`).
 - **Vietnamese Input**: Pre-configured `fcitx5` with `fcitx5-bamboo` for seamless Vietnamese typing on Wayland.
-- **Development & Virtualization**: Ready-to-use `Rust` toolchain (`symlinkJoin`), `Bun`, `Node.js`, `Python (uv/ruff)`, `Docker` (on-demand socket activation), and `Virt-Manager` (QEMU/KVM + SPICE) setups.
+- **Thorium Browser**: Packaged from the AVX2 AppImage with Wayland + IME flags, updated by `scripts/update-thorium.sh`.
+- **Development & Virtualization**: Ready-to-use `Rust` toolchain (`symlinkJoin` of the nixpkgs packages), `Bun`, `Node.js`, `Python (uv/ruff/ty)`, `Docker` (on-demand socket activation), and `Virt-Manager` (QEMU/KVM + SPICE + VirtioFS) setups.
 
 ## 📂 Repository Layout
 
@@ -24,25 +25,29 @@ Welcome to my personal **NixOS** configuration repository. This setup manages my
 ├── hardware-configuration.nix # Machine-specific hardware configuration
 ├── home-manager/              # User-level configurations and dotfiles
 │   ├── default.nix            # Home Manager module aggregator
+│   ├── alacritty.nix          # Alacritty terminal (default terminal)
 │   ├── apps.nix               # GUI/multimedia applications, XDG userDirs & MIME defaults
-│   ├── pcmanfm.nix            # PCManFM settings, Ghostty action & extract script
+│   ├── gtk.nix                # GTK, Qt, cursor & font theming (adw-gtk3-dark + Maple Mono NF)
+│   ├── pcmanfm.nix            # PCManFM settings, Alacritty action & archive extract script
+│   ├── rust.nix               # Rust toolchain, cargo tools & global cargo config
 │   ├── shell.nix              # Fish shell, Starship prompt, Eza & Git configuration
+│   ├── sublime-text.nix       # Sublime Text configuration
 │   ├── sway.nix               # SwayFX keybindings, outputs, Mako & Hyprlock
-│   ├── swaybar.nix            # Alternative Swaybar configuration (not imported)
+│   ├── thorium.nix            # Thorium (AVX2 AppImage package + Wayland & IME flags)
+│   ├── tmux.nix               # Tmux (Alt+Space prefix, menu, resurrect/continuum/yank)
 │   ├── waybar.nix             # Status bar configuration
 │   ├── fuzzel/                # Application launcher config & custom Wayland scripts
 │   │   ├── default.nix
 │   │   └── scripts/
 │   │       ├── control-center.sh
 │   │       └── wallpaper.sh
-│   ├── ghostty.nix            # Ghostty terminal configuration
-│   ├── gtk.nix                # GTK, Qt, cursor & font theming (adw-gtk3-dark + Maple Mono NF)
-│   ├── thorium.nix            # Thorium (AVX2 AppImage package + Wayland & IME flags)
-│   ├── sublime-text.nix       # Sublime Text configuration
-│   └── nvim/                  # Neovim + LSPs, formatters & Rust toolchain via nix-wrapper-modules (Lua-based)
-│       ├── default.nix
-│       ├── init.lua
-│       └── lua/
+│   ├── nvim/                  # Neovim + LSPs & formatters via nix-wrapper-modules (Lua-based)
+│   │   ├── default.nix
+│   │   ├── init.lua
+│   │   └── lua/
+│   ├── ghostty.nix            # Ghostty terminal (not imported, optional)
+│   ├── mitos.nix              # Mitos editor config (not imported, needs a `mitos` flake input)
+│   └── swaybar.nix            # Alternative Swaybar + i3status-rust (not imported)
 ├── modules/                   # Modular system-level configurations
 │   ├── default.nix            # System module aggregator
 │   ├── core.nix               # Bootloader, timezone, locales, user & NH setup
@@ -54,6 +59,9 @@ Welcome to my personal **NixOS** configuration repository. This setup manages my
 │   └── update-thorium.sh      # Helper script to update Thorium version & hashes
 └── README.md                  # Repository documentation
 ```
+
+Files marked "not imported" are kept for reference. To enable one, add it to `home-manager/default.nix`
+(and, for `ghostty.nix`, also change `terminal` in `fuzzel/default.nix` and `sway.nix`).
 
 ## 🚀 Installation & Deployment
 
@@ -109,10 +117,6 @@ sudo nixos-rebuild switch --flake .#leomin
 - **Optimize the Nix store:**
   ```bash
   nix-store --optimise
-  ```
-- **Format all Nix files:**
-  ```bash
-  nix fmt
   ```
 
 ## 🔍 Troubleshooting & Utilities
