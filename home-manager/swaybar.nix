@@ -1,6 +1,13 @@
-{ config, pkgs, ... }:
+{
+  config,
+  pkgs,
+  theme,
+  ...
+}:
 
 let
+  c = theme.colors;
+
   # Bluetooth status
   btCommand = pkgs.writeShellApplication {
     name = "i3rs-bt";
@@ -120,10 +127,10 @@ in
             interval = 3;
             format = " CPU: $utilization ";
             theme_overrides = {
-              idle_fg = "#a6e3a1";
-              good_fg = "#a6e3a1";
-              info_fg = "#a6e3a1";
-              warning_fg = "#f9e2af";
+              idle_fg = c.green;
+              good_fg = c.green;
+              info_fg = c.green;
+              warning_fg = c.yellow;
               critical_fg = "#ff0048";
             };
           }
@@ -133,9 +140,9 @@ in
             format = "  $max ";
             interval = 10;
             theme_overrides = {
-              idle_fg = "#f38ba8";
-              good_fg = "#f38ba8";
-              info_fg = "#f38ba8";
+              idle_fg = c.red;
+              good_fg = c.red;
+              info_fg = c.red;
               warning_fg = "#ff0048";
             };
           }
@@ -145,7 +152,7 @@ in
             format = " RAM: $mem_used.eng(w:4) ";
             interval = 3;
             theme_overrides = {
-              idle_fg = "#94e2d5";
+              idle_fg = c.teal;
             };
           }
 
@@ -156,7 +163,7 @@ in
             step_width = 5;
             max_vol = 100;
             theme_overrides = {
-              idle_fg = "#f9e2af";
+              idle_fg = c.yellow;
             };
             click = [
               {
@@ -172,7 +179,7 @@ in
             command = "${btCommand}/bin/i3rs-bt";
             format = " $text ";
             theme_overrides = {
-              idle_fg = "#89b4fa";
+              idle_fg = c.blue;
             };
             click = [
               {
@@ -192,7 +199,7 @@ in
             command = "${imCommand}/bin/i3rs-im";
             format = " $text ";
             theme_overrides = {
-              idle_fg = "#cba6f7";
+              idle_fg = c.mauve;
             };
             click = [
               {
@@ -217,7 +224,7 @@ in
             interval = "once";
             format = " $text ";
             theme_overrides = {
-              idle_fg = "#cdd6f4";
+              idle_fg = c.text;
             };
             click = [
               {

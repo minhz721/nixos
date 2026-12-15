@@ -41,12 +41,13 @@
     let
       system = "x86_64-linux";
       user = "leomin";
+      theme = import ./theme.nix;
     in
     {
       nixosConfigurations.${user} = nixpkgs.lib.nixosSystem {
         inherit system;
         specialArgs = {
-          inherit inputs user;
+          inherit inputs user theme;
         };
         modules = [
           ./configuration.nix
@@ -57,7 +58,7 @@
               useUserPackages = true;
               backupFileExtension = "bak";
               extraSpecialArgs = {
-                inherit inputs user;
+                inherit inputs user theme;
               };
               users.${user} = import ./home-manager/default.nix;
             };

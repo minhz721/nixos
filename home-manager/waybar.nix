@@ -1,3 +1,7 @@
+{ theme, ... }:
+let
+  c = theme.colors;
+in
 {
   programs.waybar = {
     enable = true;
@@ -95,7 +99,7 @@
 
       window#waybar {
         background-color: transparent;
-        color: #cdd6f4;
+        color: ${c.text};
       }
 
       #workspaces,
@@ -107,21 +111,21 @@
       #temperature,
       #tray,
       #custom-control-center {
-        background-color: #1e1e2e;
+        background-color: ${c.base};
         padding: 4px 12px;
         border-radius: 12px;
-        border: 1px solid #313244;
+        border: 1px solid ${c.surface0};
       }
 
       #workspaces button {
         padding: 0 5px;
-        color: #6c7086;
+        color: ${c.overlay0};
         background: transparent;
       }
 
       #workspaces button.active,
       #workspaces button.focused {
-        color: #cba6f7;
+        color: ${c.mauve};
       }
 
       #workspaces button:hover {
@@ -131,32 +135,32 @@
       }
 
       #window {
-        color: #bac2de;
+        color: ${c.subtext1};
       }
 
       #clock {
-        color: #89b4fa;
+        color: ${c.blue};
       }
 
       #pulseaudio {
-        color: #f9e2af;
+        color: ${c.yellow};
       }
 
       #cpu {
-        color: #a6e3a1;
+        color: ${c.green};
       }
 
       #memory {
-        color: #94e2d5;
+        color: ${c.teal};
       }
 
       #temperature {
-        color: #f38ba8;
+        color: ${c.red};
       }
 
       #tray,
       #custom-control-center {
-        color: #cdd6f4;
+        color: ${c.text};
       }
 
       #tray > .passive {
@@ -164,12 +168,12 @@
       }
 
       #tray > .needs-attention {
-        color: #f38ba8;
+        color: ${c.red};
       }
 
       #tray menu {
-        background: #1e1e2e;
-        color: #cdd6f4;
+        background: ${c.base};
+        color: ${c.text};
         border-radius: 8px;
         padding: 8px;
       }
@@ -181,7 +185,7 @@
       #tray:hover,
       #temperature:hover,
       #custom-control-center:hover {
-        background-color: #313244;
+        background-color: ${c.surface0};
       }
     '';
   };

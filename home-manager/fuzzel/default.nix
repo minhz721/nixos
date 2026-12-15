@@ -1,4 +1,8 @@
-{ ... }:
+{ theme, ... }:
+let
+  c = theme.colors;
+  inherit (theme) bare;
+in
 {
   programs.fuzzel = {
     enable = true;
@@ -7,6 +11,7 @@
         font = "Maple Mono NF:size=13";
         dpi-aware = "yes";
         icon-theme = "Papirus-Dark";
+        # Same terminal as sway.nix (Ghostty is not imported, so `ghostty -e` would fail).
         terminal = "alacritty -e";
         lines = 10;
         width = 35;
@@ -19,17 +24,17 @@
 
       # Catppuccin Mocha (accent: blue)
       colors = {
-        background = "1e1e2edd";
-        text = "cdd6f4ff";
-        prompt = "bac2deff";
-        placeholder = "7f849cff";
-        input = "cdd6f4ff";
-        match = "89b4faff";
-        selection = "585b70ff";
-        selection-text = "cdd6f4ff";
-        selection-match = "89b4faff";
-        counter = "7f849cff";
-        border = "89b4faff";
+        background = "${bare c.base}dd";
+        text = "${bare c.text}ff";
+        prompt = "${bare c.subtext1}ff";
+        placeholder = "${bare c.overlay1}ff";
+        input = "${bare c.text}ff";
+        match = "${bare c.blue}ff";
+        selection = "${bare c.surface2}ff";
+        selection-text = "${bare c.text}ff";
+        selection-match = "${bare c.blue}ff";
+        counter = "${bare c.overlay1}ff";
+        border = "${bare c.blue}ff";
       };
 
       border = {
