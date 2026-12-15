@@ -2,10 +2,13 @@
   pkgs,
   lib,
   config,
+  theme,
   ...
 }:
 let
   mod = "Mod4";
+  c = theme.colors;
+  inherit (theme) bare;
 in
 {
   home.packages = with pkgs; [
@@ -22,9 +25,9 @@ in
     settings = {
       default-timeout = 5000;
       font = "Maple Mono NF";
-      background-color = "#1e1e2eff";
-      text-color = "#cdd6f4ff";
-      border-color = "#cba6f7ff";
+      background-color = "${c.base}ff";
+      text-color = "${c.text}ff";
+      border-color = "${c.mauve}ff";
       border-size = 2;
       border-radius = 8;
       margin = "10,10";
@@ -58,9 +61,9 @@ in
           dots_size = 0.2;
           dots_spacing = 0.2;
           dots_center = true;
-          outer_color = "rgba(203, 166, 247, 1.0)";
-          inner_color = "rgba(30, 30, 46, 1.0)";
-          font_color = "rgba(205, 214, 244, 1.0)";
+          outer_color = "rgba(${bare c.mauve}ff)";
+          inner_color = "rgba(${bare c.base}ff)";
+          font_color = "rgba(${bare c.text}ff)";
           fade_on_empty = false;
           placeholder_text = "<i>Enter Password...</i>";
           hide_input = false;
@@ -72,7 +75,7 @@ in
       label = [
         {
           text = "$TIME";
-          color = "rgba(205, 214, 244, 1.0)";
+          color = "rgba(${bare c.text}ff)";
           font_size = 120;
           font_family = "Maple Mono NF";
           position = "0, 80";
@@ -90,9 +93,9 @@ in
 
     extraConfig = ''
       # exec --no-startup-id swaymsg workspace 1
-      client.focused          #f9e2af   #f9e2af   #1e1e2e   #f9e2af     #f9e2af
-      client.focused_inactive #313244   #313244   #cdd6f4   #313244     #313244
-      client.unfocused        #1e1e2e   #1e1e2e   #cdd6f4   #1e1e2e     #1e1e2e
+      client.focused          ${c.yellow}   ${c.yellow}   ${c.base}   ${c.yellow}     ${c.yellow}
+      client.focused_inactive ${c.surface0}   ${c.surface0}   ${c.text}   ${c.surface0}     ${c.surface0}
+      client.unfocused        ${c.base}   ${c.base}   ${c.text}   ${c.base}     ${c.base}
 
       # SwayFX
       corner_radius 8
@@ -159,28 +162,28 @@ in
       #       size = 13.0;
       #     };
       #     colors = {
-      #       background = "#1e1e2e";
-      #       statusline = "#cdd6f4";
-      #       separator = "#45475a";
+      #       background = c.base;
+      #       statusline = c.text;
+      #       separator = c.surface1;
       #       focusedWorkspace = {
-      #         border = "#cba6f7";
-      #         background = "#cba6f7";
-      #         text = "#1e1e2e";
+      #         border = c.mauve;
+      #         background = c.mauve;
+      #         text = c.base;
       #       };
       #       activeWorkspace = {
-      #         border = "#45475a";
-      #         background = "#313244";
-      #         text = "#cdd6f4";
+      #         border = c.surface1;
+      #         background = c.surface0;
+      #         text = c.text;
       #       };
       #       inactiveWorkspace = {
-      #         border = "#313244";
-      #         background = "#1e1e2e";
-      #         text = "#a6adc8";
+      #         border = c.surface0;
+      #         background = c.base;
+      #         text = c.subtext0;
       #       };
       #       urgentWorkspace = {
-      #         border = "#f38ba8";
-      #         background = "#f38ba8";
-      #         text = "#1e1e2e";
+      #         border = c.red;
+      #         background = c.red;
+      #         text = c.base;
       #       };
       #     };
       #     extraConfig = ''

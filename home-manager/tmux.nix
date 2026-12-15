@@ -1,9 +1,11 @@
 {
   pkgs,
   lib,
+  theme,
   ...
 }:
 let
+  c = theme.colors;
   resurrectScripts = "${pkgs.tmuxPlugins.resurrect}/share/tmux-plugins/resurrect/scripts";
   q = command: "\"${lib.escape [ "\"" "\\" ] command}\"";
   cwd = "-c '#{pane_current_path}'";
@@ -19,7 +21,7 @@ let
     restoreSession = "run-shell '${resurrectScripts}/restore.sh'";
   };
 
-  menuCommand = "display-menu -T ${q "#[align=centre,bold,fg=#cba6f7]  Tmux Menu (Prefix: Alt+Space)  "} -x C -y C ${menu}";
+  menuCommand = "display-menu -T ${q "#[align=centre,bold,fg=${c.mauve}]  Tmux Menu (Prefix: Alt+Space)  "} -x C -y C ${menu}";
 
   prefixBindings = {
     # Open visual menu (Alt+Space twice or Alt+Space -> m)
@@ -85,18 +87,18 @@ let
     "${q label} ${key} ${q command}";
   separator = "\"\"";
   menu = lib.concatStringsSep " \\\n        " [
-    (header "#a6e3a1" "PANES")
+    (header c.green "PANES")
     (item "Split Vertical (p)" "p" cmd.splitRight)
     (item "Split Horizontal (n)" "n" cmd.splitDown)
     (item "Zoom / Unzoom Pane (f)" "f" "resize-pane -Z")
     (item "Close Pane (x)" "x" "kill-pane")
     separator
-    (header "#89b4fa" "TABS / WINDOWS")
+    (header c.blue "TABS / WINDOWS")
     (item "New Tab (t)" "t" cmd.newWindow)
     (item "Rename Tab (,)" "," cmd.renameWindow)
     (item "Close Tab (q)" "q" "kill-window")
     separator
-    (header "#f9e2af" "SESSIONS")
+    (header c.yellow "SESSIONS")
     (item "Switch Session (s)" "s" "choose-tree -sZ")
     (item "New Session (w)" "w" cmd.newSession)
     (item "Rename Session (r)" "r" cmd.renameSession)
@@ -104,7 +106,7 @@ let
     (item "Save Session (S)" "S" cmd.saveSession)
     (item "Restore Session (R)" "R" cmd.restoreSession)
     separator
-    (header "#f38ba8" "OTHER")
+    (header c.red "OTHER")
     (item "Copy Mode (v)" "v" "copy-mode")
     (item "Exit Menu (Esc)" "Escape" "")
   ];
@@ -152,20 +154,20 @@ in
       set -g repeat-time 400
       set -g status-interval 5
 
-      set -g status-style "bg=#1e1e2e,fg=#cdd6f4"
+      set -g status-style "bg=${c.base},fg=${c.text}"
       set -g status-left ""
       set -g status-right-length 100
 
-      # Session pill turns yellow (#f9e2af) when Alt+Space prefix is active
-      set -g status-right "#[fg=#89b4fa,bg=#313244]  #{b:pane_current_path} #{?client_prefix,#[fg=#1e1e2e#,bg=#f9e2af#,bold],#[fg=#1e1e2e#,bg=#a6e3a1#,bold]}  #S #[fg=#cdd6f4,bg=#313244,nobold]  %H:%M "
+      # Session pill turns yellow (${c.yellow}) when Alt+Space prefix is active
+      set -g status-right "#[fg=${c.blue},bg=${c.surface0}]  #{b:pane_current_path} #{?client_prefix,#[fg=${c.base}#,bg=${c.yellow}#,bold],#[fg=${c.base}#,bg=${c.green}#,bold]}  #S #[fg=${c.text},bg=${c.surface0},nobold]  %H:%M "
 
       set -g window-status-separator " "
-      set -g window-status-format "#[fg=#a6adc8,bg=#313244] #I:#W "
-      set -g window-status-current-format "#[fg=#1e1e2e,bg=#cba6f7,bold] #I:#W "
+      set -g window-status-format "#[fg=${c.subtext0},bg=${c.surface0}] #I:#W "
+      set -g window-status-current-format "#[fg=${c.base},bg=${c.mauve},bold] #I:#W "
 
       # Pane borders
-      set -g pane-border-style "fg=#313244"
-      set -g pane-active-border-style "fg=#cba6f7"
+      set -g pane-border-style "fg=${c.surface0}"
+      set -g pane-active-border-style "fg=${c.mauve}"
 
       # Vi copy-mode bindings. `y` is NOT rebound here on purpose: tmux-yank already binds it
       # to copy-pipe-and-cancel through wl-copy, so the selection reaches the system clipboard.
@@ -174,9 +176,9 @@ in
 
       ${prefixBinds}
 
-      set -g menu-style "bg=#1e1e2e,fg=#cdd6f4"
-      set -g menu-selected-style "bg=#89b4fa,fg=#1e1e2e,bold"
-      set -g menu-border-style "fg=#89b4fa"
+      set -g menu-style "bg=${c.base},fg=${c.text}"
+      set -g menu-selected-style "bg=${c.blue},fg=${c.base},bold"
+      set -g menu-border-style "fg=${c.blue}"
       set -g menu-border-lines "rounded"
 
       # Continuum goes LAST: on load it injects its auto-save into status-right,

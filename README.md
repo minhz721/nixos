@@ -6,6 +6,7 @@ Welcome to my personal **NixOS** configuration repository. This setup manages my
 
 - **Nix Flakes (NixOS 26.11)**: Reproducible dependency management with locked package versions (`flake.lock`), plus extra flake inputs for `nix-wrapper-modules` (Neovim) and `noctalia-greeter`.
 - **Single-Variable User & Host**: Parameterized `user` variable in `flake.nix` controlling system user, `hostname`, greeter defaults, and Home Manager paths from one place.
+- **Shared Theme**: `theme.nix` defines the Catppuccin Mocha palette once. `flake.nix` passes it to every module as `theme`, and Sway, Mako, Hyprlock, Waybar, Tmux and Fuzzel all read their colors from it.
 - **Home Manager**: Declarative user environments including terminal (`alacritty` + `tmux`), editors (`neovim` wrapped via `nix-wrapper-modules`, `sublime-text`), shell (`fish` + `starship`), and file manager (`pcmanfm` with custom archive extraction and an "Open in Alacritty" action).
 - **SwayFX Window Manager**: Wayland tiling window management with rounded corners, paired with **Noctalia Greeter**, `waybar`, custom `fuzzel` scripts (`control-center.sh`, `wallpaper.sh`), `mako`, and `hyprlock`.
 - **NH (Nix Helper)**: Streamlined system rebuilds and automated garbage collection (`--keep-since 4d --keep 3`).
@@ -23,6 +24,7 @@ Welcome to my personal **NixOS** configuration repository. This setup manages my
 ├── flake.nix                  # Main entry point defining inputs, user & outputs
 ├── flake.lock                 # Strict version lockfile for reproducible builds
 ├── hardware-configuration.nix # Machine-specific hardware configuration
+├── theme.nix                  # Shared Catppuccin Mocha palette (passed to modules as `theme`)
 ├── home-manager/              # User-level configurations and dotfiles
 │   ├── default.nix            # Home Manager module aggregator
 │   ├── alacritty.nix          # Alacritty terminal (default terminal)
@@ -62,6 +64,22 @@ Welcome to my personal **NixOS** configuration repository. This setup manages my
 
 Files marked "not imported" are kept for reference. To enable one, add it to `home-manager/default.nix`
 (and, for `ghostty.nix`, also change `terminal` in `fuzzel/default.nix` and `sway.nix`).
+
+## 🎨 Theme
+
+Colors live in `theme.nix`. A module reads them by taking `theme` as an argument:
+
+```nix
+{ theme, ... }:
+let
+  c = theme.colors;
+in
+{
+  # c.base = "#1e1e2e", "${c.base}ff" adds alpha, "${theme.bare c.base}dd" drops the "#"
+}
+```
+
+To change the palette, edit `theme.nix` only. Because this is a flake, a **new file must be `git add`ed** before rebuilding, otherwise Nix does not see it.
 
 ## 🚀 Installation & Deployment
 
