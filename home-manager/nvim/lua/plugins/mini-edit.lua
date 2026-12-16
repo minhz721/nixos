@@ -62,9 +62,9 @@ local function should_save()
 end
 
 local function save()
-  if package.loaded["nvim-tree"] then
+  if package.loaded["mini.files"] then
     pcall(function()
-      require("nvim-tree.api").tree.close()
+      require("mini.files").close()
     end)
   end
   vim.cmd("mksession! " .. vim.fn.fnameescape(session_file()))

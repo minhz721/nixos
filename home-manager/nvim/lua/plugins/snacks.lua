@@ -1,7 +1,7 @@
 local map = vim.keymap.set
 
 -- Snacks is only used for: indent guides, big-file handling, quick first paint of the
--- opened file and lazygit. Finding is fzf-lua, the explorer is nvim-tree.
+-- opened file and lazygit. Finding is fzf-lua, the file explorer is mini.files.
 require("snacks").setup({
   -- VSCode-style guides: every indent level, plus a brighter guide for the current scope.
   indent = {

@@ -35,11 +35,9 @@ let
   # ── languages.toml building blocks ────────────────────────────────────────
   quote = s: "\"${s}\"";
   servers = names: "[${lib.concatMapStringsSep ", " quote names}]";
-
   tabIndent = ''indent = { tab-width = 4, unit = "\t" }'';
   spaces4 = ''indent = { tab-width = 4, unit = "    " }'';
   spaces2 = ''indent = { tab-width = 2, unit = "  " }'';
-
   biomeFormatter = ''formatter = { command = "${biomeWrapper}", args = ["format", "--stdin-file-path", "%{buffer_name}"] }'';
 
   # A language that is formatted with Biome and indented with tabs.
