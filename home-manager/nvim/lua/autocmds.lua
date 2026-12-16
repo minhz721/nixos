@@ -106,14 +106,17 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
+-- Filetypes that manage the cursor line of their own windows (mini.files is a float, which the
+-- function below would otherwise switch off).
+local own_cursorline = { minifiles = true }
+
 -- Show cursorline only in the active normal, non-floating window.
 local function update_cursorline()
   local win = vim.api.nvim_get_current_win()
   local buf = vim.api.nvim_win_get_buf(win)
   local win_config = vim.api.nvim_win_get_config(win)
 
-  -- nvim-tree manages the cursor line of its own window.
-  if vim.bo[buf].filetype == "NvimTree" then
+  if own_cursorline[vim.bo[buf].filetype] then
     return
   end
 
@@ -129,7 +132,7 @@ vim.api.nvim_create_autocmd({ "VimEnter", "WinEnter", "BufWinEnter" }, {
 vim.api.nvim_create_autocmd("WinLeave", {
   group = group,
   callback = function()
-    if vim.bo.filetype ~= "NvimTree" then
+    if not own_cursorline[vim.bo.filetype] then
       vim.wo.cursorline = false
     end
   end,
