@@ -57,6 +57,7 @@ in
       };
       background = [
         {
+          path = "screenshot";
           blur_passes = 2;
           blur_size = 7;
           noise = 0.0117;

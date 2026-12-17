@@ -134,7 +134,7 @@ in
         plugin = resurrect;
         extraConfig = ''
           set -g @resurrect-default-processes 'vi vim emacs man less more tail top htop irssi weechat mutt'
-          set -g @resurrect-processes '"~nvim->nvim"'
+          set -g @resurrect-processes 'ms'
           set -g @resurrect-capture-pane-contents 'off'
         '';
       }
@@ -145,7 +145,6 @@ in
 
       set -g extended-keys on
       set -as terminal-features 'xterm*:extkeys'
-      set -as terminal-features 'alacritty*:extkeys'
       set -as terminal-features '*:RGB'
       set -g focus-events on
 
@@ -172,7 +171,8 @@ in
       # Vi copy-mode bindings. `y` is NOT rebound here on purpose: tmux-yank already binds it
       # to copy-pipe-and-cancel through wl-copy, so the selection reaches the system clipboard.
       bind -T copy-mode-vi v send-keys -X begin-selection
-      bind -T copy-mode-vi C-v send-keys -X rectangle-toggle
+      # Not C-v: foot grabs Ctrl+V for paste before tmux ever sees it.
+      bind -T copy-mode-vi M-v send-keys -X rectangle-toggle
 
       ${prefixBinds}
 

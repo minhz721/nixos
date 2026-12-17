@@ -76,18 +76,10 @@ let
 
   assoc = app: types: lib.genAttrs types (_: [ app ]);
 
+  # footclient talks to the foot server that Home Manager starts through socket activation
+  # (programs.foot.server.enable), so it also works before the server is running.
   terminalHere = pkgs.writeShellScript "pcmanfm-terminal" ''
-    if ${pkgs.foot}/bin/footclient --version >/dev/null 2>&1; then
-      if [ -n "''${1:-}" ]; then
-        exec ${pkgs.foot}/bin/footclient "$@"
-      fi
-      exec ${pkgs.foot}/bin/footclient
-    fi
-
-    if [ -n "''${1:-}" ]; then
-      exec ${pkgs.foot}/bin/foot "$@"
-    fi
-    exec ${pkgs.foot}/bin/foot
+    exec ${pkgs.foot}/bin/footclient "$@"
   '';
 in
 {

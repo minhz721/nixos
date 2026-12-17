@@ -138,6 +138,13 @@ in
         color: ${c.subtext1};
       }
 
+      /* No empty pill when the workspace has no window */
+      window#waybar.empty #window {
+        background: transparent;
+        border: none;
+        padding: 0;
+      }
+
       #clock {
         color: ${c.blue};
       }
