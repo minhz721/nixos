@@ -11,6 +11,11 @@
     lazysql
   ];
 
+  home.sessionVariables = {
+    EDITOR = "ms";
+    VISUAL = "ms";
+  };
+
   # Eza
   programs.eza = {
     enable = true;
@@ -91,10 +96,10 @@
       set fish_greeting
 
       # fzf.fish: list hidden files (ignored folders come from ~/.config/fd/ignore),
-      # preview directories with eza, Ctrl+/ toggles the preview, Ctrl+O opens in nvim.
+      # preview directories with eza, Ctrl+/ toggles the preview, Ctrl+O opens in mitos.
       set -g fzf_fd_opts --hidden
       set -g fzf_preview_dir_cmd eza --all --color=always
-      set -g fzf_directory_opts --bind "ctrl-/:toggle-preview" --bind "ctrl-o:execute(nvim {} &> /dev/tty)"
+      set -g fzf_directory_opts --bind "ctrl-/:toggle-preview" --bind "ctrl-o:execute(ms {} &> /dev/tty)"
     '';
 
     plugins = with pkgs.fishPlugins; [
@@ -139,7 +144,9 @@
       nhos = "nh os switch";
       nhca = "nh clean all";
 
-      vi = "vim";
+      vi = "ms";
+      vim = "ms";
+      hx = "ms";
       bl = "bluetui";
     };
 

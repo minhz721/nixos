@@ -6,15 +6,15 @@
     ./apps.nix
     ./gtk.nix
     ./thorium.nix
-    ./alacritty.nix
-    ./nvim
-    ./rust.nix
+    ./dev.nix
     ./fuzzel
     ./sway.nix
     ./waybar.nix
     ./sublime-text.nix
     ./pcmanfm.nix
     ./tmux.nix
+    ./mitos.nix
+    ./foot.nix
   ];
 
   home.username = user;
