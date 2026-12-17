@@ -1,7 +1,6 @@
 {
   pkgs,
   lib,
-  config,
   theme,
   ...
 }:
@@ -12,7 +11,7 @@ let
 in
 {
   home.packages = with pkgs; [
-    swaybg
+    wbg
     grim
     slurp
     wl-clipboard
@@ -20,18 +19,31 @@ in
     autotiling-rs
   ];
 
-  services.mako = {
+  services.fnott = {
     enable = true;
     settings = {
-      default-timeout = 5000;
-      font = "Maple Mono NF";
-      background-color = "${c.base}ff";
-      text-color = "${c.text}ff";
-      border-color = "${c.mauve}ff";
-      border-size = 2;
-      border-radius = 8;
-      margin = "10,10";
-      padding = "10";
+      main = {
+        default-timeout = 5;
+        title-font = "Maple Mono NF:size=11:weight=bold";
+        summary-font = "Maple Mono NF:size=10";
+        body-font = "Maple Mono NF:size=10";
+        background = "${bare c.base}ff";
+        title-color = "${bare c.text}ff";
+        summary-color = "${bare c.text}ff";
+        body-color = "${bare c.text}ff";
+        border-color = "${bare c.mauve}ff";
+        border-size = 2;
+        border-radius = 8;
+        edge-margin-vertical = 10;
+        edge-margin-horizontal = 10;
+        padding-vertical = 10;
+        padding-horizontal = 10;
+      };
+
+      critical = {
+        border-color = "${bare c.red}ff";
+        default-timeout = 0;
+      };
     };
   };
 
@@ -150,48 +162,6 @@ in
         }
       ];
 
-      # bars = [
-      #   {
-      #     command = "/run/current-system/sw/bin/swaybar";
-      #     statusCommand = "${pkgs.i3status-rust}/bin/i3status-rs ${config.xdg.configHome}/i3status-rust/config-default.toml";
-      #     position = "top";
-      #     workspaceButtons = true;
-      #     trayOutput = "none";
-      #     fonts = {
-      #       names = [ "Maple Mono NF" ];
-      #       size = 13.0;
-      #     };
-      #     colors = {
-      #       background = c.base;
-      #       statusline = c.text;
-      #       separator = c.surface1;
-      #       focusedWorkspace = {
-      #         border = c.mauve;
-      #         background = c.mauve;
-      #         text = c.base;
-      #       };
-      #       activeWorkspace = {
-      #         border = c.surface1;
-      #         background = c.surface0;
-      #         text = c.text;
-      #       };
-      #       inactiveWorkspace = {
-      #         border = c.surface0;
-      #         background = c.base;
-      #         text = c.subtext0;
-      #       };
-      #       urgentWorkspace = {
-      #         border = c.red;
-      #         background = c.red;
-      #         text = c.base;
-      #       };
-      #     };
-      #     extraConfig = ''
-      #       status_padding 5
-      #     '';
-      #   }
-      # ];
-
       window = {
         border = 2;
         titlebar = false;
@@ -224,8 +194,6 @@ in
         "${mod}+l" = "exec hyprlock";
 
         # Screenshot
-        # --no-repeat: holding the keys must not start a new slurp on every key repeat.
-        # pkill: pressing the keys again replaces the selection overlay instead of stacking a second one.
         "--no-repeat ${mod}+Shift+s" =
           "exec sh -c 'pkill -x slurp; mkdir -p ~/Pictures/Screenshots && geom=$(slurp) && grim -g \"$geom\" - | tee ~/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png | wl-copy'";
         "${mod}+p" =

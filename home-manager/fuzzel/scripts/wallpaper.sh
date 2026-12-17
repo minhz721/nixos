@@ -16,9 +16,11 @@ PREVIEW_RATIO="${PREVIEW_RATIO:-0.7}" # big preview vs window size once few matc
 apply_wallpaper() {
 	local img="$1"
 	[ -f "$img" ] || return 1
+	command -v wbg >/dev/null 2>&1 || return 1
 
-	# Remember the wallpaper only after sway accepted it.
-	swaymsg "output * bg \"$img\" fill" >/dev/null || return 1
+	pkill -x wbg 2>/dev/null || true
+	nohup wbg "$img" >/dev/null 2>&1 &
+	disown
 
 	mkdir -p "$(dirname "$CACHE_FILE")"
 	printf '%s\n' "$img" >"$CACHE_FILE"
