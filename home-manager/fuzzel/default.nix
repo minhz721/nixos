@@ -11,8 +11,7 @@ in
         font = "Maple Mono NF:size=13";
         dpi-aware = "yes";
         icon-theme = "Papirus-Dark";
-        # Same terminal as sway.nix (Ghostty is not imported, so `ghostty -e` would fail).
-        terminal = "alacritty -e";
+        terminal = "footclient";
         lines = 10;
         width = 35;
         horizontal-pad = 20;
@@ -22,7 +21,6 @@ in
         icons-enabled = true;
       };
 
-      # Catppuccin Mocha (accent: blue)
       colors = {
         background = "${bare c.base}dd";
         text = "${bare c.text}ff";

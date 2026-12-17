@@ -91,6 +91,10 @@
   # Fish
   programs.fish = {
     enable = true;
+    # Do not parse the man pages of every package in home.packages to generate completions:
+    # that step is slow and reruns whenever the package set changes. Packages that ship
+    # their own completions keep working.
+    generateCompletions = false;
 
     interactiveShellInit = ''
       set fish_greeting
