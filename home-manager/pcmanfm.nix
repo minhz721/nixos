@@ -77,18 +77,18 @@ let
   assoc = app: types: lib.genAttrs types (_: [ app ]);
 
   terminalHere = pkgs.writeShellScript "pcmanfm-terminal" ''
-    if [ -n "''${1:-}" ]; then
-      exec ${pkgs.alacritty}/bin/alacritty -e "$@"
+    if ${pkgs.foot}/bin/footclient --version >/dev/null 2>&1; then
+      if [ -n "''${1:-}" ]; then
+        exec ${pkgs.foot}/bin/footclient "$@"
+      fi
+      exec ${pkgs.foot}/bin/footclient
     fi
-    exec ${pkgs.alacritty}/bin/alacritty
-  '';
 
-  # terminalHere = pkgs.writeShellScript "pcmanfm-terminal" ''
-  #   if [ -n "''${1:-}" ]; then
-  #     exec ${pkgs.ghostty}/bin/ghostty +new-window -e "$@"
-  #   fi
-  #   exec ${pkgs.ghostty}/bin/ghostty +new-window
-  # '';
+    if [ -n "''${1:-}" ]; then
+      exec ${pkgs.foot}/bin/foot "$@"
+    fi
+    exec ${pkgs.foot}/bin/foot
+  '';
 in
 {
   home.packages = [
@@ -96,39 +96,22 @@ in
     extract
   ];
 
-  xdg.dataFile."file-manager/actions/alacritty.desktop" = {
+  xdg.dataFile."file-manager/actions/foot.desktop" = {
     force = true;
     text = ''
       [Desktop Entry]
       Type=Action
-      Name=Open in Alacritty
-      Tooltip=Open Alacritty
-      Icon=Alacritty
+      Name=Open in Foot
+      Tooltip=Open Foot
+      Icon=foot
       Profiles=profile-zero;
 
       [X-Action-Profile profile-zero]
       Name=Default profile
       MimeTypes=inode/directory;
-      Exec=alacritty --working-directory %f
+      Exec=footclient --working-directory=%f
     '';
   };
-
-  # xdg.dataFile."file-manager/actions/ghostty.desktop" = {
-  #   force = true;
-  #   text = ''
-  #     [Desktop Entry]
-  #     Type=Action
-  #     Name=Open in Ghostty
-  #     Tooltip=Open Ghostty
-  #     Icon=com.mitchellh.ghostty
-  #     Profiles=profile-zero;
-  #
-  #     [X-Action-Profile profile-zero]
-  #     Name=Default profile
-  #     MimeTypes=inode/directory;
-  #     Exec=ghostty +new-window --working-directory=%f
-  #   '';
-  # };
 
   xdg.configFile."pcmanfm/default/pcmanfm.conf" = {
     force = true;

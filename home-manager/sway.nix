@@ -107,7 +107,7 @@ in
 
     config = {
       modifier = mod;
-      terminal = "alacritty";
+      terminal = "footclient";
       menu = "fuzzel";
       workspaceOutputAssign = [
         {

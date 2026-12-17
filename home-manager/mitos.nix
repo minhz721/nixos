@@ -7,8 +7,6 @@
 }:
 let
   biomeConfigDir = "${config.xdg.configHome}/biome";
-  flakePath = "${config.home.homeDirectory}/nixos";
-  hostName = config.home.username;
   biomeWrapper = pkgs.writeShellScript "biome-wrapper" ''
     dir="$PWD"
     prev=""
@@ -32,6 +30,7 @@ let
 
     exec biome "$@" --config-path ${biomeConfigDir}
   '';
+
   # ── languages.toml building blocks ────────────────────────────────────────
   quote = s: "\"${s}\"";
   servers = names: "[${lib.concatMapStringsSep ", " quote names}]";
@@ -101,7 +100,7 @@ in
     [editor.diagnostics.inline]
     max-diagnostics = 5
 
-    # ── Keys shared with the Neovim config ──────────────────────────────────
+    # ── Keys ────────────────────────────────────────────────────────────────
     [keys.normal]
     tab = ":buffer-next"
     "S-tab" = ":buffer-previous"
@@ -109,15 +108,15 @@ in
     "C-s" = [":write", "normal_mode"]
     "C-c" = ":clipboard-yank"
     "C-v" = ":clipboard-paste-after"
-    "C-A-down" = ["extend_line_below", "yank", "paste_after"]
-    "C-A-up" = ["extend_line_below", "yank", "paste_before"]
+    "C-A-down" = ["goto_line_start", "extend_line_below", "yank", "paste_after"]
+    "C-A-up" = ["goto_line_start", "extend_line_below", "yank", "paste_before"]
     "C-z" = "undo"
-    "C-S-r" = "redo"
+    "C-S-z" = "redo"
     "C-x" = ["goto_line_start", "extend_to_line_bounds", "delete_selection"]
-    "A-j" = "move_lines_down"
-    "A-k" = "move_lines_up"
+    "A-down" = "move_lines_down"
+    "A-up" = "move_lines_up"
 
-    # Leader = "," (same layout as <leader> in Neovim)
+    # Leader = ","
     [keys.normal.","]
     label = "Leader"
     space = "file_picker"
@@ -163,7 +162,7 @@ in
     label = "Inlay hints"
     h = ":toggle lsp.inlay-hints.enable"
 
-    # In the buffer picker (<leader>fb), Ctrl-x closes the selected buffer
+    # In the buffer picker (,fb), Ctrl-x closes the selected buffer
     [keys.buffer-picker]
     C-x = "close_buffer"
 
@@ -172,15 +171,15 @@ in
     "C-s" = [":write", "normal_mode"]
     "C-c" = ":clipboard-yank"
     "C-v" = ":clipboard-paste-after"
-    "C-A-down" = ["normal_mode", "extend_line_below", "yank", "paste_after", "insert_mode"]
-    "C-A-up" = ["normal_mode", "extend_line_below", "yank", "paste_before", "insert_mode"]
+    "C-A-down" = ["normal_mode", "goto_line_start", "extend_line_below", "yank", "paste_after", "insert_mode"]
+    "C-A-up" = ["normal_mode", "goto_line_start", "extend_line_below", "yank", "paste_before", "insert_mode"]
     "C-z" = ["normal_mode", "undo", "insert_mode"]
     "C-S-z" = ["normal_mode", "redo", "insert_mode"]
     "C-x" = ["normal_mode", "goto_line_start", "extend_to_line_bounds", "delete_selection", "insert_mode"]
     "tab" = "insert_tab"
     "S-tab" = "unindent"
-    "A-j" = ["normal_mode", "move_lines_down", "insert_mode"]
-    "A-k" = ["normal_mode", "move_lines_up", "insert_mode"]
+    "A-down" = ["normal_mode", "move_lines_down", "insert_mode"]
+    "A-up" = ["normal_mode", "move_lines_up", "insert_mode"]
 
     [keys.select]
     "C-a" = "select_all"
@@ -192,8 +191,8 @@ in
     "C-z" = "undo"
     "C-S-z" = "redo"
     "C-x" = ["delete_selection"]
-    "A-j" = "move_lines_down"
-    "A-k" = "move_lines_up"
+    "A-down" = "move_lines_down"
+    "A-up" = "move_lines_up"
   '';
 
   xdg.configFile."mitos/languages.toml".text = ''
@@ -249,6 +248,9 @@ in
     [language-server.taplo]
     command = "taplo"
     args = ["lsp", "stdio"]
+
+    [language-server.nixd]
+    command = "nixd"
 
     [language-server.rust-analyzer.config]
     check = { command = "clippy", extraArgs = ["--all-targets"] }
@@ -317,6 +319,7 @@ in
 
     [[language]]
     name = "nix"
+    language-servers = ["nixd"]
     ${spaces2}
     formatter = { command = "nixfmt" }
 
@@ -325,10 +328,5 @@ in
     language-servers = ["taplo"]
     ${spaces2}
     formatter = { command = "taplo", args = ["fmt", "-"] }
-
-    [[language]]
-    name = "lua"
-    ${spaces2}
-    formatter = { command = "stylua", args = ["--indent-type", "Spaces", "--indent-width", "2", "--stdin-filepath", "%{buffer_name}", "-"] }
   '';
 }

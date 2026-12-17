@@ -47,23 +47,6 @@ let
     p: builtins.filter (g: g != null) (map (n: p.${n} or null) grammars)
   );
 
-  runtimes = with pkgs; [
-    uv
-    bun
-    nodejs
-  ];
-
-  devTools = with pkgs; [
-    nixfmt
-    vtsls
-    biome
-    ruff
-    ty
-    shfmt
-    taplo
-    emmet-language-server
-  ];
-
   editorOnlyTools = with pkgs; [
     stylua
   ];
@@ -124,45 +107,9 @@ let
       }
     ];
   };
-
 in
 {
   home.packages = [
     nvimWrapped
-    pkgs.gcc
-  ]
-  ++ runtimes
-  ++ devTools;
-
-  home.sessionPath = [
-    "$HOME/.bun/bin"
   ];
-
-  programs.direnv = {
-    enable = true;
-    nix-direnv.enable = true;
-  };
-
-  xdg.configFile."biome/biome.json".text = builtins.toJSON {
-    formatter = {
-      enabled = true;
-      indentStyle = "tab";
-      indentWidth = 4;
-    };
-    html.formatter.enabled = true;
-    javascript.formatter.semicolons = "always";
-    overrides = [
-      {
-        includes = [
-          "**/*.yaml"
-          "**/*.yml"
-          "**/*.md"
-        ];
-        formatter = {
-          indentStyle = "space";
-          indentWidth = 2;
-        };
-      }
-    ];
-  };
 }
