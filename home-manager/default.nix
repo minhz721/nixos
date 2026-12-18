@@ -13,7 +13,7 @@
     ./sublime-text.nix
     ./pcmanfm.nix
     ./tmux.nix
-    ./mitos.nix
+    ./nvim
     ./foot.nix
   ];
 
