@@ -8,14 +8,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    mitos = {
-      url = "github:mitos-editor/mitos";
+    nix-wrapper-modules = {
+      url = "github:nix-community/nix-wrapper-modules";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    # nix-wrapper-modules = {
-    #   url = "github:nix-community/nix-wrapper-modules";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
 
     noctalia-greeter = {
       url = "github:noctalia-dev/noctalia-greeter";

@@ -4,15 +4,15 @@ Welcome to my personal **NixOS** configuration repository. This setup manages my
 
 ## ✨ Features
 
-- **Nix Flakes (NixOS 26.11)**: Reproducible dependency management with locked package versions (`flake.lock`). Inputs: `nixpkgs`, `home-manager`, `mitos`, `noctalia-greeter`, plus the Sublime Text plugin sources (`sublime-fmt`, `sublime-nix`, `sublime-dracula`).
+- **Nix Flakes (NixOS 26.11)**: Reproducible dependency management with locked package versions (`flake.lock`). Inputs: `nixpkgs`, `home-manager`, `nix-wrapper-modules`, `noctalia-greeter`, plus the Sublime Text plugin sources (`sublime-fmt`, `sublime-nix`, `sublime-dracula`).
 - **Single-Variable User & Host**: Parameterized `user` variable in `flake.nix` controlling system user, `hostname`, greeter defaults, and Home Manager paths from one place.
 - **Shared Theme**: `theme.nix` defines the Catppuccin Mocha palette once. `flake.nix` passes it to every module as `theme`, and Sway, Fnott, Hyprlock, Waybar, Tmux and Fuzzel all read their colors from it.
-- **Home Manager**: Declarative user environments including terminal (`foot` server + `footclient`, with `tmux`), editors (`mitos`, the default `$EDITOR` as `ms`, and `sublime-text`), shell (`fish` + `starship` + `eza`/`zoxide`/`fzf`/`fd`), and file manager (`pcmanfm` with custom archive extraction and an "Open in Foot" action).
+- **Home Manager**: Declarative user environments including terminal (`foot` server + `footclient`, with `tmux`), editors (`neovim` wrapped with `nix-wrapper-modules`, the default `$EDITOR`, and `sublime-text`), shell (`fish` + `starship` + `eza`/`zoxide`/`fzf`/`fd`), and file manager (`pcmanfm` with custom archive extraction and an "Open in Foot" action).
 - **SwayFX Window Manager**: Wayland tiling window management with rounded corners and `autotiling-rs`, paired with **Noctalia Greeter**, `waybar`, custom `fuzzel` scripts (`control-center.sh`, `wallpaper.sh`), `fnott` notifications, `hyprlock` and `wbg` wallpapers.
 - **NH (Nix Helper)**: Streamlined system rebuilds and automated garbage collection (`--keep-since 4d --keep 3`).
 - **Vietnamese Input**: Pre-configured `fcitx5` with `fcitx5-bamboo` for seamless Vietnamese typing on Wayland.
 - **Thorium Browser**: Packaged from the AVX2 AppImage with Wayland + IME flags, updated by `scripts/update-thorium.sh`.
-- **Development & Virtualization**: Ready-to-use `Rust` toolchain (`symlinkJoin` of the nixpkgs packages), `Bun`, `Node.js`, `Python (uv/ruff/ty)`, language servers and formatters (`nixd`, `vtsls`, `biome`, `taplo`, `shfmt`), `direnv`, `Docker` (on-demand socket activation), and `Virt-Manager` (QEMU/KVM + SPICE + VirtioFS) setups.
+- **Development & Virtualization**: Ready-to-use `Rust` toolchain (`symlinkJoin` of the nixpkgs packages), `Bun`, `Node.js`, `Python (uv/ruff/ty)`, language servers and formatters (`vtsls`, `biome`, `taplo`, `shfmt`, `nixfmt`), `direnv`, `Docker` (on-demand socket activation), and `Virt-Manager` (QEMU/KVM + SPICE + VirtioFS) setups.
 
 ## 📂 Repository Layout
 
@@ -31,7 +31,7 @@ Welcome to my personal **NixOS** configuration repository. This setup manages my
 │   ├── dev.nix                # Rust toolchain, runtimes, LSPs/formatters, direnv, global cargo & biome config
 │   ├── foot.nix               # Foot terminal (default terminal, runs as a server)
 │   ├── gtk.nix                # GTK, Qt, cursor & font theming (adw-gtk3-dark + Maple Mono NF)
-│   ├── mitos.nix              # Mitos editor (`ms`): config, keymaps & languages.toml
+│   ├── nvim/                  # Neovim (`nvim`) wrapped via nix-wrapper-modules (init.lua + lua/)
 │   ├── pcmanfm.nix            # PCManFM settings, "Open in Foot" action & archive extract script
 │   ├── shell.nix              # Fish shell, Starship prompt, Eza, fzf, fd & Git configuration
 │   ├── sublime-text.nix       # Sublime Text configuration
@@ -46,8 +46,7 @@ Welcome to my personal **NixOS** configuration repository. This setup manages my
 │   │       └── wallpaper.sh
 │   ├── alacritty.nix          # Alacritty terminal (not imported, optional)
 │   ├── ghostty.nix            # Ghostty terminal (not imported, optional)
-│   ├── swaybar.nix            # Alternative Swaybar + i3status-rust (not imported)
-│   └── nvim/                  # Neovim via nix-wrapper-modules (legacy, not imported)
+│   └── swaybar.nix            # Alternative Swaybar + i3status-rust (not imported)
 ├── modules/                   # Modular system-level configurations
 │   ├── default.nix            # System module aggregator
 │   ├── core.nix               # Bootloader, timezone, locales, user & NH setup
@@ -64,8 +63,12 @@ Files marked "not imported" are kept for reference. To enable one, add it to `ho
 Switching terminal also means changing `terminal` in `home-manager/fuzzel/default.nix` and `home-manager/sway.nix`
 (and the `terminalHere` script plus the "Open in ..." action in `home-manager/pcmanfm.nix`).
 
-`home-manager/nvim/` needs the `nix-wrapper-modules` flake input, which is commented out in `flake.nix`.
-Uncomment it and import `./nvim` before using it.
+## ✍️ Editor: Neovim
+
+Neovim is wrapped with `nix-wrapper-modules` (`home-manager/nvim/`), set as `$EDITOR` / `$VISUAL`, and also available as `vi` and `vim`. Plugins come from nixpkgs and are lazy-loaded with `:packadd`; language servers and formatters come from `home-manager/dev.nix` (plus `stylua`, bundled in the wrapper). The leader key is `,`.
+
+- The config directory is copied into the Nix store, so changes under `home-manager/nvim/` need a rebuild (`nh os switch`). To iterate quickly, temporarily point `settings.config_directory` at the checked-out directory.
+- Neovim 0.12 is expected (`ui2`, `nvim.undotree`).
 
 ## 🎨 Theme
 
@@ -81,7 +84,7 @@ in
 }
 ```
 
-To change the palette, edit `theme.nix` only. Foot, GTK, Mitos and Sublime Text use their own Dark+ / Dracula colors and are not driven by `theme.nix`.
+To change the palette, edit `theme.nix` only. Foot, GTK, Neovim and Sublime Text use their own Dark+ / Dracula colors and are not driven by `theme.nix`.
 Because this is a flake, a **new file must be `git add`ed** before rebuilding, otherwise Nix does not see it.
 
 ## 🚀 Installation & Deployment

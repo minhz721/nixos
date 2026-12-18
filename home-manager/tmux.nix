@@ -134,7 +134,7 @@ in
         plugin = resurrect;
         extraConfig = ''
           set -g @resurrect-default-processes 'vi vim emacs man less more tail top htop irssi weechat mutt'
-          set -g @resurrect-processes 'ms'
+          set -g @resurrect-processes '"~nvim->nvim"'
           set -g @resurrect-capture-pane-contents 'off'
         '';
       }

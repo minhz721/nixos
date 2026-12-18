@@ -7,7 +7,6 @@ let
   ];
 
   devTools = with pkgs; [
-    nixd
     nixfmt
     vtsls
     biome
