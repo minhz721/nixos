@@ -11,6 +11,7 @@ opt.wrap = true
 opt.linebreak = true
 opt.scrolloff = 10
 opt.sidescrolloff = 8
+opt.smoothscroll = true -- scroll wrapped lines line by line (wrap is on)
 
 -- Indentation
 opt.tabstop = 2
@@ -109,6 +110,8 @@ opt.diffopt:append("linematch:60")
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 vim.g.loaded_matchit = 1
+-- Neovim 0.13 ships its own directory browser (dir.lua); nvim-tree owns directories here.
+vim.g.loaded_nvim_dir_plugin = 1
 
 for _, name in ipairs({
   "gzip",
@@ -131,7 +134,11 @@ for _, name in ipairs({
   vim.g["loaded_" .. name .. "_provider"] = 0
 end
 
--- UI2 (Neovim 0.12)
+-- UI2 (experimental). In 0.13 the message timeout is a 'messagesopt' item, not a ui2 option.
+pcall(function()
+  vim.opt.messagesopt:append("timeout:5000")
+end)
+
 pcall(function()
   require("vim._core.ui2").enable({
     enable = true,
@@ -149,7 +156,7 @@ pcall(function()
         list_cmd = "pager",
         lua_error = "pager",
         lua_print = "msg",
-        progress = "pager",
+        progress = "msg", -- 0.13: :write and completion messages are progress events
         rpc_error = "pager",
         quickfix = "msg",
         search_cmd = "cmd",
@@ -164,9 +171,8 @@ pcall(function()
         wmsg = "msg",
         typed_cmd = "cmd",
       },
-      cmd = { height = 0.5 },
       dialog = { height = 0.5 },
-      msg = { height = 0.3, timeout = 5000 },
+      msg = { height = 0.3 },
       pager = { height = 0.5 },
     },
   })

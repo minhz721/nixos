@@ -11,7 +11,7 @@ require("which-key").setup({
   spec = {
     { "<leader>b", group = "Buffers" },
     { "<leader>c", group = "Code / Format" },
-    { "<leader>f", group = "Find (fzf-lua)" },
+    { "<leader>f", group = "Find" },
     { "<leader>g", group = "Git" },
     { "<leader>p", group = "Session" },
     { "<leader>r", group = "Rename (LSP)" },

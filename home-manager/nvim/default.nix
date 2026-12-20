@@ -4,11 +4,16 @@
   ...
 }:
 let
+  # Neovim 0.13 and its plugins come from nixos-unstable, so plugin versions match the editor.
+  upkgs = import inputs.nixpkgs-unstable {
+    system = pkgs.stdenv.hostPlatform.system;
+  };
+
   pick =
     names:
     builtins.filter (p: p != null) (
       map (
-        n: pkgs.vimPlugins.${n} or (builtins.trace "nvim-wrapper: vimPlugins.${n} not found, skipped" null)
+        n: upkgs.vimPlugins.${n} or (builtins.trace "nvim-wrapper: vimPlugins.${n} not found, skipped" null)
       ) names
     );
 
@@ -43,7 +48,7 @@ let
     "yaml"
   ];
 
-  treesitterWithGrammars = pkgs.vimPlugins.nvim-treesitter.withPlugins (
+  treesitterWithGrammars = upkgs.vimPlugins.nvim-treesitter.withPlugins (
     p: builtins.filter (g: g != null) (map (n: p.${n} or null) grammars)
   );
 
@@ -54,7 +59,8 @@ let
   nvimPath = pkgs.lib.makeBinPath editorOnlyTools;
 
   nvimWrapped = inputs.nix-wrapper-modules.wrappers.neovim.wrap {
-    pkgs = pkgs;
+    pkgs = upkgs;
+    package = upkgs.neovim-unwrapped;
     binName = "nvim";
     settings = {
       aliases = [ "vim" ];
@@ -69,7 +75,6 @@ let
         ++ pick [
           "vscode-nvim"
           "mini-nvim"
-          "snacks-nvim"
         ];
       };
       optional = {
@@ -88,7 +93,8 @@ let
           "which-key-nvim"
           "render-markdown-nvim"
           "grug-far-nvim"
-          "fzf-lua"
+          "fff-nvim"
+          "nvim-tree-lua"
 
           # IDE / Rust
           "rustaceanvim"
