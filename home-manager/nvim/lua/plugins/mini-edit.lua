@@ -62,9 +62,10 @@ local function should_save()
 end
 
 local function save()
-  if package.loaded["mini.files"] then
+  -- Close the explorer first: a nofile window would be restored as an empty buffer.
+  if package.loaded["nvim-tree"] then
     pcall(function()
-      require("mini.files").close()
+      require("nvim-tree.api").tree.close()
     end)
   end
   vim.cmd("mksession! " .. vim.fn.fnameescape(session_file()))
@@ -127,6 +128,9 @@ vim.schedule(function()
 
   setup_mod("ai", {
     n_lines = 500,
+    -- Neovim 0.13 adds built-in `al` (whole buffer) and `il` (current line) text objects; mini.ai
+    -- would otherwise shadow them with its "last" variants. `an` / `in` (next) are kept.
+    mappings = { around_last = "", inside_last = "" },
   })
 
   local ok_hi, hipatterns = pcall(require, "mini.hipatterns")

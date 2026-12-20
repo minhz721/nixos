@@ -249,9 +249,6 @@ in
     command = "taplo"
     args = ["lsp", "stdio"]
 
-    [language-server.nixd]
-    command = "nixd"
-
     [language-server.rust-analyzer.config]
     check = { command = "clippy", extraArgs = ["--all-targets"] }
     cargo = { allFeatures = true, buildScripts.enable = true }

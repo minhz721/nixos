@@ -8,7 +8,6 @@
     bottom
     lazydocker
     lazygit
-    lazysql
   ];
 
   home.sessionVariables = {

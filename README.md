@@ -4,7 +4,7 @@ Welcome to my personal **NixOS** configuration repository. This setup manages my
 
 ## ✨ Features
 
-- **Nix Flakes (NixOS 26.11)**: Reproducible dependency management with locked package versions (`flake.lock`). Inputs: `nixpkgs`, `home-manager`, `nix-wrapper-modules`, `noctalia-greeter`, plus the Sublime Text plugin sources (`sublime-fmt`, `sublime-nix`, `sublime-dracula`).
+- **Nix Flakes (NixOS 26.11)**: Reproducible dependency management with locked package versions (`flake.lock`). Inputs: `nixpkgs`, `home-manager`, `nix-wrapper-modules`, `nixpkgs-unstable` (only for Neovim 0.13 and its plugins), `noctalia-greeter`, plus the Sublime Text plugin sources (`sublime-fmt`, `sublime-nix`, `sublime-dracula`).
 - **Single-Variable User & Host**: Parameterized `user` variable in `flake.nix` controlling system user, `hostname`, greeter defaults, and Home Manager paths from one place.
 - **Shared Theme**: `theme.nix` defines the Catppuccin Mocha palette once. `flake.nix` passes it to every module as `theme`, and Sway, Fnott, Hyprlock, Waybar, Tmux and Fuzzel all read their colors from it.
 - **Home Manager**: Declarative user environments including terminal (`foot` server + `footclient`, with `tmux`), editors (`neovim` wrapped with `nix-wrapper-modules`, the default `$EDITOR`, and `sublime-text`), shell (`fish` + `starship` + `eza`/`zoxide`/`fzf`/`fd`), and file manager (`pcmanfm` with custom archive extraction and an "Open in Foot" action).
@@ -68,7 +68,8 @@ Switching terminal also means changing `terminal` in `home-manager/fuzzel/defaul
 Neovim is wrapped with `nix-wrapper-modules` (`home-manager/nvim/`), set as `$EDITOR` / `$VISUAL`, and also available as `vi` and `vim`. Plugins come from nixpkgs and are lazy-loaded with `:packadd`; language servers and formatters come from `home-manager/dev.nix` (plus `stylua`, bundled in the wrapper). The leader key is `,`.
 
 - The config directory is copied into the Nix store, so changes under `home-manager/nvim/` need a rebuild (`nh os switch`). To iterate quickly, temporarily point `settings.config_directory` at the checked-out directory.
-- Neovim 0.12 is expected (`ui2`, `nvim.undotree`).
+- Search (`fff.nvim`): `,ff` finds files, `,fg` greps the project (`Shift+Tab` cycles plain / regex / fuzzy), `,fw` searches the word under the cursor or the selection, `,ft` lists `TODO` / `FIXME` / `HACK` / `NOTE` comments.
+- Neovim 0.13 and its plugins come from `nixpkgs-unstable`. Built-in multiple cursors: `Q` adds a cursor, `zq` adds many, `]C` jumps between them, `Ctrl+L` clears, `gQ` restores. `al` / `il` select the whole buffer / current line.
 
 ## 🎨 Theme
 
