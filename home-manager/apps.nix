@@ -9,7 +9,8 @@ in
 {
   home.packages = with pkgs; [
     # System & Notification
-    czkawka
+    # duplicate finder
+    # czkawka
     gnome-disk-utility
     # mission-center
 
@@ -17,12 +18,11 @@ in
     imv
     mpv
     ffmpeg
-    cava
+    # cava
     stremio-linux-shell
 
     # Tui & Other
     bluetui
-    tldr
 
     # Desktop & Communication
     localsend

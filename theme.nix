@@ -1,20 +1,3 @@
-# Shared theme: the single place where colors are defined.
-#
-# This is a plain attribute set (not a NixOS / Home Manager module). flake.nix imports it and
-# passes it to every module as the `theme` argument, so a module uses it like this:
-#
-#   { theme, ... }:
-#   let
-#     c = theme.colors;
-#   in
-#   {
-#     background = c.base;                          # "#1e1e2e"
-#     background = "${c.base}ff";                   # with alpha: "#1e1e2eff"
-#     background = "${theme.bare c.base}dd";        # without "#": "1e1e2edd" (fuzzel)
-#     outer_color = "rgba(${theme.bare c.mauve}ff)"; # hyprlock
-#   }
-#
-# To change the look (another Catppuccin flavor, or your own colors), edit the values here.
 {
   name = "catppuccin-mocha";
 
