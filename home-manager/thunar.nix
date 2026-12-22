@@ -92,6 +92,15 @@ in
       <description>Extract the selected archives next to them</description>
       <patterns>*.zip;*.rar;*.7z;*.tar;*.tar.gz;*.tgz;*.tar.bz2;*.tbz2;*.tar.xz;*.txz;*.tar.zst</patterns>
     </action>
+    <action>
+      <icon>utilities-terminal</icon>
+      <name>Open Terminal Here</name>
+      <unique-id>open-terminal-here-1</unique-id>
+      <command>footclient --working-directory=%f</command>
+      <description>Open a terminal in this folder</description>
+      <patterns>*</patterns>
+      <directories/>
+    </action>
     </actions>
   '';
 
