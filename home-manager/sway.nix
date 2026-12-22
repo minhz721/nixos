@@ -39,7 +39,6 @@ in
         padding-vertical = 10;
         padding-horizontal = 10;
       };
-
       critical = {
         border-color = "${bare c.red}ff";
         default-timeout = 0;
@@ -103,7 +102,6 @@ in
     enable = true;
     package = null;
     checkConfig = false;
-
     extraConfig = ''
       # exec --no-startup-id swaymsg workspace 1
       client.focused          ${c.yellow}   ${c.yellow}   ${c.base}   ${c.yellow}     ${c.yellow}
@@ -132,7 +130,6 @@ in
           output = "HDMI-A-1";
         }
       ];
-
       output = {
         "DP-1" = {
           mode = "2560x1440@200Hz";
@@ -143,7 +140,6 @@ in
           pos = "320 1440";
         };
       };
-
       startup = [
         {
           command = "$HOME/.config/fuzzel/scripts/wallpaper.sh --restore";
@@ -156,13 +152,11 @@ in
           always = true;
         }
       ];
-
       bars = [
         {
           command = "${pkgs.waybar}/bin/waybar";
         }
       ];
-
       window = {
         border = 2;
         titlebar = false;
@@ -177,17 +171,14 @@ in
               { title = "(?i)Mission Center"; }
             ];
       };
-
       floating = {
         border = 5;
         titlebar = false;
       };
-
       gaps = {
         inner = 6;
         outer = 4;
       };
-
       keybindings = lib.mkOptionDefault {
         # Core
         "${mod}+q" = "kill";
