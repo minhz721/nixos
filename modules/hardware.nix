@@ -17,6 +17,14 @@
     memoryPercent = 50;
   };
 
+  # Commonly recommended values when swap lives in zram (compressed RAM is far faster than disk).
+  boot.kernel.sysctl = {
+    "vm.swappiness" = 180;
+    "vm.page-cluster" = 0;
+    "vm.watermark_boost_factor" = 0;
+    "vm.watermark_scale_factor" = 125;
+  };
+
   # Storage: TRIM định kỳ cho NVMe/SSD
   services.fstrim.enable = true;
 
@@ -30,6 +38,8 @@
   # Networking & Firewall (LocalSend)
   networking.hostName = user;
   networking.networkmanager.enable = true;
+  # NetworkManager turns ModemManager on by default; a desktop without a 4G modem does not need it.
+  networking.modemmanager.enable = false;
   # Desktop: nothing needs the network at boot, so don't wait for it.
   systemd.services.NetworkManager-wait-online.enable = false;
   networking.firewall = {
@@ -83,6 +93,9 @@
   # udisks2 + gvfs lo automount cho file manager;
   services.udisks2.enable = true;
   services.gvfs.enable = true;
+  # The default is gvfs built with GNOME support (online accounts...). pcmanfm only needs
+  # trash, mounting and MTP, which the plain build keeps.
+  services.gvfs.package = pkgs.gvfs;
   programs.dconf.enable = true;
 
   # Prevent unintended sleep/shutdown from keyboard knob (Xinmeng M75)
@@ -94,4 +107,6 @@
   };
 
   systemd.settings.Manager.DefaultTimeoutStopSec = "15s";
+  # Same for the user manager (user services are what usually hang at logout/shutdown).
+  systemd.user.settings.Manager.DefaultTimeoutStopSec = "15s";
 }

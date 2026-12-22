@@ -31,8 +31,5 @@
 
     # Core CLI & Archives
     fastfetch
-
-    # System Themes / Icons
-    gnome-themes-extra
   ];
 }

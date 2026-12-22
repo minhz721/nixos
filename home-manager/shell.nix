@@ -3,8 +3,6 @@
 {
   home.packages = with pkgs; [
     ripgrep
-    curl
-    yq
     bottom
     lazydocker
     lazygit
@@ -103,13 +101,26 @@
       set -g fzf_fd_opts --hidden
       set -g fzf_preview_dir_cmd eza --all --color=always
       set -g fzf_directory_opts --bind "ctrl-/:toggle-preview" --bind "ctrl-o:execute(nvim {} &> /dev/tty)"
+
+      # Desktop notification for commands that ran longer than 10 s. Replaces the `done`
+      # plugin, which ran swaymsg + jq before EVERY command. Here the focus check only runs
+      # for long commands, and the notification is skipped while a foot window has focus.
+      function __notify_long --on-event fish_postexec
+        set -l last_status $status
+        test "$CMD_DURATION" -gt 10000 2>/dev/null; or return
+        set -q SWAYSOCK; or return
+        swaymsg -t get_tree | jq -e '.. | objects | select(.focused == true) | .app_id | test("^foot")' >/dev/null 2>&1
+        and return
+        set -l secs (math -s0 "$CMD_DURATION / 1000")
+        if test $last_status -ne 0
+          notify-send -u critical "Failed ($last_status) after $secs s" "$argv[1]"
+        else
+          notify-send "Done in $secs s" "$argv[1]"
+        end
+      end
     '';
 
     plugins = with pkgs.fishPlugins; [
-      {
-        name = "done";
-        src = done.src;
-      }
       {
         name = "fzf-fish";
         src = fzf-fish.src;
@@ -122,14 +133,6 @@
         name = "sponge";
         src = sponge.src;
       }
-      {
-        name = "puffer";
-        src = puffer.src;
-      }
-      {
-        name = "bass";
-        src = bass.src;
-      }
     ];
 
     shellAliases = {
@@ -139,12 +142,11 @@
 
       lg = "lazygit";
       ld = "lazydocker";
-      lsql = "lazysql";
 
-      rebuild = "sudo nixos-rebuild switch --flake";
       flake-update = "nix flake update";
-      nix-clean = "sudo nix-collect-garbage -d";
+      rebuild = "sudo nixos-rebuild switch --flake";
       nhos = "nh os switch";
+      nhup = "nh os switch -u";
       nhca = "nh clean all";
 
       vi = "nvim";
@@ -183,7 +185,6 @@
       };
       init.defaultBranch = "master";
       push.autoSetupRemote = true;
-      color.ui = "auto";
     };
   };
 }
