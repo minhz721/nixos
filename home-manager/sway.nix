@@ -103,7 +103,6 @@ in
     package = null;
     checkConfig = false;
     extraConfig = ''
-      # exec --no-startup-id swaymsg workspace 1
       client.focused          ${c.yellow}   ${c.yellow}   ${c.base}   ${c.yellow}     ${c.yellow}
       client.focused_inactive ${c.surface0}   ${c.surface0}   ${c.text}   ${c.surface0}     ${c.surface0}
       client.unfocused        ${c.base}   ${c.base}   ${c.text}   ${c.base}     ${c.base}
