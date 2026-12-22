@@ -1,75 +1,77 @@
 # ❄️ My NixOS Configuration
 
-Welcome to my personal **NixOS** configuration repository. This setup manages my entire operating system, desktop environment, and user dotfiles in a fully declarative and reproducible way using **Nix Flakes**, **Home Manager**, and **SwayFX**.
+Personal NixOS configuration managing the system, desktop, and user dotfiles declaratively with **Nix Flakes**, **Home Manager**, and **SwayFX**.
 
 ## ✨ Features
 
-- **Nix Flakes (NixOS 26.11)**: Reproducible dependency management with locked package versions (`flake.lock`). Inputs: `nixpkgs`, `home-manager`, `nix-wrapper-modules`, `nixpkgs-unstable` (only for Neovim 0.13 and its plugins), `noctalia-greeter`, plus the Sublime Text plugin sources (`sublime-fmt`, `sublime-nix`, `sublime-dracula`).
-- **Single-Variable User & Host**: Parameterized `user` variable in `flake.nix` controlling system user, `hostname`, greeter defaults, and Home Manager paths from one place.
-- **Shared Theme**: `theme.nix` defines the Catppuccin Mocha palette once. `flake.nix` passes it to every module as `theme`, and Sway, Fnott, Hyprlock, Waybar, Tmux and Fuzzel all read their colors from it.
-- **Home Manager**: Declarative user environments including terminal (`foot` server + `footclient`, with `tmux`), editors (`neovim` wrapped with `nix-wrapper-modules`, the default `$EDITOR`, and `sublime-text`), shell (`fish` + `starship` + `eza`/`zoxide`/`fzf`/`fd`), and file manager (`pcmanfm` with custom archive extraction and an "Open in Foot" action).
-- **SwayFX Window Manager**: Wayland tiling window management with rounded corners and `autotiling-rs`, paired with **Noctalia Greeter**, `waybar`, custom `fuzzel` scripts (`control-center.sh`, `wallpaper.sh`), `fnott` notifications, `hyprlock` and `wbg` wallpapers.
-- **NH (Nix Helper)**: Streamlined system rebuilds and automated garbage collection (`--keep-since 4d --keep 3`).
-- **Vietnamese Input**: Pre-configured `fcitx5` with `fcitx5-bamboo` for seamless Vietnamese typing on Wayland.
-- **Thorium Browser**: Packaged from the AVX2 AppImage with Wayland + IME flags, updated by `scripts/update-thorium.sh`.
-- **Development & Virtualization**: Ready-to-use `Rust` toolchain (`symlinkJoin` of the nixpkgs packages), `Bun`, `Node.js`, `Python (uv/ruff/ty)`, language servers and formatters (`vtsls`, `biome`, `taplo`, `shfmt`, `nixfmt`), `direnv`, `Docker` (on-demand socket activation), and `Virt-Manager` (QEMU/KVM + SPICE + VirtioFS) setups.
+- **Nix Flakes (NixOS 26.11)**: locked dependencies in `flake.lock`. Inputs: `nixpkgs`, `nixpkgs-unstable` (only for Neovim 0.13 and its plugins), `home-manager`, `nix-wrapper-modules`, plus the Sublime Text plugin sources (`sublime-fmt`, `sublime-nix`, `sublime-dracula`).
+- **Single-variable user**: `user` in `flake.nix` sets the system user, hostname, greeter default user, and Home Manager paths.
+- **Shared theme**: `theme.nix` defines the Catppuccin Mocha palette. Sway, Fnott, Hyprlock, Waybar, Tmux, and Fuzzel read their colors from it.
+- **Home Manager**: `foot` (server + `footclient`) with `tmux`, Neovim (wrapped with `nix-wrapper-modules`, default `$EDITOR`), `sublime-text`, `fish` with `starship`, `eza`, `zoxide`, `fzf`, `fd`, `lazygit`, and `lazydocker`, and `thunar` with archive extraction, List view, and hidden files shown by default.
+- **SwayFX**: Wayland tiling with rounded corners and `autotiling-rs`, plus `waybar`, `fuzzel` scripts (control center, wallpaper picker), `fnott` notifications, `hyprlock`, and `wbg`. Workspace 1 is assigned to `DP-1` and workspace 2 to `HDMI-A-1`.
+- **Login**: Noctalia Greeter from nixpkgs (`services.displayManager.noctalia-greeter`).
+- **NH (Nix Helper)**: rebuilds, plus automatic garbage collection that keeps the last 3 generations from the last 4 days.
+- **Vietnamese input**: `fcitx5` with `fcitx5-bamboo` on Wayland.
+- **Thorium Browser**: AVX2 AppImage packaged with Wayland and IME flags.
+- **Development**: Rust toolchain, `Bun`, `Node.js`, `Python (uv/ruff/ty)`, language servers and formatters (`vtsls`, `biome`, `taplo`, `shfmt`, `nixfmt`), `direnv`, `Docker` (socket-activated), and `Virt-Manager` (QEMU/KVM + SPICE + VirtioFS).
+- **Performance tuning**: zram swap with tuned sysctl values, ModemManager disabled, slim `gvfs`, `mpv` with VA-API hardware decoding, `mold` as the Rust linker, and a 1-second boot menu timeout.
 
 ## 📂 Repository Layout
 
 ```text
 .
-├── configuration.nix          # Core system-level entry point
+├── configuration.nix           # System entry point
 ├── docs/
-│   └── virt-manager.md        # Virtualization setup notes & guide
-├── flake.nix                  # Main entry point defining inputs, user & outputs
-├── flake.lock                 # Strict version lockfile for reproducible builds
-├── hardware-configuration.nix # Machine-specific hardware configuration
-├── theme.nix                  # Shared Catppuccin Mocha palette (passed to modules as `theme`)
-├── home-manager/              # User-level configurations and dotfiles
-│   ├── default.nix            # Home Manager module aggregator
-│   ├── apps.nix               # GUI/multimedia applications, XDG userDirs & MIME defaults
-│   ├── dev.nix                # Rust toolchain, runtimes, LSPs/formatters, direnv, global cargo & biome config
-│   ├── foot.nix               # Foot terminal (default terminal, runs as a server)
-│   ├── gtk.nix                # GTK, Qt, cursor & font theming (adw-gtk3-dark + Maple Mono NF)
-│   ├── nvim/                  # Neovim (`nvim`) wrapped via nix-wrapper-modules (init.lua + lua/)
-│   ├── pcmanfm.nix            # PCManFM settings, "Open in Foot" action & archive extract script
-│   ├── shell.nix              # Fish shell, Starship prompt, Eza, fzf, fd & Git configuration
-│   ├── sublime-text.nix       # Sublime Text configuration
-│   ├── sway.nix               # SwayFX keybindings, outputs, Fnott & Hyprlock
-│   ├── thorium.nix            # Thorium (AVX2 AppImage package + Wayland & IME flags)
-│   ├── tmux.nix               # Tmux (Alt+Space prefix, menu, resurrect/continuum/yank)
-│   ├── waybar.nix             # Status bar configuration
-│   ├── fuzzel/                # Application launcher config & custom Wayland scripts
+│   └── virt-manager.md         # Virtualization setup notes (VirtioFS, SPICE)
+├── flake.nix                   # Inputs, user variable, and outputs
+├── flake.lock                  # Locked input versions
+├── hardware-configuration.nix  # Machine-specific hardware (replace with your own)
+├── theme.nix                   # Shared Catppuccin Mocha palette
+├── modules/                    # System-level configuration
+│   ├── default.nix             # Module aggregator
+│   ├── core.nix                # Bootloader, timezone, locales, user, NH
+│   ├── desktop.nix             # SwayFX, greeter, fonts, fcitx5, Thunar
+│   ├── hardware.nix            # AMD GPU, zram, PipeWire, Bluetooth, network, udisks
+│   ├── packages.nix            # Nix settings, nix-ld, system packages
+│   └── virtualization.nix      # Docker and libvirtd (QEMU/KVM)
+├── home-manager/               # User-level configuration
+│   ├── default.nix             # Home Manager aggregator
+│   ├── alacritty.nix           # Alacritty (not imported, optional)
+│   ├── apps.nix                # GUI and media apps, XDG dirs, MIME defaults, mpv
+│   ├── dev.nix                 # Rust, runtimes, LSPs, formatters, direnv, cargo and biome config
+│   ├── foot.nix                # Foot terminal (server mode)
+│   ├── fuzzel/                 # Launcher config and scripts
 │   │   ├── default.nix
 │   │   └── scripts/
 │   │       ├── control-center.sh
 │   │       └── wallpaper.sh
-│   ├── alacritty.nix          # Alacritty terminal (not imported, optional)
-│   ├── ghostty.nix            # Ghostty terminal (not imported, optional)
-│   └── swaybar.nix            # Alternative Swaybar + i3status-rust (not imported)
-├── modules/                   # Modular system-level configurations
-│   ├── default.nix            # System module aggregator
-│   ├── core.nix               # Bootloader, timezone, locales, user & NH setup
-│   ├── hardware.nix           # AMD GPU, PipeWire audio, Bluetooth, network & Udisks2
-│   ├── desktop.nix            # SwayFX, Noctalia Greeter, Fcitx5-Bamboo & system fonts
-│   ├── packages.nix           # Nix Flakes settings, nix-ld & system packages
-│   └── virtualization.nix     # Docker (socket-activated) & Virt-Manager (QEMU/KVM)
+│   ├── gtk.nix                 # GTK, Qt, cursor, and font theming
+│   ├── mitos.nix               # Mitos editor (not imported, needs a `mitos` flake input)
+│   ├── nvim/                   # Neovim wrapper (default.nix) and Lua config
+│   │   ├── default.nix
+│   │   ├── init.lua
+│   │   └── lua/                # options, keymaps, autocmds, lsp, plugins/
+│   ├── shell.nix               # Fish, Starship, Eza, fzf, fd, Git
+│   ├── sublime-text.nix        # Sublime Text settings and formatters
+│   ├── sway.nix                # Keybindings, outputs, workspaces, fnott, hyprlock
+│   ├── thorium.nix             # Thorium browser package
+│   ├── thunar.nix              # Thunar settings, "Extract here" action, archive extraction
+│   ├── tmux.nix                # Tmux (Alt+Space prefix, menu, resurrect, continuum)
+│   └── waybar.nix              # Status bar
 ├── scripts/
-│   └── update-thorium.sh      # Helper script to update Thorium version & hashes
-└── README.md                  # Repository documentation
+│   └── update-thorium.sh       # Updates Thorium version and hashes
+└── README.md
 ```
 
-Files marked "not imported" are kept for reference. To enable one, add it to `home-manager/default.nix`.
-Switching terminal also means changing `terminal` in `home-manager/fuzzel/default.nix` and `home-manager/sway.nix`
-(and the `terminalHere` script plus the "Open in ..." action in `home-manager/pcmanfm.nix`).
+Files marked "not imported" are kept for reference. To enable one, add it to `home-manager/default.nix`. `mitos.nix` also needs a `mitos` input in `flake.nix`.
 
 ## ✍️ Editor: Neovim
 
-Neovim is wrapped with `nix-wrapper-modules` (`home-manager/nvim/`), set as `$EDITOR` / `$VISUAL`, and also available as `vi` and `vim`. Plugins come from nixpkgs and are lazy-loaded with `:packadd`; language servers and formatters come from `home-manager/dev.nix` (plus `stylua`, bundled in the wrapper). The leader key is `,`.
+Neovim is wrapped with `nix-wrapper-modules` and set as `$EDITOR` and `$VISUAL`. It is also available as `vi` and `vim`. Plugins are lazy-loaded with `:packadd`. Language servers and formatters come from `home-manager/dev.nix`, and `stylua` is bundled in the wrapper. The leader key is `,`.
 
-- The config directory is copied into the Nix store, so changes under `home-manager/nvim/` need a rebuild (`nh os switch`). To iterate quickly, temporarily point `settings.config_directory` at the checked-out directory.
-- Search (`fff.nvim`): `,ff` finds files, `,fg` greps the project (`Shift+Tab` cycles plain / regex / fuzzy), `,fw` searches the word under the cursor or the selection, `,ft` lists `TODO` / `FIXME` / `HACK` / `NOTE` comments.
-- Neovim 0.13 and its plugins come from `nixpkgs-unstable`. Built-in multiple cursors: `Q` adds a cursor, `zq` adds many, `]C` jumps between them, `Ctrl+L` clears, `gQ` restores. `al` / `il` select the whole buffer / current line.
+- The config is copied into the Nix store, so changes under `home-manager/nvim/` need a rebuild (`nh os switch`). To iterate faster, point `settings.config_directory` at the checked-out directory temporarily.
+- Search (`fff.nvim`): `,ff` finds files, `,fg` greps the project, `,fw` searches the word under the cursor or selection, `,ft` lists `TODO`/`FIXME`/`HACK`/`NOTE`.
+- Neovim 0.13 and its plugins come from `nixpkgs-unstable`.
 
 ## 🎨 Theme
 
@@ -81,16 +83,17 @@ let
   c = theme.colors;
 in
 {
-  # c.base = "#1e1e2e", "${c.base}ff" adds alpha, "${theme.bare c.base}dd" drops the "#"
+  # c.base = "#1e1e2e"; "${c.base}ff" adds alpha; "${theme.bare c.base}dd" drops the "#"
 }
 ```
 
-To change the palette, edit `theme.nix` only. Foot, GTK, Neovim and Sublime Text use their own Dark+ / Dracula colors and are not driven by `theme.nix`.
-Because this is a flake, a **new file must be `git add`ed** before rebuilding, otherwise Nix does not see it.
+To change the palette, edit `theme.nix`. Foot, GTK, Neovim, and Sublime Text use their own colors.
+
+Because this is a flake, a **new file must be `git add`ed** before rebuilding, or Nix will not see it.
 
 ## 🚀 Installation & Deployment
 
-> ⚠️ **Warning:** Do not apply this configuration directly without updating `hardware-configuration.nix` to match your own machine's hardware, or your system may fail to boot.
+> ⚠️ **Warning:** Replace `hardware-configuration.nix` with your own hardware configuration before applying, or the system may fail to boot.
 
 ### 1. Clone the repository
 
@@ -99,78 +102,61 @@ git clone https://github.com/minhz721/<your-repo> ~/nixos
 cd ~/nixos
 ```
 
-### 2. Generate your hardware configuration & set username
-
-Overwrite the repository's hardware file with your local hardware setup:
+### 2. Generate your hardware configuration
 
 ```bash
 sudo cp /etc/nixos/hardware-configuration.nix .
 ```
 
-*(Optional)* Change `user = "leomin";` in `flake.nix` if deploying for a different user/hostname.
+*(Optional)* Change `user = "leomin";` in `flake.nix` for a different user.
 
 ### 3. Apply the configuration
 
-Rebuild and switch to the system configuration using `nh` (recommended) or standard `nixos-rebuild`:
-
 ```bash
-# Using nh (Nix Helper)
+# Recommended: test first, then switch
+nh os test
 nh os switch
 
-# Or using standard nixos-rebuild (replace <user> with the value set in flake.nix)
+# Or with nixos-rebuild (replace leomin with the user in flake.nix)
 sudo nixos-rebuild switch --flake .#leomin
 ```
 
 ## 🛠️ Useful Commands
 
-- **Update all flake inputs:**
-  ```bash
-  nix flake update
-  ```
-- **Update custom Thorium package:**
-  ```bash
-  ./scripts/update-thorium.sh
-  ```
-- **Rebuild and switch using NH:**
-  ```bash
-  nh os switch
-  ```
-- **Clean up old generations manually:**
-  ```bash
-  nh clean all --keep 3
-  ```
-- **Optimize the Nix store:**
-  ```bash
-  nix-store --optimise
-  ```
+- **Update inputs and rebuild:** `nh os switch --update` (alias `nhup`)
+- **Update inputs only:** `nix flake update`
+- **Rebuild and switch:** `nh os switch` (alias `nhos`)
+- **Clean old generations:** `nh clean all --keep 3` (alias `nhca`)
+- **Optimize the Nix store:** `nix-store --optimise`
+- **Update Thorium:** `./scripts/update-thorium.sh`
 
 ## 🔍 Troubleshooting & Utilities
 
-### SwayFX Window Inspection
-
-Get `app_id` or window `name` for configuring floating rules:
+### SwayFX window inspection
 
 ```bash
 swaymsg -t get_tree | grep -E '"app_id"|"name"'
 ```
 
-For XWayland applications:
+For XWayland applications: `xprop WM_CLASS`
+
+### Checking VA-API hardware decoding
 
 ```bash
-xprop WM_CLASS
+nix shell nixpkgs#libva-utils -c vainfo
 ```
 
-### Creating a Bootable USB with Ventoy
+### Checking Thunar settings
 
-Run Ventoy temporarily without installing it permanently:
+```bash
+xfconf-query -c thunar -l -v
+```
+
+### Bootable USB with Ventoy
 
 ```bash
 NIXPKGS_ALLOW_UNFREE=1 nix shell nixpkgs#ventoy --impure
-```
-
-Check your target drive using `lsblk`, then install:
-
-```bash
+lsblk
 sudo ventoy -i /dev/sdX
 ```
 
