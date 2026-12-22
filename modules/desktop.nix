@@ -100,11 +100,10 @@
   # Thunar file manager (GTK3)
   programs.thunar = {
     enable = true;
-    plugins = with pkgs.xfce; [
-      thunar-volman
+    plugins = [
+      pkgs.thunar-volman
     ];
   };
   programs.xfconf.enable = true;
   services.tumbler.enable = true;
-  services.gvfs.enable = true;
 }

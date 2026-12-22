@@ -108,16 +108,11 @@ in
     TerminalEmulator=footclient
   '';
 
-  xdg.configFile."xfce4/xfconf/xfce-perchannel-xml/thunar.xml" = {
-    force = true;
-    text = ''
-      <?xml version="1.0" encoding="UTF-8"?>
-
-      <channel name="thunar" version="1.0">
-        <property name="last-view" type="string" value="ThunarDetailsView"/>
-        <property name="last-show-hidden" type="bool" value="true"/>
-      </channel>
-    '';
+  # Thunar mặc định: List view và hiện file ẩn. Ghi qua xfconf lúc activation
+  # (không quản lý thunar.xml, vì xfconfd tự ghi đè file đó).
+  xfconf.settings.thunar = {
+    "last-view" = "ThunarDetailsView";
+    "last-show-hidden" = true;
   };
 
   xdg.desktopEntries.archive-extract = {

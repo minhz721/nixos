@@ -11,21 +11,21 @@
   ];
 
   # Memory & ZRAM Optimization
-  zramSwap = {
-    enable = true;
-    algorithm = "zstd";
-    memoryPercent = 50;
-  };
+  # zramSwap = {
+  #   enable = true;
+  #   algorithm = "zstd";
+  #   memoryPercent = 50;
+  # };
 
   # Commonly recommended values when swap lives in zram (compressed RAM is far faster than disk).
-  boot.kernel.sysctl = {
-    "vm.swappiness" = 180;
-    "vm.page-cluster" = 0;
-    "vm.watermark_boost_factor" = 0;
-    "vm.watermark_scale_factor" = 125;
-  };
+  # boot.kernel.sysctl = {
+  #   "vm.swappiness" = 180;
+  #   "vm.page-cluster" = 0;
+  #   "vm.watermark_boost_factor" = 0;
+  #   "vm.watermark_scale_factor" = 125;
+  # };
 
-  # Storage: TRIM định kỳ cho NVMe/SSD
+  # Storage: TRIM NVMe/SSD
   services.fstrim.enable = true;
 
   # Graphics: Vega 7 iGPU
@@ -93,7 +93,7 @@
   # udisks2 + gvfs lo automount cho file manager;
   services.udisks2.enable = true;
   services.gvfs.enable = true;
-  # The default is gvfs built with GNOME support (online accounts...). pcmanfm only needs
+  # The default is gvfs built with GNOME support (online accounts...)
   # trash, mounting and MTP, which the plain build keeps.
   services.gvfs.package = pkgs.gvfs;
   programs.dconf.enable = true;
