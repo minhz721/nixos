@@ -11,7 +11,7 @@
     ./sway.nix
     ./waybar.nix
     ./sublime-text.nix
-    ./pcmanfm.nix
+    ./thunar.nix
     ./tmux.nix
     ./nvim
     ./foot.nix

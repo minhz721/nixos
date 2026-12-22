@@ -5,7 +5,7 @@
 }:
 let
   extract = pkgs.writeShellApplication {
-    name = "pcmanfm-extract";
+    name = "archive-extract";
     runtimeInputs = with pkgs; [
       libarchive
       unrar
@@ -75,102 +75,52 @@ let
   ];
 
   assoc = app: types: lib.genAttrs types (_: [ app ]);
-
-  # footclient talks to the foot server that Home Manager starts through socket activation
-  # (programs.foot.server.enable), so it also works before the server is running.
-  terminalHere = pkgs.writeShellScript "pcmanfm-terminal" ''
-    exec ${pkgs.foot}/bin/footclient "$@"
-  '';
 in
 {
   home.packages = [
-    pkgs.pcmanfm
     extract
   ];
 
-  xdg.dataFile."file-manager/actions/foot.desktop" = {
+  xdg.configFile."Thunar/uca.xml".text = ''
+    <?xml version="1.0" encoding="UTF-8"?>
+    <actions>
+    <action>
+      <icon>package-x-generic</icon>
+      <name>Extract here</name>
+      <unique-id>archive-extract-1</unique-id>
+      <command>${extract}/bin/archive-extract %F</command>
+      <description>Extract the selected archives next to them</description>
+      <patterns>*.zip;*.rar;*.7z;*.tar;*.tar.gz;*.tgz;*.tar.bz2;*.tbz2;*.tar.xz;*.txz;*.tar.zst</patterns>
+    </action>
+    </actions>
+  '';
+
+  xdg.configFile."xfce4/helpers.rc".text = ''
+    TerminalEmulator=footclient
+  '';
+
+  xdg.configFile."xfce4/xfconf/xfce-perchannel-xml/thunar.xml" = {
     force = true;
     text = ''
-      [Desktop Entry]
-      Type=Action
-      Name=Open in Foot
-      Tooltip=Open Foot
-      Icon=foot
-      Profiles=profile-zero;
+      <?xml version="1.0" encoding="UTF-8"?>
 
-      [X-Action-Profile profile-zero]
-      Name=Default profile
-      MimeTypes=inode/directory;
-      Exec=footclient --working-directory=%f
+      <channel name="thunar" version="1.0">
+        <property name="last-view" type="string" value="ThunarDetailsView"/>
+        <property name="last-show-hidden" type="bool" value="true"/>
+      </channel>
     '';
   };
 
-  xdg.configFile."pcmanfm/default/pcmanfm.conf" = {
-    force = true;
-    text = ''
-      [config]
-      bm_open_method=0
-
-      [volume]
-      mount_on_startup=1
-      mount_removable=1
-      autorun=0
-
-      [ui]
-      always_show_tabs=0
-      max_tab_chars=32
-      win_width=900
-      win_height=600
-      splitter_pos=180
-      media_in_new_tab=0
-      desktop_folder_new_win=0
-      change_tab_on_drop=1
-      close_on_unmount=1
-      focus_previous=0
-      side_pane_mode=places
-      view_mode=list
-      show_hidden=1
-      sort=name;ascending;
-      toolbar=newtab;navigation;home;
-      show_statusbar=1
-      pathbar_mode_buttons=0
-    '';
-  };
-
-  xdg.configFile."libfm/libfm.conf" = {
-    force = true;
-    text = ''
-      [config]
-      single_click=0
-      use_trash=1
-      confirm_del=1
-      confirm_trash=0
-      terminal=${terminalHere} %s
-      archiver=
-      thumbnail_local=1
-      thumbnail_max=2048
-      dir_specific=0
-
-      [ui]
-      big_icon_size=48
-      small_icon_size=24
-      pane_icon_size=24
-      thumbnail_size=128
-      show_thumbnail=1
-      shadow_hidden=0
-    '';
-  };
-
-  xdg.desktopEntries.pcmanfm-extract = {
+  xdg.desktopEntries.archive-extract = {
     name = "Extract Archive";
-    exec = "${extract}/bin/pcmanfm-extract %F";
+    exec = "${extract}/bin/archive-extract %F";
     mimeType = archiveMimes;
     terminal = false;
     noDisplay = true;
   };
 
   xdg.mimeApps.defaultApplications = {
-    "inode/directory" = [ "pcmanfm.desktop" ];
+    "inode/directory" = [ "thunar.desktop" ];
   }
-  // assoc "pcmanfm-extract.desktop" archiveMimes;
+  // assoc "archive-extract.desktop" archiveMimes;
 }
