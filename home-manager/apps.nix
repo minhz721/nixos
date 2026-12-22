@@ -12,7 +12,7 @@ in
     # duplicate finder
     # czkawka
     gnome-disk-utility
-    # mission-center
+    mission-center
 
     # Multimedia
     imv
