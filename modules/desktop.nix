@@ -1,6 +1,5 @@
 {
   pkgs,
-  inputs,
   user,
   ...
 }:
@@ -11,6 +10,10 @@
     wlr.enable = true;
     extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
   };
+
+  # programs.sway enables services.graphical-desktop, which turns speech-dispatcher on by default
+  # (espeak-ng, flite, pico). Nothing here uses a screen reader.
+  services.speechd.enable = false;
 
   # Fonts
   fonts = {
@@ -82,10 +85,6 @@
     XMODIFIERS = "@im=fcitx";
     SDL_IM_MODULE = "fcitx";
   };
-
-  imports = [
-    inputs.noctalia-greeter.nixosModules.default
-  ];
 
   # Noctalia Greeter
   services.displayManager.noctalia-greeter = {

@@ -14,6 +14,8 @@
       editor = false;
     };
     efi.canTouchEfiVariables = true;
+    # Default is 5 seconds. Hold Space during boot to get the menu.
+    timeout = 1;
   };
 
   # Timezone & Locales
@@ -56,7 +58,7 @@
     nixos.enable = false;
     doc.enable = false;
     info.enable = false;
-    man.generateCaches = false;
+    man.cache.enable = false;
   };
 
   # Cap the journal so it does not grow without bound.

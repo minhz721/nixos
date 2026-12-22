@@ -18,6 +18,8 @@
   virtualisation.libvirtd = {
     enable = true;
     qemu = {
+      # pkgs.qemu (the default) emulates every architecture; qemu_kvm only builds the host one.
+      package = pkgs.qemu_kvm;
       vhostUserPackages = with pkgs; [ virtiofsd ];
     };
   };

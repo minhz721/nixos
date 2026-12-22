@@ -16,7 +16,6 @@ in
 
     # Multimedia
     imv
-    mpv
     ffmpeg
     # cava
     stremio-linux-shell
@@ -28,6 +27,15 @@ in
     localsend
     telegram-desktop
   ];
+
+  # mpv decodes in software by default (hwdec=no); VA-API on the Vega 7 iGPU saves a lot of CPU.
+  programs.mpv = {
+    enable = true;
+    config = {
+      hwdec = "auto-safe";
+      vo = "gpu-next";
+    };
+  };
 
   dconf.settings."org/gnome/desktop/privacy".remember-recent-files = false;
 

@@ -25,16 +25,6 @@ for _, lhs in ipairs({ "grn", "gra", "grr", "gri", "grt", "grx" }) do
   end
 end
 
--- Use fzf-lua when available, otherwise fall back to the native LSP function.
-local function pick(source, native)
-  return function()
-    local ok, fzf = pcall(require, "plugins.fzf-lua")
-    if not (ok and fzf.run(source)) then
-      native()
-    end
-  end
-end
-
 local group = vim.api.nvim_create_augroup("UserLspKeymaps", {
   clear = true,
 })
@@ -51,11 +41,11 @@ vim.api.nvim_create_autocmd("LspAttach", {
       vim.lsp.inlay_hint.enable(true, { bufnr = ev.buf })
     end
 
-    nmap("gd", pick("lsp_definitions", vim.lsp.buf.definition), "Go to definition")
+    nmap("gd", vim.lsp.buf.definition, "Go to definition")
     nmap("gD", vim.lsp.buf.declaration, "Go to declaration")
-    nmap("gi", pick("lsp_implementations", vim.lsp.buf.implementation), "Go to implementation")
-    nmap("gr", pick("lsp_references", vim.lsp.buf.references), "References")
-    nmap("gy", pick("lsp_typedefs", vim.lsp.buf.type_definition), "Go to type definition")
+    nmap("gi", vim.lsp.buf.implementation, "Go to implementation")
+    nmap("gr", vim.lsp.buf.references, "References")
+    nmap("gy", vim.lsp.buf.type_definition, "Go to type definition")
 
     nmap("<leader>rn", vim.lsp.buf.rename, "Rename symbol")
     nmap("<leader>ca", vim.lsp.buf.code_action, "Code action")

@@ -150,7 +150,7 @@ in
           always = true;
         }
         { command = "fcitx5 -d"; }
-        { command = ''swaymsg "workspace 2; workspace 1"''; }
+        { command = "swaymsg focus output DP-1"; }
         {
           command = "sh -c 'pkill -x autotiling-rs || true; autotiling-rs'";
           always = true;

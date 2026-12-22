@@ -40,6 +40,7 @@ in
 {
   home.packages = [
     pkgs.gcc
+    pkgs.mold
     rustToolchain
   ]
   ++ rustExtras
@@ -80,6 +81,10 @@ in
   # Global cargo settings. `[profile]` in a config file overrides every project's Cargo.toml.
   # For full debuginfo in one build: CARGO_PROFILE_DEV_DEBUG=full cargo build
   home.file.".cargo/config.toml".text = ''
+    # mold links much faster than GNU ld. gcc finds ld.mold on PATH (pkgs.mold is the wrapped build).
+    [target.x86_64-unknown-linux-gnu]
+    rustflags = ["-C", "link-arg=-fuse-ld=mold"]
+
     [profile.dev]
     # Line tables only: backtraces keep file:line, but there is far less debuginfo to
     # generate and link. Debuggers (gdb/lldb) lose local variables.
