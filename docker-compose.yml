@@ -1,0 +1,18 @@
+services:
+  vdf-web:
+    image: ghcr.io/0x90d/vdf-web:latest
+    ports:
+      - "8080:8080"
+    environment:
+      - VDF_WEB_PASSWORD=123
+    volumes:
+      - /run/media/leomin/2TB_HDD_2/download:/mnt/download
+      - vdf-db:/root/.config/VDF
+      - vdf-state:/root/.local/state/VDF
+    restart: unless-stopped
+
+volumes:
+  vdf-db:
+    driver: local
+  vdf-state:
+    driver: local
