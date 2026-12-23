@@ -2,6 +2,25 @@ local group = vim.api.nvim_create_augroup("UserAutocmds", {
   clear = true,
 })
 
+-- Big files (> 1 MB): turn off the features that cost the most when opening.
+-- Runs before FileType, so the Treesitter callback below can see the flag.
+local BIGFILE_SIZE = 1024 * 1024
+
+vim.api.nvim_create_autocmd("BufReadPre", {
+  group = group,
+  callback = function(ev)
+    local stat = vim.uv.fs_stat(ev.match)
+    if stat and stat.size > BIGFILE_SIZE then
+      vim.b[ev.buf].bigfile = true
+      vim.opt_local.foldmethod = "manual"
+      vim.opt_local.undofile = false
+      vim.opt_local.swapfile = false
+      vim.opt_local.list = false
+      vim.opt_local.wrap = false
+    end
+  end,
+})
+
 -- Highlight yanked text.
 vim.api.nvim_create_autocmd("TextYankPost", {
   group = group,
@@ -19,6 +38,12 @@ vim.api.nvim_create_autocmd("FileType", {
   group = group,
   callback = function(args)
     local buf = args.buf
+
+    -- Big files stay on the plain syntax path (see BufReadPre above).
+    if vim.b[buf].bigfile then
+      return
+    end
+
     local buftype = vim.bo[buf].buftype
     if buftype ~= "" and buftype ~= "help" then
       return
