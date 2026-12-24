@@ -33,7 +33,7 @@ opt.showmode = false
 opt.pumheight = 15
 opt.pumblend = 10
 opt.conceallevel = 0
-opt.synmaxcol = 300 -- regex syntax stops colouring very long lines (no effect on Treesitter)
+opt.synmaxcol = 300 -- only affects regex syntax, not Treesitter
 
 -- Native float / popup borders (winborder: 0.11+, pumborder: 0.12+).
 vim.o.winborder = "rounded"
@@ -59,7 +59,6 @@ opt.updatetime = 250
 -- Behavior settings
 opt.mouse = "a"
 opt.confirm = true
-opt.shortmess:append("sI") -- no "search hit BOTTOM" messages and no intro screen
 
 opt.timeoutlen = 400
 opt.ttimeoutlen = 10

@@ -24,6 +24,7 @@ let
         name="''${name%.tar}"
 
         tmp="$(mktemp -d -p "$dir" ".extract.XXXXXX")" || return 1
+        chmod 755 "$tmp"
 
         case "''${base,,}" in
           *.rar)
@@ -91,6 +92,7 @@ in
       <command>${extract}/bin/archive-extract %F</command>
       <description>Extract the selected archives next to them</description>
       <patterns>*.zip;*.rar;*.7z;*.tar;*.tar.gz;*.tgz;*.tar.bz2;*.tbz2;*.tar.xz;*.txz;*.tar.zst</patterns>
+      <other-files/>
     </action>
     <action>
       <icon>utilities-terminal</icon>
@@ -108,8 +110,6 @@ in
     TerminalEmulator=footclient
   '';
 
-  # Thunar mặc định: List view và hiện file ẩn. Ghi qua xfconf lúc activation
-  # (không quản lý thunar.xml, vì xfconfd tự ghi đè file đó).
   xfconf.settings.thunar = {
     "last-view" = "ThunarDetailsView";
     "last-show-hidden" = true;

@@ -76,26 +76,17 @@ map("n", "<leader>cw", function()
   vim.fn.winrestview(view)
 end, { desc = "Trim trailing whitespace" })
 
--- Lazygit: a tmux popup when Neovim runs inside tmux, otherwise a terminal tab.
+-- Lazygit: tmux popup inside tmux, otherwise a terminal tab.
 map("n", "<leader>gg", function()
   if vim.fn.executable("lazygit") ~= 1 then
     vim.notify("lazygit is not installed", vim.log.levels.WARN)
     return
   end
   if vim.env.TMUX then
-    -- Runs lazygit in the current directory, as a popup over 90% of the window.
-    vim.fn.jobstart({
-      "tmux",
-      "display-popup",
-      "-E",
-      "-w",
-      "90%",
-      "-h",
-      "90%",
-      "-d",
-      vim.fn.getcwd(),
-      "lazygit",
-    }, { detach = true })
+    vim.fn.jobstart(
+      { "tmux", "display-popup", "-E", "-w", "90%", "-h", "90%", "-d", vim.fn.getcwd(), "lazygit" },
+      { detach = true }
+    )
   else
     vim.cmd("tabnew | terminal lazygit")
     vim.cmd("startinsert")

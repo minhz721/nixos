@@ -61,26 +61,18 @@ vim.api.nvim_create_autocmd("ColorScheme", { callback = set_tabline_colors })
 -- Cursorword (highlight word under cursor)
 setup_mod("cursorword", { delay = 200 })
 
--- Indent scope: a line for the block the cursor is in.
--- Text objects: `cii` / `dii` / `yii` (block), `ai` (block with its border line).
--- Jumps: `[i` to the block start, `]i` to the block end.
+-- Indent scope: `ii` / `ai` text objects, `[i` / `]i` jump to the block start / end.
 setup_mod("indentscope", {
   symbol = "│",
   draw = { delay = 100 },
   options = { try_as_border = true },
-  mappings = {
-    object_scope = "ii",
-    object_scope_with_border = "ai",
-    goto_top = "[i",
-    goto_bottom = "]i",
-  },
 })
 
 -- Git diff signs & hunk actions (replaces gitsigns.nvim)
 local diff = setup_mod("diff", {
   view = {
     style = "sign",
-    signs = { add = "▎", change = "▎", delete = "" },
+    signs = { add = "▎", change = "▎", delete = "" },
   },
   mappings = {
     apply = "gh",
