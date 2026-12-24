@@ -168,6 +168,10 @@ in
             [
               { app_id = "^(mpv|imv|cava|\\.blueman-manager-wrapped|blueman-manager|org\\.fcitx\\..*)$"; }
               { title = "(?i)Mission Center"; }
+              {
+                app_id = "^[Tt]hunar$";
+                title = "^(?!(.* - )?Thunar$).+";
+              }
             ];
       };
       floating = {
