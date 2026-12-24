@@ -15,6 +15,7 @@
     ./tmux.nix
     ./nvim
     ./foot.nix
+    ./misterdownloadmanager.nix
   ];
 
   home.username = user;
