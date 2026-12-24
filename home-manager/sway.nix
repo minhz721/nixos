@@ -145,7 +145,6 @@ in
           always = true;
         }
         { command = "fcitx5 -d"; }
-        { command = "misterdownloadmanager"; }
         { command = "swaymsg focus output DP-1"; }
         {
           command = "sh -c 'pkill -x autotiling-rs || true; autotiling-rs'";
