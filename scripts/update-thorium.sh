@@ -1,14 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Run from the repository root, wherever the script is called from
+cd "$(dirname "$(readlink -f "$0")")/.."
+
 # Configuration
 REPO="${REPO:-gz83/thorium}"
 NIX_FILE="${NIX_FILE:-home-manager/thorium.nix}"
-ENV_OUT="${ENV_OUT:-${GITHUB_ENV:-/dev/null}}"
 TARGET_TAG="${TARGET_TAG:-}"
 
 # Validate dependencies
-for cmd in curl jq nix sed; do
+for cmd in curl jq nix nh sed; do
 	if ! command -v "$cmd" >/dev/null 2>&1; then
 		echo "Missing dependency: $cmd"
 		exit 1
@@ -19,6 +21,12 @@ if [ ! -f "$NIX_FILE" ]; then
 	echo "Nix file not found: $NIX_FILE"
 	exit 1
 fi
+
+rebuild() {
+	echo
+	echo "Rebuilding..."
+	exec nh os switch .
+}
 
 # Read current package information
 CURRENT_URL=$(
@@ -64,7 +72,6 @@ ASSET_NAME=$(
 	' <<<"$RELEASE_JSON"
 ) || {
 	echo "No AVX2 AppImage found in the requested release."
-	echo "UPDATE_DETECTED=false" >>"$ENV_OUT"
 	exit 1
 }
 
@@ -105,22 +112,17 @@ fi
 echo "Target version: $LATEST_VERSION"
 echo "Download URL:   $DOWNLOAD_URL"
 
-# Skip if URL and hash are already valid
-if [[ "$CURRENT_URL" == "$DOWNLOAD_URL" ]] &&
-	[[ -n "$CURRENT_HASH" ]] &&
-	[[ "$CURRENT_HASH" != *"0000000000"* ]]; then
-
-	echo "Thorium AVX2 is already up-to-date."
-	echo "UPDATE_DETECTED=false" >>"$ENV_OUT"
-	exit 0
-fi
-
 # Calculate the hash: use GitHub's digest when present, otherwise download the file
 NEW_HASH=""
 
 if [[ "$DIGEST" == sha256:* ]]; then
 	echo "Using the digest published by GitHub (no download needed)."
 	NEW_HASH=$(nix hash convert --hash-algo sha256 --from base16 "${DIGEST#sha256:}") || NEW_HASH=""
+fi
+
+# Without a digest, an unchanged URL is taken as unchanged (avoids downloading on every run)
+if [ -z "$NEW_HASH" ] && [ "$CURRENT_URL" = "$DOWNLOAD_URL" ]; then
+	NEW_HASH="$CURRENT_HASH"
 fi
 
 if [ -z "$NEW_HASH" ]; then
@@ -148,6 +150,12 @@ if [[ "$NEW_HASH" != sha256-* ]]; then
 	exit 1
 fi
 
+# Compare the hash too: an asset can be re-uploaded under the same URL
+if [ "$CURRENT_URL" = "$DOWNLOAD_URL" ] && [ "$CURRENT_HASH" = "$NEW_HASH" ]; then
+	echo "Thorium AVX2 is already up-to-date."
+	rebuild
+fi
+
 echo "New Hash: $NEW_HASH"
 
 # Update Nix package
@@ -163,13 +171,5 @@ sed -i -E \
 	"s|^[[:space:]]*hash = \"[^\"]*\";|  hash = \"${NEW_HASH}\";|" \
 	"$NIX_FILE"
 
-# Export update information
-{
-	echo "UPDATE_DETECTED=true"
-	echo "LATEST_VERSION=$LATEST_VERSION"
-} >>"$ENV_OUT"
-
-echo
-echo "Successfully updated Thorium AVX2."
-echo "Version: $LATEST_VERSION"
-echo "File:    $NIX_FILE"
+echo "Updated $NIX_FILE to $LATEST_VERSION."
+rebuild
