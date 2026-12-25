@@ -1,0 +1,271 @@
+{
+  "mdm_settings": 1,
+  "mdm_version": "0.6.1",
+  "proxy_2730": true,
+  "settings": {
+    "add_url_page_files": false,
+    "advanced_integration": true,
+    "always_dark": false,
+    "aria2_network": false,
+    "aria2_on": false,
+    "aria2_pages": false,
+    "aria2_port": 6800,
+    "auto_types": "00* 3DM 3DS 3GP 3MF 7Z AAB AAC ABC ACE AFDESIGN AFPHOTO AI AIF AIFF APE APK APKM APKS APPIMAGE APPX APPXBUNDLE ARJ ARROW ARW ASF AU AVI AVRO AZW AZW3 BAK BAM BIN BLEND BZ BZ2 C4D CAB CAF CBR CBZ CCD CHD CKPT CPIO CR2 CR3 CRAM CSO DAE DAT DCM DDS DEB DFF DIVX DJVU DMG DNG DOC DOCX DSF DWG DXF EPS EPUB EXE EXR F3D F4V FASTA FASTQ FB2 FBX FEATHER FIG FITS FLAC FLATPAK FQ GCODE GCZ GEM GGML GGUF GLB GLTF GPKG GRIB GRIB2 GZ GZIP H5 HDF5 HDR IGES IGS IMG INDD IPA ISO ISZ JAR JOBLIB JSONL KERAS KRA LAS LAZ LLAMAFILE LWO LZ LZ4 LZH LZMA M2T M2TS M2V M4A M4B M4V MA MAT MAX MB MBTILES MDF MDS MID MIDI MKA MKV MLMODEL MOBI MOV MP3 MP4 MPA MPE MPEG MPG MSI MSIX MSIXBUNDLE MSP MSU MTS MXF NC NDJSON NEF NEMO NII NPY NPZ NRG NSP NSZ NUPKG OBJ ODP ODS ODT OGG OGM OGV ONNX OPUS ORC ORF OTF OVA OVF PAK PARQUET PB PBF PDF PICKLE PK3 PK4 PKG PKL PLJ PLY POTX PPS PPSX PPT PPTX PSB PSD PT PTH QCOW QCOW2 QT R0* R1* R2* R3* R4* R5* R6* R7* R8* R9* RA RAF RAR RDS RM RMVB RPM RTF RUN RVZ RW2 SAFETENSORS SEA SF2 SFZ SHP SIT SITX SKETCH SKP SLDASM SLDPRT SNAP SQLITE SQLITE3 STEP STL STP TAR TBZ TBZ2 TFLITE TGA TGZ TIF TIFF TLZ TORRENT TTA TTC TTF TXZ TZST UNITYPACKAGE USD USDA USDC USDZ VDB VDI VHD VHDX VMDK VOB VPK VSIX WAV WBFS WEBM WHL WIM WMA WMV WRL WTV WUA WV X3D XAPK XCF XCI XLS XLSB XLSM XLSX XZ Z Z0* ZIP ZIPX ZPR ZST ZTL",
+    "automation_api": false,
+    "browsers": [
+      [
+        "Apple Safari",
+        true
+      ],
+      [
+        "Brave Browser",
+        true
+      ],
+      [
+        "Floorp",
+        true
+      ],
+      [
+        "Google Chrome",
+        true
+      ],
+      [
+        "Internet Explorer",
+        true
+      ],
+      [
+        "LibreWolf",
+        true
+      ],
+      [
+        "Microsoft Edge",
+        true
+      ],
+      [
+        "Microsoft Edge Legacy",
+        true
+      ],
+      [
+        "Mozilla Firefox",
+        true
+      ],
+      [
+        "Opera",
+        true
+      ],
+      [
+        "Waterfox",
+        true
+      ],
+      [
+        "Zen Browser",
+        true
+      ]
+    ],
+    "builtin_categories": [],
+    "capture_min_kb": 0,
+    "capture_opened": true,
+    "category_dirs": [
+      [
+        "Compressed",
+        "/home/leomin/Downloads/"
+      ],
+      [
+        "Documents",
+        "/home/leomin/Downloads/"
+      ],
+      [
+        "Music",
+        "/home/leomin/Downloads/"
+      ],
+      [
+        "Programs",
+        "/home/leomin/Downloads/"
+      ],
+      [
+        "Video",
+        "/run/media/leomin/2TB_HDD_2/download/"
+      ],
+      [
+        "Torrents",
+        "/home/leomin/Downloads/"
+      ]
+    ],
+    "change_folder_on_last": false,
+    "clipboard_autostart": true,
+    "close_to_tray": true,
+    "cnl_on": false,
+    "cnl_sites": [],
+    "confirm_delete": false,
+    "conn_exceptions": [],
+    "custom_categories": [],
+    "dark_mode_support": true,
+    "debrid_on": true,
+    "debrid_torrents": false,
+    "delete_for_good": false,
+    "delete_unfinished_files": true,
+    "dns_doh_url": "",
+    "dns_fallback": false,
+    "dns_mode": 0,
+    "dns_nextdns_id": "",
+    "dns_provider": "cloudflare",
+    "dns_servers": "",
+    "dns_tls_name": "",
+    "double_click_open": false,
+    "duplicate_action": 0,
+    "excluded_addresses": [],
+    "excluded_sites": "*.update.microsoft.com download.windowsupdate.com *.download.windowsupdate.com siteseal.thawte.com ecom.cimetz.com *.voice2page.com",
+    "exit_when_all_done": false,
+    "extract_auto": false,
+    "extract_delete": false,
+    "extract_in_place": false,
+    "extract_subfolder": 0,
+    "ftp_passive": true,
+    "global_limit_kb": 500,
+    "global_limit_on": false,
+    "global_only_active": false,
+    "grabber_check": true,
+    "grabber_depth": 3,
+    "grabber_hide_pages": true,
+    "grabber_types": "",
+    "hide_auto_7zip_notice": false,
+    "hide_dock_on_close": false,
+    "hold_popups": true,
+    "ignore_mtime": false,
+    "interface_size": 100,
+    "interface_text_size": 100,
+    "keep_private_list": true,
+    "language": "vi",
+    "launch_on_startup": false,
+    "limiter_on_startup": false,
+    "limits_hours": 5,
+    "limits_mb": 200,
+    "limits_on": false,
+    "limits_warn": true,
+    "many_connections": false,
+    "mark_downloads": true,
+    "max_connections": 8,
+    "minimize_to_tray": true,
+    "mv2_extensions": true,
+    "net_adapter": "",
+    "one_folder": false,
+    "only_add_to_queue": false,
+    "phone_delete_files": false,
+    "playlist_name_template": "{title}",
+    "preview_pane": false,
+    "progress_details": true,
+    "proxy_from_browser": true,
+    "proxy_ftp": false,
+    "proxy_host": "",
+    "proxy_http": false,
+    "proxy_https": false,
+    "proxy_kind": "http",
+    "proxy_mode": 1,
+    "proxy_none_chosen": false,
+    "proxy_port": "",
+    "proxy_remote_dns": true,
+    "proxy_script": "",
+    "proxy_user": "",
+    "queue_panel_batch": true,
+    "queue_panel_later": true,
+    "regional": {
+      "clock24": false,
+      "custom": false,
+      "order": "mdy",
+      "week_start": 0
+    },
+    "remote_listen": "",
+    "remote_on": false,
+    "remote_port": 8463,
+    "retry_failed": 0,
+    "set_creation_date": false,
+    "seven_zip_path": "",
+    "show_complete": false,
+    "show_hide_hotkey": "",
+    "show_progress": false,
+    "show_progress_minimized": false,
+    "show_start_dialog": false,
+    "site_rules": [],
+    "smooth_text": false,
+    "sounds": [
+      [
+        false,
+        ""
+      ],
+      [
+        false,
+        ""
+      ],
+      [
+        false,
+        ""
+      ],
+      [
+        false,
+        ""
+      ]
+    ],
+    "speed_bits": false,
+    "speed_limit_kb": 10,
+    "speed_limit_on": false,
+    "stack_download_windows": true,
+    "start_immediately": true,
+    "stats_record": true,
+    "test_archives": true,
+    "test_archives_gb": 4,
+    "theme": "classic",
+    "torrent_banned": [],
+    "torrent_blocklist": "",
+    "torrent_create_folder": true,
+    "torrent_dht": true,
+    "torrent_encryption": "prefer",
+    "torrent_excluded": [],
+    "torrent_extra_trackers": [],
+    "torrent_incoming": true,
+    "torrent_keep_sharing": true,
+    "torrent_lsd": true,
+    "torrent_metered_pause": true,
+    "torrent_no_magnets": false,
+    "torrent_port": 0,
+    "torrent_proxy": false,
+    "torrent_public_trackers": false,
+    "torrent_public_trackers_url": "",
+    "torrent_save_file": false,
+    "torrent_stop_idle": true,
+    "torrent_stop_minutes": 1440,
+    "torrent_stop_minutes_on": false,
+    "torrent_stop_ratio": 100,
+    "torrent_stop_ratio_on": true,
+    "torrent_stop_seeds": 2,
+    "torrent_stop_seeds_on": false,
+    "torrent_upload_auto": true,
+    "torrent_upload_kb": 100,
+    "torrent_upload_on": false,
+    "torrent_upnp": true,
+    "torrent_utp": true,
+    "torrent_watch_dir": "",
+    "torrent_watch_quiet": false,
+    "tray_panel": true,
+    "update_check": true,
+    "user_agent": "",
+    "video_chapters": true,
+    "video_container": "mp4",
+    "video_cookies": "",
+    "video_cookies_file": "",
+    "video_cookies_profile": "",
+    "video_cover": true,
+    "video_panel": true,
+    "video_panel_compact": false,
+    "video_panel_full": false,
+    "video_panel_scale": 100,
+    "video_panel_sites": "",
+    "video_sound_language": "",
+    "video_split_chapters": false,
+    "video_subs": {
+      "automatic": false,
+      "embed": false,
+      "langs": []
+    },
+    "ytdlp_config": false
+  }
+}
