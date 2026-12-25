@@ -8,7 +8,7 @@ Personal NixOS configuration managing the system, desktop, and user dotfiles dec
 - **Single-variable user**: `user` in `flake.nix` sets the system user, hostname, greeter default user, and Home Manager paths.
 - **Shared theme**: `theme.nix` defines the Catppuccin Mocha palette. Sway, Fnott, Hyprlock, Waybar, Tmux, and Fuzzel read their colors from it.
 - **Home Manager**: `foot` (server + `footclient`) with `tmux`, Neovim (wrapped with `nix-wrapper-modules`, default `$EDITOR`), `sublime-text`, `fish` with `starship`, `eza`, `zoxide`, `fzf`, `fd`, `lazygit`, and `lazydocker`, and `thunar` with archive extraction, List view, and hidden files shown by default.
-- **SwayFX**: Wayland tiling with rounded corners and `autotiling-rs`, plus `waybar`, `fuzzel` scripts (control center, wallpaper picker), `fnott` notifications, `hyprlock`, and `wbg`. Workspace 1 is assigned to `DP-1` and workspace 2 to `HDMI-A-1`.
+- **SwayFX**: Wayland tiling with rounded corners and `autotiling-rs`, plus `waybar`, `fuzzel` scripts (control center, wallpaper picker), `fnott` notifications, `hyprlock`, `swayidle` (lock after 10 minutes), and `wbg`. Workspace 1 is assigned to `DP-1` and workspace 2 to `HDMI-A-1`.
 - **Login**: Noctalia Greeter from nixpkgs (`services.displayManager.noctalia-greeter`).
 - **NH (Nix Helper)**: rebuilds, plus automatic garbage collection that keeps at least the last 3 generations plus everything from the last 4 days.
 - **Vietnamese input**: `fcitx5` with `fcitx5-bamboo` on Wayland.
@@ -54,7 +54,7 @@ Personal NixOS configuration managing the system, desktop, and user dotfiles dec
 │   │   └── lua/                # options, keymaps, autocmds, lsp, plugins/
 │   ├── shell.nix               # Fish, Starship, Eza, fzf, fd, Git
 │   ├── sublime-text.nix        # Sublime Text settings and formatters
-│   ├── sway.nix                # Keybindings, outputs, workspaces, fnott, hyprlock
+│   ├── sway.nix                # Keybindings, outputs, workspaces, fnott, hyprlock, swayidle
 │   ├── thorium.nix             # Thorium browser package
 │   ├── thunar.nix              # Thunar settings, "Extract here" action, archive extraction
 │   ├── tmux.nix                # Tmux (Alt+Space prefix, menu, resurrect, continuum)
