@@ -19,9 +19,7 @@ vim.api.nvim_create_autocmd("FileType", {
   pattern = "rust",
   callback = function(args)
     ensure_rustaceanvim()
-    if vim.fn.exists(":RustLsp") ~= 2 then
-      return
-    end
+    -- :RustLsp is created when rust-analyzer attaches, so it is only looked up on keypress.
     local function m(lhs, sub, desc)
       vim.keymap.set("n", lhs, function()
         vim.cmd.RustLsp({ sub })

@@ -140,7 +140,7 @@
       l = "eza -lah --git --icons";
 
       lg = "lazygit";
-      ld = "lazydocker";
+      lzd = "lazydocker";
 
       flake-update = "nix flake update";
       rebuild = "sudo nixos-rebuild switch --flake";

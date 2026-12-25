@@ -5,8 +5,6 @@ if not ok_conform then
   return
 end
 
-local biome_cfg = vim.fn.expand("~/.config/biome")
-
 conform.setup({
   format_on_save = {
     timeout_ms = 2000,
@@ -32,15 +30,6 @@ conform.setup({
     toml = { "taplo" },
   },
   formatters = {
-    biome = {
-      args = function(_, ctx)
-        local args = { "format", "--stdin-file-path", "$FILENAME" }
-        if not vim.fs.root(ctx.filename, { "biome.json", "biome.jsonc" }) then
-          vim.list_extend(args, { "--config-path", biome_cfg })
-        end
-        return args
-      end,
-    },
     stylua = {
       prepend_args = {
         "--indent-type",
