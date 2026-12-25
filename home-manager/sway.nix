@@ -1,5 +1,4 @@
 {
-  config,
   pkgs,
   lib,
   theme,
@@ -9,9 +8,6 @@ let
   mod = "Mod4";
   c = theme.colors;
   inherit (theme) bare;
-  # Start hyprlock only once, in the background so swayidle (-w) is not blocked until unlock.
-  lock = "${pkgs.procps}/bin/pidof hyprlock || ${config.programs.hyprlock.package}/bin/hyprlock &";
-  swaymsg = "${pkgs.swayfx}/bin/swaymsg";
 in
 {
   home.packages = with pkgs; [
@@ -100,26 +96,6 @@ in
     };
   };
 
-  # Lock after 10 minutes idle, turn the screens off after 15.
-  services.swayidle = {
-    enable = true;
-    timeouts = [
-      {
-        timeout = 600;
-        command = lock;
-      }
-      {
-        timeout = 900;
-        command = "${swaymsg} 'output * power off'";
-        resumeCommand = "${swaymsg} 'output * power on'";
-      }
-    ];
-    events = {
-      before-sleep = "${lock} ${pkgs.coreutils}/bin/sleep 1";
-      inherit lock;
-    };
-  };
-
   wayland.windowManager.sway = {
     enable = true;
     package = null;
@@ -188,7 +164,7 @@ in
               inherit criteria;
             })
             [
-              { app_id = "^(mpv|imv|cava|\\.blueman-manager-wrapped|blueman-manager|org\\.fcitx\\..*)$"; }
+              { app_id = "^(mpv|imv|cava|org\\.fcitx\\..*)$"; }
               { title = "(?i)Mission Center"; }
               {
                 app_id = "^[Tt]hunar$";
