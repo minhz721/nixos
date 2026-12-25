@@ -10,20 +10,20 @@
     "amd_pstate=active"
   ];
 
-  # Memory & ZRAM Optimization
-  # zramSwap = {
-  #   enable = true;
-  #   algorithm = "zstd";
-  #   memoryPercent = 50;
-  # };
+  # Memory: compressed swap in RAM (no SSD writes)
+  zramSwap = {
+    enable = true;
+    algorithm = "zstd";
+    memoryPercent = 50;
+  };
 
   # Commonly recommended values when swap lives in zram (compressed RAM is far faster than disk).
-  # boot.kernel.sysctl = {
-  #   "vm.swappiness" = 180;
-  #   "vm.page-cluster" = 0;
-  #   "vm.watermark_boost_factor" = 0;
-  #   "vm.watermark_scale_factor" = 125;
-  # };
+  boot.kernel.sysctl = {
+    "vm.swappiness" = 180;
+    "vm.page-cluster" = 0;
+    "vm.watermark_boost_factor" = 0;
+    "vm.watermark_scale_factor" = 125;
+  };
 
   # Storage: TRIM NVMe/SSD
   services.fstrim.enable = true;

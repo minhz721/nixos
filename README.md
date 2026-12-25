@@ -8,9 +8,9 @@ Personal NixOS configuration managing the system, desktop, and user dotfiles dec
 - **Single-variable user**: `user` in `flake.nix` sets the system user, hostname, greeter default user, and Home Manager paths.
 - **Shared theme**: `theme.nix` defines the Catppuccin Mocha palette. Sway, Fnott, Hyprlock, Waybar, Tmux, and Fuzzel read their colors from it.
 - **Home Manager**: `foot` (server + `footclient`) with `tmux`, Neovim (wrapped with `nix-wrapper-modules`, default `$EDITOR`), `sublime-text`, `fish` with `starship`, `eza`, `zoxide`, `fzf`, `fd`, `lazygit`, and `lazydocker`, and `thunar` with archive extraction, List view, and hidden files shown by default.
-- **SwayFX**: Wayland tiling with rounded corners and `autotiling-rs`, plus `waybar`, `fuzzel` scripts (control center, wallpaper picker), `fnott` notifications, `hyprlock`, and `wbg`. Workspace 1 is assigned to `DP-1` and workspace 2 to `HDMI-A-1`.
+- **SwayFX**: Wayland tiling with rounded corners and `autotiling-rs`, plus `waybar`, `fuzzel` scripts (control center, wallpaper picker), `fnott` notifications, `hyprlock`, `swayidle` (lock after 10 minutes, screens off after 15), and `wbg`. Workspace 1 is assigned to `DP-1` and workspace 2 to `HDMI-A-1`.
 - **Login**: Noctalia Greeter from nixpkgs (`services.displayManager.noctalia-greeter`).
-- **NH (Nix Helper)**: rebuilds, plus automatic garbage collection that keeps the last 3 generations from the last 4 days.
+- **NH (Nix Helper)**: rebuilds, plus automatic garbage collection that keeps at least the last 3 generations plus everything from the last 4 days.
 - **Vietnamese input**: `fcitx5` with `fcitx5-bamboo` on Wayland.
 - **Thorium Browser**: AVX2 AppImage packaged with Wayland and IME flags.
 - **Development**: Rust toolchain, `Bun`, `Node.js`, `Python (uv/ruff/ty)`, language servers and formatters (`vtsls`, `biome`, `taplo`, `shfmt`, `nixfmt`), `direnv`, `Docker` (socket-activated), and `Virt-Manager` (QEMU/KVM + SPICE + VirtioFS).
@@ -46,6 +46,7 @@ Personal NixOS configuration managing the system, desktop, and user dotfiles dec
 │   │       ├── control-center.sh
 │   │       └── wallpaper.sh
 │   ├── gtk.nix                 # GTK, Qt, cursor, and font theming
+│   ├── misterdownloadmanager.nix  # Mister Download Manager package and browser host
 │   ├── mitos.nix               # Mitos editor (not imported, needs a `mitos` flake input)
 │   ├── nvim/                   # Neovim wrapper (default.nix) and Lua config
 │   │   ├── default.nix
@@ -53,12 +54,13 @@ Personal NixOS configuration managing the system, desktop, and user dotfiles dec
 │   │   └── lua/                # options, keymaps, autocmds, lsp, plugins/
 │   ├── shell.nix               # Fish, Starship, Eza, fzf, fd, Git
 │   ├── sublime-text.nix        # Sublime Text settings and formatters
-│   ├── sway.nix                # Keybindings, outputs, workspaces, fnott, hyprlock
+│   ├── sway.nix                # Keybindings, outputs, workspaces, fnott, hyprlock, swayidle
 │   ├── thorium.nix             # Thorium browser package
 │   ├── thunar.nix              # Thunar settings, "Extract here" action, archive extraction
 │   ├── tmux.nix                # Tmux (Alt+Space prefix, menu, resurrect, continuum)
 │   └── waybar.nix              # Status bar
 ├── scripts/
+│   ├── update-misterdownloadmanager.sh  # Updates Mister Download Manager version and hash
 │   └── update-thorium.sh       # Updates Thorium version and hashes
 └── README.md
 ```
@@ -126,9 +128,10 @@ sudo nixos-rebuild switch --flake .#leomin
 - **Update inputs and rebuild:** `nh os switch --update` (alias `nhup`)
 - **Update inputs only:** `nix flake update`
 - **Rebuild and switch:** `nh os switch` (alias `nhos`)
-- **Clean old generations:** `nh clean all --keep 3` (alias `nhca`)
+- **Clean old generations:** `nh clean all --keep 3` (the `nhca` alias runs `nh clean all`)
 - **Optimize the Nix store:** `nix-store --optimise`
 - **Update Thorium:** `./scripts/update-thorium.sh`
+- **Update Mister Download Manager:** `./scripts/update-misterdownloadmanager.sh`, then `nh os switch`
 
 ## 🔍 Troubleshooting & Utilities
 

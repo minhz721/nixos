@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Run from the repository root, wherever the script is called from
+cd "$(dirname "$(readlink -f "$0")")/.."
+
 REPO="${REPO:-anefzaoui/misterdownloadmanager}"
 NIX_FILE="${NIX_FILE:-home-manager/misterdownloadmanager.nix}"
 ENV_OUT="${ENV_OUT:-${GITHUB_ENV:-/dev/null}}"
@@ -75,18 +78,14 @@ if [ -z "$LATEST_VERSION" ]; then
 	LATEST_VERSION=$(sed -E 's/^[^0-9]*([0-9]+\.[0-9]+\.[0-9]+).*$/\1/' <<<"$ASSET_NAME")
 fi
 
-if [[ "$CURRENT_URL" == "$DOWNLOAD_URL" ]] &&
-	[[ -n "$CURRENT_HASH" ]] &&
-	[[ "$CURRENT_HASH" != *"AAAA"* ]] &&
-	[[ "$CURRENT_HASH" != *"0000000000"* ]]; then
-	echo "Mister Download Manager is already up-to-date."
-	echo "UPDATE_DETECTED=false" >>"$ENV_OUT"
-	exit 0
-fi
-
 NEW_HASH=""
 if [[ "$DIGEST" == sha256:* ]]; then
 	NEW_HASH=$(nix hash convert --hash-algo sha256 --from base16 "${DIGEST#sha256:}") || NEW_HASH=""
+fi
+
+# Without a digest, an unchanged URL is taken as unchanged (avoids downloading on every run)
+if [ -z "$NEW_HASH" ] && [ "$CURRENT_URL" = "$DOWNLOAD_URL" ]; then
+	NEW_HASH="$CURRENT_HASH"
 fi
 
 if [ -z "$NEW_HASH" ]; then
@@ -104,6 +103,13 @@ fi
 if [[ "$NEW_HASH" != sha256-* ]]; then
 	echo "Failed to calculate SRI hash (got: '${NEW_HASH}')."
 	exit 1
+fi
+
+# Compare the hash too: an asset can be re-uploaded under the same URL
+if [ "$CURRENT_URL" = "$DOWNLOAD_URL" ] && [ "$CURRENT_HASH" = "$NEW_HASH" ]; then
+	echo "Mister Download Manager is already up-to-date."
+	echo "UPDATE_DETECTED=false" >>"$ENV_OUT"
+	exit 0
 fi
 
 sed -i -E \
