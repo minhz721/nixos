@@ -55,17 +55,6 @@ in
       general = {
         hide_cursor = true;
       };
-      background = [
-        {
-          path = "screenshot";
-          blur_passes = 2;
-          blur_size = 7;
-          noise = 0.0117;
-          contrast = 0.8916;
-          brightness = 0.8172;
-          vibrancy = 0.1696;
-        }
-      ];
       input-field = [
         {
           monitor = "DP-1";
