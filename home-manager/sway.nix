@@ -1,4 +1,5 @@
 {
+  config,
   pkgs,
   lib,
   theme,
@@ -8,6 +9,8 @@ let
   mod = "Mod4";
   c = theme.colors;
   inherit (theme) bare;
+  # Start hyprlock only once, in the background so swayidle (-w) is not blocked until unlock.
+  lock = "${pkgs.procps}/bin/pidof hyprlock || ${config.programs.hyprlock.package}/bin/hyprlock &";
 in
 {
   home.packages = with pkgs; [
@@ -93,6 +96,21 @@ in
           valign = "center";
         }
       ];
+    };
+  };
+
+  # Lock after 10 minutes idle. The screens stay on.
+  services.swayidle = {
+    enable = true;
+    timeouts = [
+      {
+        timeout = 600;
+        command = lock;
+      }
+    ];
+    events = {
+      before-sleep = "${lock} ${pkgs.coreutils}/bin/sleep 1";
+      inherit lock;
     };
   };
 
