@@ -1,49 +1,25 @@
 {
-  config,
   pkgs,
   lib,
   inputs,
   ...
 }:
 let
-  biomeConfigDir = "${config.xdg.configHome}/biome";
-  biomeWrapper = pkgs.writeShellScript "biome-wrapper" ''
-    dir="$PWD"
-    prev=""
-    for arg in "$@"; do
-      if [ "$prev" = "--stdin-file-path" ]; then
-        case "$arg" in
-          /*) dir="$(${pkgs.coreutils}/bin/dirname "$arg")" ;;
-          *) dir="$(${pkgs.coreutils}/bin/dirname "$PWD/$arg")" ;;
-        esac
-      fi
-      prev="$arg"
-    done
-
-    while :; do
-      if [ -f "$dir/biome.json" ] || [ -f "$dir/biome.jsonc" ]; then
-        exec biome "$@"
-      fi
-      [ "$dir" = "/" ] && break
-      dir="$(${pkgs.coreutils}/bin/dirname "$dir")"
-    done
-
-    exec biome "$@" --config-path ${biomeConfigDir}
-  '';
-
   # ── languages.toml building blocks ────────────────────────────────────────
   quote = s: "\"${s}\"";
   servers = names: "[${lib.concatMapStringsSep ", " quote names}]";
   tabIndent = ''indent = { tab-width = 4, unit = "\t" }'';
   spaces4 = ''indent = { tab-width = 4, unit = "    " }'';
   spaces2 = ''indent = { tab-width = 2, unit = "  " }'';
-  biomeFormatter = ''formatter = { command = "${biomeWrapper}", args = ["format", "--stdin-file-path", "%{buffer_name}"] }'';
+  # Biome finds the project's biome.json, else ~/.config/biome/biome.json.
+  biomeFormatter = ''formatter = { command = "biome", args = ["format", "--stdin-file-path", "%{buffer_name}"] }'';
 
   # A language that is formatted with Biome and indented with tabs.
   biomeLanguage = name: names: ''
     [[language]]
     name = "${name}"
     language-servers = ${servers names}
+    auto-format = true
     ${tabIndent}
     ${biomeFormatter}
   '';
@@ -101,18 +77,19 @@ in
     max-diagnostics = 5
 
     # ── Keys ────────────────────────────────────────────────────────────────
+    # No Ctrl+V bindings: foot grabs it for paste.
     [keys.normal]
+    i = "append_mode"
     tab = ":buffer-next"
     "S-tab" = ":buffer-previous"
     "C-a" = "select_all"
     "C-s" = [":write", "normal_mode"]
     "C-c" = ":clipboard-yank"
-    "C-v" = ":clipboard-paste-after"
     "C-A-down" = ["goto_line_start", "extend_line_below", "yank", "paste_after"]
     "C-A-up" = ["goto_line_start", "extend_line_below", "yank", "paste_before"]
     "C-z" = "undo"
     "C-S-z" = "redo"
-    "C-x" = ["goto_line_start", "extend_to_line_bounds", "delete_selection"]
+    "C-x" = ["goto_line_start", "extend_to_line_bounds", ":clipboard-yank", "delete_selection"]
     "A-down" = "move_lines_down"
     "A-up" = "move_lines_up"
 
@@ -154,13 +131,13 @@ in
     n = "rename_symbol"
     r = ":reload"
 
-    [keys.normal.",".s]
-    label = "Search & Replace"
-    r = "search_picker_in_current_working_directory"
-
     [keys.normal.",".i]
     label = "Inlay hints"
     h = ":toggle lsp.inlay-hints.enable"
+
+    [keys.normal.",".g]
+    label = "Git"
+    g = ":sh tmux display-popup -E -w 90%% -h 90%% -d '%sh{pwd}' lazygit"
 
     # In the buffer picker (,fb), Ctrl-x closes the selected buffer
     [keys.buffer-picker]
@@ -170,12 +147,11 @@ in
     "C-a" = "select_all"
     "C-s" = [":write", "normal_mode"]
     "C-c" = ":clipboard-yank"
-    "C-v" = ":clipboard-paste-after"
     "C-A-down" = ["normal_mode", "goto_line_start", "extend_line_below", "yank", "paste_after", "insert_mode"]
     "C-A-up" = ["normal_mode", "goto_line_start", "extend_line_below", "yank", "paste_before", "insert_mode"]
     "C-z" = ["normal_mode", "undo", "insert_mode"]
     "C-S-z" = ["normal_mode", "redo", "insert_mode"]
-    "C-x" = ["normal_mode", "goto_line_start", "extend_to_line_bounds", "delete_selection", "insert_mode"]
+    "C-x" = ["normal_mode", "goto_line_start", "extend_to_line_bounds", ":clipboard-yank", "delete_selection", "insert_mode"]
     "tab" = "insert_tab"
     "S-tab" = "unindent"
     "A-down" = ["normal_mode", "move_lines_down", "insert_mode"]
@@ -185,12 +161,11 @@ in
     "C-a" = "select_all"
     "C-s" = [":write", "normal_mode"]
     "C-c" = ":clipboard-yank"
-    "C-v" = ":clipboard-paste-after"
     "C-A-down" = ["yank", "paste_after"]
     "C-A-up" = ["yank", "paste_before"]
     "C-z" = "undo"
     "C-S-z" = "redo"
-    "C-x" = ["delete_selection"]
+    "C-x" = [":clipboard-yank", "delete_selection"]
     "A-down" = "move_lines_down"
     "A-up" = "move_lines_up"
   '';
@@ -203,26 +178,21 @@ in
 
     [language-server.vtsls.config.vtsls]
     autoUseWorkspaceTsdk = true
+    experimental.completion.enableServerSideFuzzyMatch = true
 
     [language-server.vtsls.config.typescript.inlayHints]
-    parameterNames.enabled = "all"
-    parameterTypes.enabled = true
-    variableTypes.enabled = true
-    propertyDeclarationTypes.enabled = true
+    parameterNames.enabled = "literals"
     functionLikeReturnTypes.enabled = true
-    enumMemberValues.enabled = true
 
     [language-server.vtsls.config.javascript.inlayHints]
-    parameterNames.enabled = "all"
-    parameterTypes.enabled = true
-    variableTypes.enabled = true
-    propertyDeclarationTypes.enabled = true
+    parameterNames.enabled = "literals"
     functionLikeReturnTypes.enabled = true
-    enumMemberValues.enabled = true
 
+    # Same as nvim: the Biome server only starts in projects with a biome.json.
     [language-server.biome]
-    command = "${biomeWrapper}"
+    command = "biome"
     args = ["lsp-proxy"]
+    required-root-patterns = ["biome.json", "biome.jsonc"]
 
     [language-server.emmet-lsp]
     command = "emmet-language-server"
@@ -251,7 +221,8 @@ in
 
     [language-server.rust-analyzer.config]
     check = { command = "clippy", extraArgs = ["--all-targets"] }
-    cargo = { allFeatures = true, buildScripts.enable = true }
+    # targetDir: background checks do not block a manual `cargo build`.
+    cargo = { allFeatures = true, buildScripts.enable = true, targetDir = true }
     procMacro.enable = true
 
     [language-server.rust-analyzer.config.inlayHints]
@@ -292,17 +263,20 @@ in
     # ── Other languages ─────────────────────────────────────────────────────
     [[language]]
     name = "yaml"
+    auto-format = true
     ${spaces2}
     ${biomeFormatter}
 
     [[language]]
     name = "bash"
+    auto-format = true
     ${tabIndent}
     formatter = { command = "shfmt", args = ["-i", "0"] }
 
     [[language]]
     name = "python"
     language-servers = ["ty", "ruff"]
+    auto-format = true
     code-actions-on-save = ["source.organizeImports"]
     ${spaces4}
     formatter = { command = "ruff", args = ["format", "--stdin-filename", "%{buffer_name}", "-"] }
@@ -312,18 +286,27 @@ in
     [[language]]
     name = "rust"
     language-servers = ["rust-analyzer"]
+    auto-format = true
     ${spaces4}
 
     [[language]]
     name = "nix"
-    language-servers = ["nixd"]
+    language-servers = []
+    auto-format = true
     ${spaces2}
     formatter = { command = "nixfmt" }
 
     [[language]]
     name = "toml"
     language-servers = ["taplo"]
+    auto-format = true
     ${spaces2}
     formatter = { command = "taplo", args = ["fmt", "-"] }
+
+    [[language]]
+    name = "lua"
+    auto-format = true
+    ${spaces2}
+    formatter = { command = "stylua", args = ["--indent-type", "Spaces", "--indent-width", "2", "-"] }
   '';
 }

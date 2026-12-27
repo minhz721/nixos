@@ -2,9 +2,9 @@ services:
   vdf-web:
     image: ghcr.io/0x90d/vdf-web:latest
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     environment:
-      - VDF_WEB_PASSWORD=123
+      - VDF_WEB_AUTH=false
     volumes:
       - /run/media/leomin/2TB_HDD_2/download:/mnt/download
       - vdf-db:/root/.config/VDF

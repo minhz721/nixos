@@ -15,6 +15,9 @@ map("n", "<C-a>", "gg<S-v>G", {
   desc = "Select all",
 })
 
+-- Enter Insert mode one character forward (same as `a`)
+map("n", "i", "a", { desc = "Insert after cursor" })
+
 -- Undo & Redo
 map("n", "<C-z>", "u", { desc = "Undo" })
 map("i", "<C-z>", "<C-o>u", { desc = "Undo" })
@@ -22,11 +25,11 @@ map({ "n", "i" }, "<C-S-z>", "<Esc><C-r>", { desc = "Redo" })
 map({ "n", "i" }, "<C-S-r>", "<Esc><C-r>", { desc = "Redo" })
 
 -- Copy / Cut / Paste
+-- Ctrl+V is handled by foot (clipboard paste), so Neovim never receives it.
 map("x", "<C-c>", '"+y', { desc = "Copy selection" })
 map("x", "<C-x>", '"+d', { desc = "Cut selection" })
 map("n", "<C-x>", '"+dd', { desc = "Cut current line" })
 map("i", "<C-x>", '<Esc>"+ddi', { desc = "Cut current line" })
-map("x", "<C-v>", '"+P', { desc = "Paste clipboard over selection without losing clipboard" })
 
 -- Paste over a selection without replacing the unnamed register with the old text.
 -- The system clipboard is only touched by the explicit "+ mappings above.
