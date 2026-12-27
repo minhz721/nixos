@@ -84,6 +84,10 @@
   # JQ
   programs.jq.enable = true;
 
+  programs.yazi = {
+    enable = true;
+  };
+
   # Fish
   programs.fish = {
     enable = true;

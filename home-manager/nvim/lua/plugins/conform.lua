@@ -5,11 +5,39 @@ if not ok_conform then
   return
 end
 
+-- Projects that use Prettier: do not let Biome reformat them on save.
+local prettier_markers = {
+  ".prettierrc",
+  ".prettierrc.json",
+  ".prettierrc.yaml",
+  ".prettierrc.yml",
+  ".prettierrc.js",
+  ".prettierrc.cjs",
+  ".prettierrc.mjs",
+  "prettier.config.js",
+  "prettier.config.cjs",
+  "prettier.config.mjs",
+}
+
+local biome_filetypes = {
+  javascript = true,
+  javascriptreact = true,
+  typescript = true,
+  typescriptreact = true,
+  json = true,
+  jsonc = true,
+  css = true,
+  html = true,
+  yaml = true,
+}
+
 conform.setup({
-  format_on_save = {
-    timeout_ms = 2000,
-    lsp_format = "fallback",
-  },
+  format_on_save = function(buf)
+    if biome_filetypes[vim.bo[buf].filetype] and vim.fs.root(buf, prettier_markers) then
+      return
+    end
+    return { timeout_ms = 2000, lsp_format = "fallback" }
+  end,
   formatters_by_ft = {
     javascript = { "biome" },
     javascriptreact = { "biome" },

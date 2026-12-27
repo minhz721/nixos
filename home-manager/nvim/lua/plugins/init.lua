@@ -41,14 +41,21 @@ vim.api.nvim_create_autocmd({ "BufReadPre", "BufNewFile" }, {
   end,
 })
 
-vim.api.nvim_create_autocmd("InsertEnter", {
+-- blink.cmp must be loaded before the LSP servers start, so they get its capabilities.
+local blink_loaded = false
+local function load_blink()
+  if blink_loaded then
+    return
+  end
+  blink_loaded = true
+  pcall(vim.cmd.packadd, "friendly-snippets")
+  pcall(vim.cmd.packadd, "blink.cmp")
+  require("plugins.blink-cmp")
+end
+
+vim.api.nvim_create_autocmd({ "BufReadPre", "BufNewFile", "InsertEnter" }, {
   group = group,
-  once = true,
-  callback = function()
-    pcall(vim.cmd.packadd, "friendly-snippets")
-    pcall(vim.cmd.packadd, "blink.cmp")
-    require("plugins.blink-cmp")
-  end,
+  callback = load_blink,
 })
 
 vim.api.nvim_create_autocmd("FileType", {
