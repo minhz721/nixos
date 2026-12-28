@@ -20,6 +20,13 @@ end
 vim.keymap.set("n", "<leader>e", function()
   local yazi = load()
   if yazi then
+    yazi.yazi(nil, vim.fn.getcwd())
+  end
+end, { desc = "Explorer (Yazi, working directory)" })
+
+vim.keymap.set("n", "<leader>E", function()
+  local yazi = load()
+  if yazi then
     yazi.yazi()
   end
 end, { desc = "Explorer (Yazi, at current file)" })

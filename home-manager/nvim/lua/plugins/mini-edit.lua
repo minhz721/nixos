@@ -62,12 +62,6 @@ local function should_save()
 end
 
 local function save()
-  -- Close the explorer first: a nofile window would be restored as an empty buffer.
-  if package.loaded["nvim-tree"] then
-    pcall(function()
-      require("nvim-tree.api").tree.close()
-    end)
-  end
   vim.cmd("mksession! " .. vim.fn.fnameescape(session_file()))
 end
 
