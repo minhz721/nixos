@@ -111,7 +111,7 @@ opt.diffopt:append("linematch:60")
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 vim.g.loaded_matchit = 1
--- Neovim 0.13 ships its own directory browser (dir.lua); nvim-tree owns directories here.
+-- Neovim 0.13 ships its own directory browser (dir.lua); yazi.nvim owns directories here.
 vim.g.loaded_nvim_dir_plugin = 1
 
 for _, name in ipairs({
