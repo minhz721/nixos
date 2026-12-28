@@ -18,6 +18,8 @@
     enableFishIntegration = true;
   };
 
+  programs.yazi.enable = true;
+
   # Starship
   programs.starship = {
     enable = true;
@@ -83,10 +85,6 @@
 
   # JQ
   programs.jq.enable = true;
-
-  programs.yazi = {
-    enable = true;
-  };
 
   # Fish
   programs.fish = {
