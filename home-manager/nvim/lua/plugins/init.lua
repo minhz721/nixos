@@ -7,7 +7,7 @@ require("plugins.multicursor")
 require("plugins.undo-tree")
 require("plugins.grug-far")
 require("plugins.fff")
-require("plugins.nvim-tree")
+require("plugins.yazi")
 
 -- Language-specific lazy tools
 require("plugins.rust")

@@ -75,6 +75,7 @@ let
         ++ pick [
           "vscode-nvim"
           "mini-nvim"
+          "plenary-nvim" # library used by yazi.nvim
         ];
       };
       optional = {
@@ -94,7 +95,7 @@ let
           "render-markdown-nvim"
           "grug-far-nvim"
           "fff-nvim"
-          "nvim-tree-lua"
+          "yazi-nvim"
 
           # IDE / Rust
           "rustaceanvim"
