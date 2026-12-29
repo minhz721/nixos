@@ -186,6 +186,12 @@
       };
       init.defaultBranch = "master";
       push.autoSetupRemote = true;
+      # 3-way merge with `git mergetool`; zdiff3 also shows the common base.
+      merge = {
+        tool = "nvimdiff";
+        conflictStyle = "zdiff3";
+      };
+      mergetool.keepBackup = false;
     };
   };
 }
