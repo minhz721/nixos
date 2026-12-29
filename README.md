@@ -21,6 +21,7 @@ Personal NixOS configuration managing the system, desktop, and user dotfiles dec
 ```text
 .
 ├── configuration.nix           # System entry point
+├── docker-compose.yml          # Video Duplicate Finder web UI (for testing)
 ├── docs/
 │   └── virt-manager.md         # Virtualization setup notes (VirtioFS, SPICE)
 ├── flake.nix                   # Inputs, user variable, and outputs
@@ -36,7 +37,6 @@ Personal NixOS configuration managing the system, desktop, and user dotfiles dec
 │   └── virtualization.nix      # Docker and libvirtd (QEMU/KVM)
 ├── home-manager/               # User-level configuration
 │   ├── default.nix             # Home Manager aggregator
-│   ├── alacritty.nix           # Alacritty (not imported, optional)
 │   ├── apps.nix                # GUI and media apps, XDG dirs, MIME defaults, mpv
 │   ├── dev.nix                 # Rust, runtimes, LSPs, formatters, direnv, cargo and biome config
 │   ├── foot.nix                # Foot terminal (server mode)
@@ -47,7 +47,6 @@ Personal NixOS configuration managing the system, desktop, and user dotfiles dec
 │   │       └── wallpaper.sh
 │   ├── gtk.nix                 # GTK, Qt, cursor, and font theming
 │   ├── misterdownloadmanager.nix  # Mister Download Manager package and browser host
-│   ├── mitos.nix               # Mitos editor (not imported, needs a `mitos` flake input)
 │   ├── nvim/                   # Neovim wrapper (default.nix) and Lua config
 │   │   ├── default.nix
 │   │   ├── init.lua
@@ -62,10 +61,15 @@ Personal NixOS configuration managing the system, desktop, and user dotfiles dec
 ├── scripts/
 │   ├── update-misterdownloadmanager.sh  # Updates Mister Download Manager version and hash
 │   └── update-thorium.sh       # Updates Thorium version and hashes
+├── misterdownload/
+│   └── mdm-settings.json       # Mister Download Manager settings (import in the app)
+├── unused/                     # Kept for reference, not imported
+│   ├── alacritty.nix           # Alacritty terminal
+│   └── mitos.nix               # Mitos editor
 └── README.md
 ```
 
-Files marked "not imported" are kept for reference. To enable one, add it to `home-manager/default.nix`. `mitos.nix` also needs a `mitos` input in `flake.nix`.
+Files in `unused/` are kept for reference. To enable one, move it to `home-manager/` and add it to `home-manager/default.nix`. `mitos.nix` also needs a `mitos` input in `flake.nix`.
 
 ## ✍️ Editor: Neovim
 
@@ -73,6 +77,7 @@ Neovim is wrapped with `nix-wrapper-modules` and set as `$EDITOR` and `$VISUAL`.
 
 - The config is copied into the Nix store, so changes under `home-manager/nvim/` need a rebuild (`nh os switch`). To iterate faster, point `settings.config_directory` at the checked-out directory temporarily.
 - Search (`fff.nvim`): `,ff` finds files, `,fg` greps the project, `,fw` searches the word under the cursor or selection, `,ft` lists `TODO`/`FIXME`/`HACK`/`NOTE`.
+- File manager (`yazi.nvim`): `,e` opens Yazi in the working directory, `,E` opens it at the current file.
 - Neovim 0.13 and its plugins come from `nixpkgs-unstable`.
 
 ## 🎨 Theme
@@ -100,7 +105,7 @@ Because this is a flake, a **new file must be `git add`ed** before rebuilding, o
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/minhz721/<your-repo> ~/nixos
+git clone https://github.com/minhz721/nixos ~/nixos
 cd ~/nixos
 ```
 
