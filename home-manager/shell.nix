@@ -151,7 +151,6 @@
       nhca = "nh clean all";
 
       vi = "nvim";
-      vim = "nvim";
       bl = "bluetui";
     };
 
@@ -174,6 +173,31 @@
       gsl = "git stash list";
       gsp = "git stash pop";
       gsc = "git stash clear";
+
+      # Diff & branches
+      gd = "git diff";
+      gds = "git diff --staged";
+      gb = "git branch";
+      gsw = "git switch";
+      gswc = "git switch -c";
+
+      # Sync
+      gf = "git fetch --prune";
+      gpl = "git pull --rebase";
+      gcl = "git clone";
+
+      # Merge & rebase
+      gm = "git merge";
+      gma = "git merge --abort";
+      gmt = "git mergetool";
+      grb = "git rebase";
+      grbc = "git rebase --continue";
+      grba = "git rebase --abort";
+
+      # Undo
+      grs = "git restore";
+      grss = "git restore --staged";
+      gundo = "git reset --soft HEAD~1";
     };
   };
 
