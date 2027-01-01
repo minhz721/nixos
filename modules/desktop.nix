@@ -80,7 +80,6 @@
     MESA_SHADER_CACHE_MAX_SIZE = "2G";
     NIXOS_OZONE_WL = "1";
     QT_QPA_PLATFORM = "wayland;xcb";
-    _JAVA_AWT_WM_NONREPARENTING = "1";
     XMODIFIERS = "@im=fcitx";
     SDL_IM_MODULE = "fcitx";
   };

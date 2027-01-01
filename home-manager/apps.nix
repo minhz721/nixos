@@ -18,13 +18,13 @@ in
     imv
     ffmpeg
     # cava
-    stremio-linux-shell
+    # stremio-linux-shell
 
     # Tui & Other
     bluetui
 
     # Desktop & Communication
-    localsend
+    # localsend
     telegram-desktop
   ];
 
