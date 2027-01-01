@@ -94,6 +94,13 @@ local ts_inlay_hints = {
   functionLikeReturnTypes = { enabled = true },
 }
 
+-- Tell servers this editor reports file renames, so they can update imports.
+vim.lsp.config("*", {
+  capabilities = {
+    workspace = { fileOperations = { willRename = true, didRename = true } },
+  },
+})
+
 local servers = {
   vtsls = {
     cmd = { "vtsls", "--stdio" },
@@ -111,8 +118,8 @@ local servers = {
           completion = { enableServerSideFuzzyMatch = true },
         },
       },
-      typescript = { inlayHints = ts_inlay_hints },
-      javascript = { inlayHints = ts_inlay_hints },
+      typescript = { inlayHints = ts_inlay_hints, updateImportsOnFileMove = { enabled = "always" } },
+      javascript = { inlayHints = ts_inlay_hints, updateImportsOnFileMove = { enabled = "always" } },
     },
   },
 
