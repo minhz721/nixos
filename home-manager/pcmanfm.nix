@@ -111,13 +111,14 @@ in
     Exec=footclient --working-directory=%f
   '';
 
-  # Terminal used by F4. Written once as a normal file, so PCManFM can still save its settings.
-  home.activation.libfmTerminal = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+  # Set only these keys: libfm.conf stays a normal file, so PCManFM can still save the rest.
+  # Close PCManFM before switching, or it may write its old values back.
+  home.activation.libfmSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     conf="${config.xdg.configHome}/libfm/libfm.conf"
-    if [ ! -e "$conf" ]; then
-      run mkdir -p "$(dirname "$conf")"
-      run sh -c 'printf "[config]\nterminal=footclient\n" > "$1"' sh "$conf"
-    fi
+    run mkdir -p "$(dirname "$conf")"
+    run ${pkgs.crudini}/bin/crudini --set "$conf" config terminal footclient
+    run ${pkgs.crudini}/bin/crudini --set "$conf" ui small_icon_size 24
+    run ${pkgs.crudini}/bin/crudini --set "$conf" ui pane_icon_size 24
   '';
 
   xdg.desktopEntries.archive-extract = {
