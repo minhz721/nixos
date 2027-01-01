@@ -7,7 +7,7 @@ Personal NixOS configuration managing the system, desktop, and user dotfiles dec
 - **Nix Flakes (NixOS 26.11)**: locked dependencies in `flake.lock`. Inputs: `nixpkgs`, `nixpkgs-unstable` (only for Neovim 0.13 and its plugins), `home-manager`, `nix-wrapper-modules`, plus the Sublime Text plugin sources (`sublime-fmt`, `sublime-nix`, `sublime-dracula`).
 - **Single-variable user**: `user` in `flake.nix` sets the system user, hostname, greeter default user, and Home Manager paths.
 - **Shared theme**: `theme.nix` defines the Catppuccin Mocha palette. Sway, Fnott, Hyprlock, Waybar, Tmux, and Fuzzel read their colors from it.
-- **Home Manager**: `foot` (server + `footclient`) with `tmux`, Neovim (wrapped with `nix-wrapper-modules`, default `$EDITOR`), `sublime-text`, `fish` with `starship`, `eza`, `zoxide`, `fzf`, `fd`, `lazygit`, and `lazydocker`, and `thunar` with archive extraction, List view, and hidden files shown by default.
+- **Home Manager**: `foot` (server + `footclient`) with `tmux`, Neovim (wrapped with `nix-wrapper-modules`, default `$EDITOR`), `sublime-text`, `fish` with `starship`, `eza`, `zoxide`, `fzf`, `fd`, `lazygit`, and `lazydocker`, and `pcmanfm` with archive extraction and an "Open Terminal Here" action.
 - **SwayFX**: Wayland tiling with rounded corners and `autotiling-rs`, plus `waybar`, `fuzzel` scripts (control center, wallpaper picker), `fnott` notifications, `hyprlock`, and `wbg`. Workspace 1 is assigned to `DP-1` and workspace 2 to `HDMI-A-1`.
 - **Login**: Noctalia Greeter from nixpkgs (`services.displayManager.noctalia-greeter`).
 - **NH (Nix Helper)**: rebuilds, plus automatic garbage collection that keeps at least the last 3 generations plus everything from the last 4 days.
@@ -31,7 +31,7 @@ Personal NixOS configuration managing the system, desktop, and user dotfiles dec
 ├── modules/                    # System-level configuration
 │   ├── default.nix             # Module aggregator
 │   ├── core.nix                # Bootloader, timezone, locales, user, NH
-│   ├── desktop.nix             # SwayFX, greeter, fonts, fcitx5, Thunar
+│   ├── desktop.nix             # SwayFX, greeter, fonts, fcitx5
 │   ├── hardware.nix            # AMD GPU, zram, PipeWire, Bluetooth, network, udisks
 │   ├── packages.nix            # Nix settings, nix-ld, system packages
 │   └── virtualization.nix      # Docker and libvirtd (QEMU/KVM)
@@ -47,6 +47,7 @@ Personal NixOS configuration managing the system, desktop, and user dotfiles dec
 │   │       └── wallpaper.sh
 │   ├── gtk.nix                 # GTK, Qt, cursor, and font theming
 │   ├── misterdownloadmanager.nix  # Mister Download Manager package and browser host
+│   ├── pcmanfm.nix             # PCManFM, context-menu actions, archive extraction
 │   ├── nvim/                   # Neovim wrapper (default.nix) and Lua config
 │   │   ├── default.nix
 │   │   ├── init.lua
@@ -55,7 +56,6 @@ Personal NixOS configuration managing the system, desktop, and user dotfiles dec
 │   ├── sublime-text.nix        # Sublime Text settings and formatters
 │   ├── sway.nix                # Keybindings, outputs, workspaces, fnott, hyprlock
 │   ├── thorium.nix             # Thorium browser package
-│   ├── thunar.nix              # Thunar settings, "Extract here" action, archive extraction
 │   ├── tmux.nix                # Tmux (Alt+Space prefix, menu, resurrect, continuum)
 │   └── waybar.nix              # Status bar
 ├── scripts/
@@ -152,12 +152,6 @@ For XWayland applications: `xprop WM_CLASS`
 
 ```bash
 nix shell nixpkgs#libva-utils -c vainfo
-```
-
-### Checking Thunar settings
-
-```bash
-xfconf-query -c thunar -l -v
 ```
 
 ### Bootable USB with Ventoy
