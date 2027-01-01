@@ -1,4 +1,5 @@
 {
+  config,
   pkgs,
   lib,
   ...
@@ -80,40 +81,44 @@ in
 {
   home.packages = [
     extract
+    pkgs.pcmanfm
+    pkgs.ffmpegthumbnailer # video thumbnails
   ];
 
-  xdg.configFile."Thunar/uca.xml".text = ''
-    <?xml version="1.0" encoding="UTF-8"?>
-    <actions>
-    <action>
-      <icon>package-x-generic</icon>
-      <name>Extract here</name>
-      <unique-id>archive-extract-1</unique-id>
-      <command>${extract}/bin/archive-extract %F</command>
-      <description>Extract the selected archives next to them</description>
-      <patterns>*.zip;*.rar;*.7z;*.tar;*.tar.gz;*.tgz;*.tar.bz2;*.tbz2;*.tar.xz;*.txz;*.tar.zst</patterns>
-      <other-files/>
-    </action>
-    <action>
-      <icon>utilities-terminal</icon>
-      <name>Open Terminal Here</name>
-      <unique-id>open-terminal-here-1</unique-id>
-      <command>footclient --working-directory=%f</command>
-      <description>Open a terminal in this folder</description>
-      <patterns>*</patterns>
-      <directories/>
-    </action>
-    </actions>
+  # PCManFM (libfm) context-menu actions.
+  xdg.dataFile."file-manager/actions/extract-here.desktop".text = ''
+    [Desktop Entry]
+    Type=Action
+    Name=Extract here
+    Icon=package-x-generic
+    Profiles=default;
+
+    [X-Action-Profile default]
+    MimeTypes=${lib.concatStringsSep ";" archiveMimes};
+    Exec=${extract}/bin/archive-extract %F
   '';
 
-  xdg.configFile."xfce4/helpers.rc".text = ''
-    TerminalEmulator=footclient
+  xdg.dataFile."file-manager/actions/open-terminal.desktop".text = ''
+    [Desktop Entry]
+    Type=Action
+    Name=Open Terminal Here
+    Icon=utilities-terminal
+    TargetLocation=true
+    Profiles=default;
+
+    [X-Action-Profile default]
+    MimeTypes=inode/directory;
+    Exec=footclient --working-directory=%f
   '';
 
-  xfconf.settings.thunar = {
-    "last-view" = "ThunarDetailsView";
-    "last-show-hidden" = true;
-  };
+  # Terminal used by F4. Written once as a normal file, so PCManFM can still save its settings.
+  home.activation.libfmTerminal = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    conf="${config.xdg.configHome}/libfm/libfm.conf"
+    if [ ! -e "$conf" ]; then
+      run mkdir -p "$(dirname "$conf")"
+      run sh -c 'printf "[config]\nterminal=footclient\n" > "$1"' sh "$conf"
+    fi
+  '';
 
   xdg.desktopEntries.archive-extract = {
     name = "Extract Archive";
@@ -124,7 +129,7 @@ in
   };
 
   xdg.mimeApps.defaultApplications = {
-    "inode/directory" = [ "thunar.desktop" ];
+    "inode/directory" = [ "pcmanfm.desktop" ];
   }
   // assoc "archive-extract.desktop" archiveMimes;
 }
