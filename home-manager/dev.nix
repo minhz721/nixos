@@ -41,6 +41,7 @@ in
   home.packages = [
     pkgs.gcc
     pkgs.mold
+    # pkgs.yaak # API client
     rustToolchain
   ]
   ++ rustExtras

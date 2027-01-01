@@ -95,3 +95,9 @@ map("n", "<leader>gg", function()
     vim.cmd("startinsert")
   end
 end, { desc = "Lazygit" })
+
+-- Buffers: list them, then type a name or number (Tab completes)
+map("n", "<leader>fb", ":ls<CR>:b ", { desc = "Find buffers" })
+
+-- All diagnostics in the quickfix list
+map("n", "<leader>fd", vim.diagnostic.setqflist, { desc = "Find diagnostics" })
